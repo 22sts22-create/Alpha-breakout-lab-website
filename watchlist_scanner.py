@@ -127,7 +127,7 @@ OUTPUT_PATH = os.environ.get(
 # drop it into the right category (or make a new one) — the scan and the public
 # "what we track" list both read from this.
 WATCHLIST_GROUPS = {
-    "AI / Tech":        ["NVDA","AMD","PLTR","SMCI","ARM","AVGO","MRVL","INTC","QCOM","TSM"],
+    "AI / Tech":        ["NVDA","AMD","PLTR","SMCI","ARM","AVGO","MRVL","INTC","QCOM","TSM","ANT"],
     "Space / Defense":  ["ASTS","LUNR","RKLB","RDW","LHX","RTX","NOC","GD","SPCX"],
     "Fintech":          ["SOFI","UPST","AFRM","LC","PYPL","SQ","NU","HOOD"],
     "Semiconductors":   ["MU","WOLF","ON","SLAB","MTSI","SWKS","QRVO","MCHP","QBTS","RGTI","QUBT","AEHR","MCHP"],
