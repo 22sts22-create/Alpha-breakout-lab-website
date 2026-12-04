@@ -50,10 +50,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;
 /* Tools dropdown */
 .nav-dd{position:relative;}
 .nav-dd-toggle{cursor:pointer;}
-.nav-dd-menu{display:none;position:absolute;top:calc(100% + 16px);left:50%;transform:translateX(-50%);
+.nav-dd-menu{display:none;position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);
   min-width:210px;background:rgba(5,14,34,0.98);backdrop-filter:blur(12px);
   border:1px solid rgba(0,245,255,0.2);border-radius:8px;padding:8px;list-style:none;
   box-shadow:0 16px 40px rgba(0,0,0,.5);z-index:120;}
+/* invisible bridge so moving from "Tools" to the menu doesn't drop the hover */
+.nav-dd-menu::before{content:'';position:absolute;left:-24px;right:-24px;top:-20px;height:20px;}
 .nav-dd:hover .nav-dd-menu,.nav-dd.open .nav-dd-menu{display:block;}
 .nav-dd-menu li{width:100%;}
 .nav-dd-menu a{display:block;padding:10px 14px;border-radius:6px;font-size:14px;letter-spacing:1.5px;white-space:nowrap;}
@@ -722,7 +724,7 @@ body.banner-open .hero{padding-top:128px;}
       <div class="tool-card green">
         <div class="tool-icon">🔍</div>
         <div class="tool-badge green">LIVE · FREE</div>
-        <div class="tool-name">Stock Screener</div>
+        <div class="tool-name">Stock Scanner</div>
         <div class="tool-desc">A free daily scan that flags moving-average crossover signals across ~90 momentum stocks. See what’s breaking out — updated every market day, no signup.</div>
         <ul class="tool-features">
           <li>Daily crossover signals</li>
