@@ -35,18 +35,29 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;
   border-bottom:1px solid rgba(0,245,255,0.15);
   padding:0 5%;}
 .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:70px;}
-.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
-.nav-alpha{font-family:'Orbitron',monospace;font-size:22px;font-weight:900;
+.nav-logo{display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:1;text-decoration:none;}
+.nav-alpha{font-family:'Orbitron',monospace;font-size:20px;font-weight:900;
   color:transparent;-webkit-text-stroke:1.5px var(--cyan);
-  text-shadow:0 0 14px var(--cyan);letter-spacing:4px;}
-.nav-sep{width:2px;height:22px;background:var(--gold);opacity:.7;}
-.nav-sub{font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:500;
-  color:rgba(255,255,255,.7);letter-spacing:3px;text-transform:uppercase;}
-.nav-links{display:flex;gap:36px;list-style:none;}
+  text-shadow:0 0 14px var(--cyan);letter-spacing:4px;line-height:1;}
+.nav-sep{display:none;}
+.nav-sub{font-family:'Rajdhani',sans-serif;font-size:10px;font-weight:600;
+  color:rgba(255,255,255,.7);letter-spacing:4px;text-transform:uppercase;line-height:1;}
+.nav-links{display:flex;gap:36px;list-style:none;align-items:center;}
 .nav-links a{text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:16px;
   font-weight:600;letter-spacing:2px;color:rgba(255,255,255,.7);text-transform:uppercase;
   transition:color .3s;}
 .nav-links a:hover{color:var(--cyan);}
+/* Tools dropdown */
+.nav-dd{position:relative;}
+.nav-dd-toggle{cursor:pointer;}
+.nav-dd-menu{display:none;position:absolute;top:calc(100% + 16px);left:50%;transform:translateX(-50%);
+  min-width:210px;background:rgba(5,14,34,0.98);backdrop-filter:blur(12px);
+  border:1px solid rgba(0,245,255,0.2);border-radius:8px;padding:8px;list-style:none;
+  box-shadow:0 16px 40px rgba(0,0,0,.5);z-index:120;}
+.nav-dd:hover .nav-dd-menu,.nav-dd.open .nav-dd-menu{display:block;}
+.nav-dd-menu li{width:100%;}
+.nav-dd-menu a{display:block;padding:10px 14px;border-radius:6px;font-size:14px;letter-spacing:1.5px;white-space:nowrap;}
+.nav-dd-menu a:hover{background:rgba(0,245,255,0.08);color:var(--cyan);}
 .nav-cta{background:linear-gradient(135deg,rgba(0,245,255,.15),rgba(0,80,180,.15));
   border:1px solid var(--cyan);border-radius:4px;
   padding:8px 22px;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;
@@ -205,7 +216,7 @@ section{padding:100px 5%;}
 footer{background:rgba(0,5,18,.98);border-top:1px solid rgba(0,245,255,.1);
   padding:60px 5% 30px;}
 .footer-inner{max-width:1200px;margin:0 auto;}
-.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:50px;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:50px;}
 .footer-brand{}
 .footer-logo{font-family:'Orbitron',monospace;font-size:28px;font-weight:900;
   color:transparent;-webkit-text-stroke:1.5px var(--cyan);
@@ -240,6 +251,9 @@ footer{background:rgba(0,5,18,.98);border-top:1px solid rgba(0,245,255,.1);
   nav.open .nav-links{display:flex;}
   .nav-links li{width:100%;}
   .nav-links a{display:block;padding:14px 2px;font-size:19px;border-bottom:1px solid rgba(255,255,255,.07);}
+  .nav-dd-menu{display:none;position:static;transform:none;min-width:0;border:none;box-shadow:none;background:transparent;padding:0 0 6px 16px;}
+  .nav-dd.open .nav-dd-menu{display:block;}
+  .nav-dd-menu a{font-size:16px;padding:12px 2px;}
 }
 @media(max-width:600px){
   .series-grid,.social-grid{grid-template-columns:1fr;}
@@ -482,26 +496,6 @@ body.banner-open .hero{padding-top:128px;}
 </head>
 <body>
 
-<!-- ANNOUNCEMENT BANNER -->
-<div class="announce-bar" id="announce-bar">
-  <div class="announce-left">
-    <div class="announce-dot"></div>
-    <div class="announce-text">
-      <strong>NEW —</strong> AlphaDesk Simulator is live · Backtest any stock free, no signup
-    </div>
-  </div>
-  <div class="announce-center">
-    <div class="announce-divider"></div>
-    <div class="announce-pill">🔔 Early Access Now Open</div>
-    <div class="announce-divider"></div>
-    <div class="announce-text" style="color:rgba(255,255,255,.5);font-weight:400;">Subscribe free · Be first in line</div>
-  </div>
-  <div class="announce-right">
-    <a href="#subscribe" class="announce-cta" onclick="closeBanner(false)">Get Early Access ›</a>
-    <button class="announce-close" onclick="closeBanner(true)" aria-label="Close">✕</button>
-  </div>
-</div>
-
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
@@ -513,13 +507,17 @@ body.banner-open .hero{padding-top:128px;}
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#series">Series</a></li>
-      <li><a href="#tools">Tools</a></li>
-      <li><a href="#subscribe">Early Access</a></li>
-      <li><a href="https://alphabreakoutlab.com/pdufa_calendar.html" target="_blank" style="color:#a78bfa;">📅 PDUFA</a></li>
-      <li><a href="https://alphabreakoutlab.com/traders_journal.html" target="_blank" style="color:#00ff88;">📓 Journal</a></li>
-      <li><a href="https://alphabreakoutlab.com/scanner.html" target="_blank" style="color:#00f5ff;">🔍 Scanner</a></li>
-      <li><a href="https://alphabreakoutlab.com/catalyst_simulator.html" style="color:#00ff88;">🎮 Simulator</a></li>
-      
+      <li class="nav-dd">
+        <a href="#tools" class="nav-dd-toggle">Tools ▾</a>
+        <ul class="nav-dd-menu">
+          <li><a href="https://alphabreakoutlab.com/pdufa_calendar.html">PDUFA Calendar</a></li>
+          <li><a href="https://alphabreakoutlab.com/traders_journal.html">Trader's Journal</a></li>
+          <li><a href="https://alphabreakoutlab.com/scanner.html">Scanner</a></li>
+          <li><a href="https://alphabreakoutlab.com/catalyst_simulator.html">Simulator</a></li>
+          <li><a href="https://alphabreakoutlab.com/simulator.html">AlphaDesk</a></li>
+          <li><a href="https://alphabreakoutlab.com/glossary.html">Glossary</a></li>
+        </ul>
+      </li>
       <li><a href="#merch">Merch</a></li>
       <li><a href="#social">Social</a></li>
     </ul>
@@ -747,19 +745,19 @@ body.banner-open .hero{padding-top:128px;}
         </ul>
         <a href="https://alphabreakoutlab.com/pdufa_calendar.html" target="_blank" class="tool-btn" style="background:rgba(124,58,237,.12);border:1.5px solid #7C3AED;color:#a78bfa;">View Calendar ›</a>
       </div>
-      <div class="tool-card" style="border-color:rgba(255,255,255,.07);">
-        <div class="tool-icon">🤖</div>
-        <div class="tool-badge red">COMING SOON</div>
-        <div class="tool-name">Crypto Bot</div>
-        <div class="tool-desc">An automated crypto trading bot we're building and testing with our own capital. In development — not available yet.</div>
+      <a href="https://alphabreakoutlab.com/glossary.html" class="tool-card" style="border-color:rgba(0,245,255,.25);background:rgba(0,245,255,.03);text-decoration:none;">
+        <div class="tool-icon">📖</div>
+        <div class="tool-badge cyan">LIVE · FREE</div>
+        <div class="tool-name" style="color:var(--cyan);">Trading Glossary</div>
+        <div class="tool-desc">Plain-English definitions for the terms every new trader needs — each paired with the real lesson behind it. Grouped by theme so it reads like a teaching tool, not a dictionary.</div>
         <ul class="tool-features">
-          <li>Automated entry & exit</li>
-          <li>24/7 market monitoring</li>
-          <li>Multi-exchange support</li>
-          <li>Built and tested with our own capital</li>
+          <li>30+ trading terms, explained simply</li>
+          <li>Trader's Insight on what each means in practice</li>
+          <li>Grouped from basics to execution</li>
+          <li>Jump-to any term</li>
         </ul>
-        <div class="tool-coming">⏳ In Development</div>
-      </div>
+        <span class="tool-btn" style="background:rgba(0,245,255,.12);border:1px solid rgba(0,245,255,.4);color:var(--cyan);display:block;text-align:center;">Open Glossary ›</span>
+      </a>
       <a href="https://alphabreakoutlab.com/time-in-market.html" class="tool-card" style="border-color:rgba(124,58,237,.25);background:rgba(124,58,237,.04);text-decoration:none;">
         <div class="tool-icon">📈</div>
         <div class="tool-badge" style="background:rgba(124,58,237,.15);color:#a78bfa;border:1px solid rgba(124,58,237,.4);">LESSON · FREE</div>
@@ -855,9 +853,7 @@ body.banner-open .hero{padding-top:128px;}
       <div class="slogans-list">
         <div style="font-family:'Orbitron',monospace;font-size:14px;letter-spacing:4px;color:var(--gold);margin-bottom:16px;">AVAILABLE NOW</div>
         <div class="slogan-item"><div class="slogan-text">👕 T-Shirts</div><div class="slogan-sub">Premium trading-inspired tees · Multiple designs</div></div>
-        <div class="slogan-item"><div class="slogan-text">🧥 Hoodies</div><div class="slogan-sub">Stay warm while you watch the market</div></div>
         <div class="slogan-item"><div class="slogan-text">☕ Mugs</div><div class="slogan-sub">Start every trading day right</div></div>
-        <div class="slogan-item"><div class="slogan-text">🩳 Sweatshirts</div><div class="slogan-sub">Comfortable · Stylish · Alpha</div></div>
         <div style="font-family:'Orbitron',monospace;font-size:14px;letter-spacing:4px;color:var(--cyan);margin-top:8px;margin-bottom:16px;">COMING SOON</div>
         <div class="slogan-item" style="border-left-color:rgba(0,245,255,.3);opacity:.6;"><div class="slogan-text">🖥️ Digital Screen Savers</div><div class="slogan-sub">Trading-themed wallpapers for your setup</div></div>
         <div class="slogan-item" style="border-left-color:rgba(0,245,255,.3);opacity:.6;"><div class="slogan-text">🏷️ Stickers</div><div class="slogan-sub">Rep ABL on your laptop · water bottle · anywhere</div></div>
@@ -929,12 +925,18 @@ body.banner-open .hero{padding-top:128px;}
           <li><a href="#series">Zero to First Trade</a></li>
           <li><a href="#series">Trading Fundamentals</a></li>
           <li><a href="#series">Technical Analysis</a></li>
-          <li><a href="#tools">AlphaDesk Bot</a></li>
-          <li><a href="#tools">Trading Tools</a></li>
-          <li><a href="#subscribe">Early Access List</a></li>
-          <li><a href="https://alphabreakoutlab.com/pdufa_calendar.html" target="_blank">📅 PDUFA Calendar</a></li>
-          <li><a href="https://alphabreakoutlab.com/traders_journal.html" target="_blank">📓 Trader's Journal</a></li>
-          <li><a href="https://alphabreakoutlab.com/glossary.html" target="_blank">📖 Trading Glossary</a></li>
+          <li><a href="https://alphabreakoutlab.com/glossary.html">Trading Glossary</a></li>
+          <li><a href="#subscribe">Email Alerts</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Tools</div>
+        <ul class="footer-links">
+          <li><a href="https://alphabreakoutlab.com/pdufa_calendar.html">PDUFA Calendar</a></li>
+          <li><a href="https://alphabreakoutlab.com/traders_journal.html">Trader's Journal</a></li>
+          <li><a href="https://alphabreakoutlab.com/scanner.html">Scanner</a></li>
+          <li><a href="https://alphabreakoutlab.com/catalyst_simulator.html">Simulator</a></li>
+          <li><a href="https://alphabreakoutlab.com/simulator.html">AlphaDesk</a></li>
         </ul>
       </div>
       <div>
@@ -950,9 +952,7 @@ body.banner-open .hero{padding-top:128px;}
         <div class="footer-col-title">Shop</div>
         <ul class="footer-links">
           <li><a href="https://www.etsy.com/shop/AlphabreakoutlabShop" target="_blank" rel="noopener">T-Shirts</a></li>
-          <li><a href="https://www.etsy.com/shop/AlphabreakoutlabShop" target="_blank" rel="noopener">Hoodies</a></li>
           <li><a href="https://www.etsy.com/shop/AlphabreakoutlabShop" target="_blank" rel="noopener">Mugs</a></li>
-          <li><a href="https://www.etsy.com/shop/AlphabreakoutlabShop" target="_blank" rel="noopener">Sweatshirts</a></li>
           <li><a href="https://www.etsy.com/shop/AlphabreakoutlabShop" target="_blank" rel="noopener">New Arrivals</a></li>
         </ul>
       </div>
@@ -1143,7 +1143,7 @@ function closeBanner(dismissed){
     document.querySelector('.hero').style.paddingTop='80px';
   },300);
 }
-document.addEventListener('DOMContentLoaded',()=>{document.body.classList.add('banner-open');});
+/* announcement banner removed */
 
 const tickers=[{sym:'AAPL',price:'189.42',chg:'+1.23%',up:true},{sym:'TSLA',price:'248.75',chg:'+3.59%',up:true},{sym:'NVDA',price:'875.20',chg:'+1.44%',up:true},{sym:'SPY',price:'512.88',chg:'+0.81%',up:true},{sym:'AMZN',price:'185.20',chg:'-0.77%',up:false},{sym:'META',price:'502.13',chg:'+2.01%',up:true},{sym:'QQQ',price:'445.92',chg:'+1.29%',up:true},{sym:'AMD',price:'168.30',chg:'+4.16%',up:true},{sym:'MSFT',price:'415.60',chg:'+0.78%',up:true},{sym:'GOOGL',price:'156.40',chg:'-0.56%',up:false}];
 const track=document.getElementById('tickerTrack');
@@ -1158,7 +1158,9 @@ document.querySelectorAll('.series-card,.social-card,.slogan-item').forEach(el=>
   if(!nav||!b) return;
   function close(){ nav.classList.remove('open'); b.textContent='☰'; b.setAttribute('aria-expanded','false'); }
   b.addEventListener('click',function(e){ e.stopPropagation(); var open=nav.classList.toggle('open'); b.textContent=open?'✕':'☰'; b.setAttribute('aria-expanded',open?'true':'false'); });
-  document.querySelectorAll('.nav-links a').forEach(function(a){ a.addEventListener('click',close); });
+  document.querySelectorAll('.nav-links a:not(.nav-dd-toggle)').forEach(function(a){ a.addEventListener('click',close); });
+  var dd=document.querySelector('.nav-dd'), ddt=dd&&dd.querySelector('.nav-dd-toggle');
+  if(ddt){ ddt.addEventListener('click',function(e){ if(window.matchMedia('(max-width:900px)').matches){ e.preventDefault(); e.stopPropagation(); dd.classList.toggle('open'); } }); }
   document.addEventListener('click',function(e){ if(nav.classList.contains('open') && !nav.contains(e.target)) close(); });
 })();
 </script>

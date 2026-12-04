@@ -163,18 +163,15 @@
     font-family: 'Bebas Neue', sans-serif;
     font-size: 13px;
     letter-spacing: 4px;
-    color: var(--accent);
+    color: var(--accent2);
     margin-bottom: 16px;
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
   }
 
-  .brand::before {
-    content: '';
-    width: 24px; height: 2px;
-    background: var(--accent);
-  }
+  .brand::before { content: none; }
 
   h1 {
     font-family: 'Bebas Neue', sans-serif;
@@ -716,6 +713,14 @@
     .cat-btn{font-size:12px;padding:8px 12px;}
   }
 </style>
+<style>
+  header .container{text-align:center;}
+  header .subtitle{margin-left:auto;margin-right:auto;}
+  header .meta-row{justify-content:center;}
+  header .backlinks{margin-top:18px;font-size:14px;}
+  header .backlinks a{margin:0 10px;color:var(--accent2);text-decoration:none;white-space:nowrap;}
+  header .backlinks a:hover{text-decoration:underline;}
+</style>
 </head>
 <body>
 
@@ -729,6 +734,14 @@
       <div class="meta-badge"><span class="dot"></span> Updated December 01, 2026</div>
       <div class="meta-badge" id="meta-count">9 Tracked Events</div>
       <div class="meta-badge">Sources: SEC EDGAR · GlobeNewswire</div>
+    </div>
+    <div class="backlinks">
+      <a href="/traders_journal.html">→ Trader's Journal</a>
+      <a href="/scanner.html">→ Scanner</a>
+      <a href="/catalyst_simulator.html">→ Simulator</a>
+      <a href="/simulator.html">→ AlphaDesk</a>
+      <a href="/glossary.html">→ Glossary</a>
+      <a href="/">→ Home</a>
     </div>
   </div>
 </header>

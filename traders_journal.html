@@ -627,20 +627,28 @@ header {
 .fade-in { animation: fadeIn .3s ease; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 </style>
+<style>
+  .calendar-panel:fullscreen{background:var(--bg);padding:26px;overflow:auto;}
+  .calendar-panel:-webkit-full-screen{background:var(--bg);padding:26px;overflow:auto;}
+  .calendar-panel:fullscreen #cal-grid{min-height:72vh;}
+</style>
 </head>
 <body>
 
 <!-- HEADER -->
-<header>
-  <div class="header-inner">
-    <a href="#" class="brand">
-      <span class="brand-logo">ALPHA</span>
-      <div class="brand-sep"></div>
-      <span class="brand-sub">Breakout Lab</span>
-    </a>
-    <a href="/" class="header-back">← Back to Site</a>
+<!-- STANDARD TOOL HEADER -->
+<div style="max-width:1400px;margin:28px auto 0;padding:0 24px;text-align:center;">
+  <div style="letter-spacing:4px;font-size:13px;color:var(--cyan);text-transform:uppercase;margin-bottom:8px;font-weight:600;">Alpha Breakout Lab</div>
+  <h1 style="font-size:clamp(28px,6vw,40px);font-weight:800;margin:0 0 12px;letter-spacing:1px;">Trader's <span style="color:var(--cyan);">Journal</span></h1>
+  <div style="display:flex;gap:22px;justify-content:center;flex-wrap:wrap;font-size:14px;">
+    <a href="pdufa_calendar.html" style="color:var(--cyan);text-decoration:none;">→ PDUFA Calendar</a>
+    <a href="scanner.html" style="color:var(--cyan);text-decoration:none;">→ Scanner</a>
+    <a href="catalyst_simulator.html" style="color:var(--cyan);text-decoration:none;">→ Simulator</a>
+    <a href="simulator.html" style="color:var(--cyan);text-decoration:none;">→ AlphaDesk</a>
+    <a href="glossary.html" style="color:var(--cyan);text-decoration:none;">→ Glossary</a>
+    <a href="/" style="color:var(--cyan);text-decoration:none;">→ Home</a>
   </div>
-</header>
+</div>
 
 <!-- WELCOME / WHAT IS THIS -->
 <div style="max-width:1400px;margin:20px auto 0;padding:0 24px;">
@@ -652,7 +660,27 @@ header {
   </div>
 </div>
 
-<!-- STATS BAR -->
+<!-- DATA STORAGE DISCLAIMER -->
+<div style="max-width:1400px;margin:16px auto 0;padding:0 24px;">
+  <div style="background:rgba(255,215,0,.06);border:1px solid rgba(255,215,0,.35);border-radius:8px;padding:14px 18px;font-size:13px;line-height:1.6;color:#cbd5e1;">
+    <strong style="color:#ffd700;">⚠️ How your data is stored — please read.</strong>
+    Everything you log here (trades and reminders) is saved <strong>only in this browser, on this device</strong> — nothing is sent to a server or cloud. That means:
+    <span style="display:block;margin-top:6px;">• Your entries <strong>will not appear</strong> on another computer, browser, or phone.</span>
+    <span style="display:block;">• Clearing your browser history/cache or "site data" <strong>will permanently erase</strong> your journal.</span>
+    <span style="display:block;">• Using private/incognito mode means entries vanish when you close the window.</span>
+    <span style="display:block;margin-top:6px;color:#94a3b8;">To avoid losing your records, <strong style="color:#cbd5e1;">export a backup regularly</strong> and keep the file somewhere safe. This journal is a personal tool, not a cloud service — you are responsible for your own backups.</span>
+  </div>
+</div>
+
+<!-- PERFORMANCE -->
+<div class="perf-wrap">
+  <div class="perf-panel">
+    <div class="perf-title">// Performance</div>
+    <div id="perf-body"></div>
+  </div>
+</div>
+
+<!-- STATS BAR (moved: sits between Performance and the calendar) -->
 <div class="stats-bar">
   <div class="stats-inner">
     <div class="stat-item">
@@ -683,29 +711,7 @@ header {
       <button class="btn" style="border-color:var(--cyan);color:var(--cyan);background:rgba(56,189,248,.08);" onclick="exportJournal()" title="Download a backup file of all your trades and reminders">⬇ Export</button>
       <button class="btn" style="border-color:var(--muted);color:var(--muted);background:rgba(148,163,184,.06);" onclick="document.getElementById('import-file').click()" title="Restore from a backup file">⬆ Import</button>
       <input type="file" id="import-file" accept=".json,application/json" style="display:none;" onchange="importJournal(event)">
-      <button class="btn btn-gold" onclick="openReminderModal()">🔔 Add Reminder</button>
-      <button class="btn btn-green" onclick="openTradeModal()">＋ Log Trade</button>
     </div>
-  </div>
-</div>
-
-<!-- DATA STORAGE DISCLAIMER -->
-<div style="max-width:1400px;margin:16px auto 0;padding:0 24px;">
-  <div style="background:rgba(255,215,0,.06);border:1px solid rgba(255,215,0,.35);border-radius:8px;padding:14px 18px;font-size:13px;line-height:1.6;color:#cbd5e1;">
-    <strong style="color:#ffd700;">⚠️ How your data is stored — please read.</strong>
-    Everything you log here (trades and reminders) is saved <strong>only in this browser, on this device</strong> — nothing is sent to a server or cloud. That means:
-    <span style="display:block;margin-top:6px;">• Your entries <strong>will not appear</strong> on another computer, browser, or phone.</span>
-    <span style="display:block;">• Clearing your browser history/cache or "site data" <strong>will permanently erase</strong> your journal.</span>
-    <span style="display:block;">• Using private/incognito mode means entries vanish when you close the window.</span>
-    <span style="display:block;margin-top:6px;color:#94a3b8;">To avoid losing your records, <strong style="color:#cbd5e1;">export a backup regularly</strong> and keep the file somewhere safe. This journal is a personal tool, not a cloud service — you are responsible for your own backups.</span>
-  </div>
-</div>
-
-<!-- PERFORMANCE -->
-<div class="perf-wrap">
-  <div class="perf-panel">
-    <div class="perf-title">// Performance</div>
-    <div id="perf-body"></div>
   </div>
 </div>
 
@@ -720,7 +726,10 @@ header {
         <div class="cal-month" id="cal-month-label">May 2026</div>
         <button class="cal-nav-btn" onclick="changeMonth(1)">›</button>
       </div>
-      <button class="btn btn-cyan" onclick="goToday()">Today</button>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-cyan" onclick="goToday()">Today</button>
+        <button class="btn" id="cal-fs-btn" style="border-color:var(--muted);color:var(--muted);" onclick="toggleCalFullscreen()" title="Expand the calendar to full screen">⛶ Fullscreen</button>
+      </div>
     </div>
 
     <div class="cal-days-header">
@@ -739,18 +748,37 @@ header {
   <!-- RIGHT PANEL -->
   <div class="right-panel">
 
+    <!-- Actions -->
+    <div class="actions-panel" style="background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:14px;">
+      <div class="panel-title" style="margin-bottom:8px;">✎ LOG</div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:12px;">
+        Click a day on the calendar to select it, then log a trade or a reminder for that day. Reminders can be added to Google or Apple calendars from the list below.
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn btn-green" style="width:100%;justify-content:center;" onclick="openTradeModal()">＋ Add Trade</button>
+        <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="openReminderModal()">🔔 Log Reminder</button>
+      </div>
+    </div>
+
     <!-- Day Detail -->
     <div class="day-detail">
       <div class="panel-header">
-        <div class="panel-title">📋 DAY DETAIL</div>
+        <div class="panel-title">📊 DAY STATS</div>
         <div class="panel-date" id="detail-date">Select a day</div>
+      </div>
+      <div class="day-stats" style="padding:16px 12px 14px;border-bottom:1px solid var(--border);">
+        <div style="text-align:center;margin-bottom:12px;">
+          <div style="font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px;">Day Total</div>
+          <div class="stat-value neutral" id="day-total" style="font-size:30px;font-weight:800;line-height:1;">$0.00</div>
+        </div>
+        <div style="display:flex;justify-content:space-around;text-align:center;">
+          <div><div style="font-size:17px;font-weight:700;" id="day-trades">0</div><div style="font-size:10px;color:var(--muted);letter-spacing:1px;">TRADES</div></div>
+          <div><div style="font-size:17px;font-weight:700;" id="day-wl">0–0</div><div style="font-size:10px;color:var(--muted);letter-spacing:1px;">W–L</div></div>
+          <div><div style="font-size:17px;font-weight:700;" id="day-winrate">—</div><div style="font-size:10px;color:var(--muted);letter-spacing:1px;">WIN %</div></div>
+        </div>
       </div>
       <div id="trade-list" class="trade-list">
         <div class="empty-state">Click any day to view trades</div>
-      </div>
-      <div style="padding:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
-        <div style="font-size:12px;color:var(--muted);letter-spacing:1px;">Day Total:</div>
-        <div class="stat-value neutral" id="day-total" style="font-size:16px;">$0.00</div>
       </div>
     </div>
 
@@ -763,14 +791,6 @@ header {
       <div id="reminder-list" class="reminder-list">
         <div class="empty-state">No reminders yet</div>
       </div>
-    </div>
-
-    <!-- Weekly Summary -->
-    <div class="day-detail">
-      <div class="panel-header">
-        <div class="panel-title">📊 WEEKLY SUMMARY</div>
-      </div>
-      <div id="weekly-summary" style="padding:12px;display:flex;flex-direction:column;gap:8px;"></div>
     </div>
 
   </div>
@@ -946,6 +966,49 @@ header {
 // ═══════════════════════════════════════════════════════
 const TRADES_KEY = 'abl_trades';
 const REMINDERS_KEY = 'abl_reminders';
+
+/* ── Calendar fullscreen ── */
+function toggleCalFullscreen(){
+  const el=document.querySelector('.calendar-panel');
+  if(!el) return;
+  if(!document.fullscreenElement){
+    (el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el);
+  } else {
+    (document.exitFullscreen||document.webkitExitFullscreen||function(){}).call(document);
+  }
+}
+document.addEventListener('fullscreenchange',function(){
+  const b=document.getElementById('cal-fs-btn'); if(b) b.innerHTML=document.fullscreenElement?'⛶ Exit':'⛶ Fullscreen';
+});
+
+/* ── Add a reminder to Google / Apple-Outlook calendar (mirrors PDUFA page) ── */
+function reminderGcalUrl(iso, text){
+  const d=iso.replace(/-/g,'');
+  const end=(()=>{const dt=new Date(iso+'T00:00:00');dt.setDate(dt.getDate()+1);return dt.toISOString().slice(0,10).replace(/-/g,'');})();
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    +'&text='+encodeURIComponent(text)
+    +'&dates='+d+'/'+end
+    +'&details='+encodeURIComponent('Reminder from your Alpha Breakout Lab Trader\'s Journal.');
+}
+function reminderIcs(iso, text){
+  const d=iso.replace(/-/g,'');
+  const end=(()=>{const dt=new Date(iso+'T00:00:00');dt.setDate(dt.getDate()+1);return dt.toISOString().slice(0,10).replace(/-/g,'');})();
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Alpha Breakout Lab//Journal//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+    'BEGIN:VEVENT','UID:ablj-'+d+'-'+Math.random().toString(36).slice(2,8)+'@alphabreakoutlab.com','DTSTAMP:'+stamp,
+    'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+end,'SUMMARY:'+text.replace(/,/g,'\\,'),
+    'DESCRIPTION:Reminder from your Alpha Breakout Lab Trader\'s Journal.',
+    'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+text.replace(/,/g,'\\,'),'END:VALARM',
+    'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='reminder_'+d+'.ics';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function _findReminder(id){ return (loadReminders()||[]).find(r=>r.id===id); }
+function openGcalReminder(id){ const r=_findReminder(id); if(r) window.open(reminderGcalUrl(r.date,r.text),'_blank','noopener'); }
+function downloadReminderIcs(id){ const r=_findReminder(id); if(r) reminderIcs(r.date,r.text); }
 
 // ── BACKUP: export / import ──────────────────────────────────────
 function exportJournal() {
@@ -1231,10 +1294,19 @@ function renderDayDetail(dateStr) {
     list.innerHTML = `<div class="empty-state">No trades on this day<br><span style="color:var(--cyan);cursor:pointer;" onclick="openTradeModal('${dateStr}')">+ Log a trade</span></div>`;
     document.getElementById('day-total').textContent = '$0.00';
     document.getElementById('day-total').className = 'stat-value neutral';
+    document.getElementById('day-trades').textContent = '0';
+    document.getElementById('day-wl').textContent = '0–0';
+    document.getElementById('day-winrate').textContent = '—';
     return;
   }
 
   const dayPnl = trades.reduce((s, t) => s + (t.pnl || 0), 0);
+  const dWins = trades.filter(t => (t.pnl || 0) > 0).length;
+  const dLosses = trades.filter(t => (t.pnl || 0) < 0).length;
+  const dDecided = dWins + dLosses;
+  document.getElementById('day-trades').textContent = trades.length;
+  document.getElementById('day-wl').textContent = dWins + '–' + dLosses;
+  document.getElementById('day-winrate').textContent = dDecided ? Math.round(dWins / dDecided * 100) + '%' : '—';
 
   list.innerHTML = trades.map(t => `
     <div class="trade-item fade-in" onclick="editTrade('${t.id}')">
@@ -1384,8 +1456,9 @@ function renderPerformance() {
 // WEEKLY SUMMARY
 // ═══════════════════════════════════════════════════════
 function renderWeeklySummary() {
-  const trades = loadTrades();
   const container = document.getElementById('weekly-summary');
+  if (!container) return; // Weekly Summary panel removed
+  const trades = loadTrades();
 
   // Get weeks of current month
   const weeks = getWeeksOfMonth(currentYear, currentMonth);
@@ -1560,6 +1633,10 @@ function renderReminders() {
         <div style="flex:1;">
           <div class="reminder-date">${label}</div>
           <div class="reminder-text">${r.text}</div>
+          <div style="display:flex;gap:10px;margin-top:6px;">
+            <a href="#" onclick="openGcalReminder('${r.id}');return false;" style="font-size:11px;color:var(--cyan);text-decoration:none;">📅 Google</a>
+            <a href="#" onclick="downloadReminderIcs('${r.id}');return false;" style="font-size:11px;color:#a855f7;text-decoration:none;">⬇ Apple/.ics</a>
+          </div>
         </div>
         <button class="reminder-del" onclick="deleteReminder('${r.id}')">✕</button>
       </div>
