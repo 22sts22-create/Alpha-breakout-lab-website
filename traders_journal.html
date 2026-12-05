@@ -258,9 +258,10 @@ header {
 
 /* Day of week headers */
 .cal-days-header {
-  display: grid; grid-template-columns: repeat(7, 1fr);
+  display: grid; grid-template-columns: repeat(7, 1fr) 80px;
   border-bottom: 1px solid var(--border);
 }
+.cal-week-row { display: grid; grid-template-columns: repeat(7, 1fr) 80px; }
 
 .cal-day-label {
   padding: 10px 0;
@@ -621,6 +622,13 @@ header {
 @media(max-width: 640px) {
   .cal-cell { min-height: 60px; }
   .main { padding: 12px; }
+  /* Calendar fits the phone: drop the 80px week column, tidy the header */
+  .cal-days-header, .cal-week-row { grid-template-columns: repeat(7, 1fr); }
+  .week-total { display: none; }
+  .cal-header { flex-wrap: wrap; gap: 10px; padding: 14px; }
+  .cal-month { font-size: 16px; }
+  .cal-nav { gap: 10px; }
+  .cal-header .btn { padding: 7px 10px; font-size: 12px; }
 }
 
 /* ── ANIMATIONS ── */
@@ -1133,7 +1141,7 @@ function renderCalendar() {
   for (let i = 0; i < totalCells; i++) {
     if (i % 7 === 0) {
       weekRow = document.createElement('div');
-      weekRow.style.cssText = 'display:grid;grid-template-columns:repeat(7,1fr) 80px;';
+      weekRow.className = 'cal-week-row';
       grid.appendChild(weekRow);
     }
 

@@ -335,7 +335,18 @@ footer{background:rgba(0,5,18,.98);border-top:1px solid rgba(0,245,255,.1);
   .tools-grid{grid-template-columns:1fr 1fr;}
   .tools-bot-row{grid-template-columns:1fr;gap:28px;}
 }
-@media(max-width:600px){.tools-grid{grid-template-columns:1fr;}}
+@media(max-width:600px){.tools-grid{grid-template-columns:1fr;}
+  /* Calculator modals: stop horizontal overflow on phones */
+  .modal-overlay{padding:10px;}
+  .modal-header{padding:18px 16px 0;}
+  .modal-body{padding:18px 16px 26px;}
+  .modal-title{font-size:16px;letter-spacing:2px;}
+  .tool-row{grid-template-columns:1fr;gap:12px;}
+  .result-grid,.result-grid.three{grid-template-columns:repeat(2,1fr) !important;gap:8px;}
+  .result-box{padding:12px 8px;}
+  .result-val{font-size:13px !important;letter-spacing:0;overflow-wrap:anywhere;}
+  .result-label{font-size:10px;letter-spacing:1px;}
+}
 
 /* ── TOOL MODALS ── */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);
