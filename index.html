@@ -531,6 +531,14 @@ body.banner-open .hero{padding-top:128px;}
           <li><a href="https://alphabreakoutlab.com/glossary.html">Glossary</a></li>
         </ul>
       </li>
+      <li class="nav-dd">
+        <a href="#tools" class="nav-dd-toggle">Calculators ▾</a>
+        <ul class="nav-dd-menu">
+          <li><a href="#" onclick="openTool('positionsizer');return false;">Position Sizer</a></li>
+          <li><a href="#" onclick="openTool('riskreward');return false;">Risk / Reward</a></li>
+          <li><a href="#" onclick="openTool('dca');return false;">DCA Calculator</a></li>
+        </ul>
+      </li>
       <li><a href="#merch">Merch</a></li>
       <li><a href="#social">Social</a></li>
     </ul>
@@ -1172,8 +1180,10 @@ document.querySelectorAll('.series-card,.social-card,.slogan-item').forEach(el=>
   function close(){ nav.classList.remove('open'); b.textContent='☰'; b.setAttribute('aria-expanded','false'); }
   b.addEventListener('click',function(e){ e.stopPropagation(); var open=nav.classList.toggle('open'); b.textContent=open?'✕':'☰'; b.setAttribute('aria-expanded',open?'true':'false'); });
   document.querySelectorAll('.nav-links a:not(.nav-dd-toggle)').forEach(function(a){ a.addEventListener('click',close); });
-  var dd=document.querySelector('.nav-dd'), ddt=dd&&dd.querySelector('.nav-dd-toggle');
-  if(ddt){ ddt.addEventListener('click',function(e){ if(window.matchMedia('(max-width:900px)').matches){ e.preventDefault(); e.stopPropagation(); dd.classList.toggle('open'); } }); }
+  document.querySelectorAll('.nav-dd').forEach(function(dd){
+    var ddt=dd.querySelector('.nav-dd-toggle');
+    if(ddt){ ddt.addEventListener('click',function(e){ if(window.matchMedia('(max-width:900px)').matches){ e.preventDefault(); e.stopPropagation(); dd.classList.toggle('open'); } }); }
+  });
   document.addEventListener('click',function(e){ if(nav.classList.contains('open') && !nav.contains(e.target)) close(); });
 })();
 </script>
