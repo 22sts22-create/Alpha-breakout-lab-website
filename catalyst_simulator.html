@@ -71,6 +71,32 @@
   /* layout */
   .grid{display:grid;grid-template-columns:1fr 310px;gap:16px}
   @media(max-width:880px){.grid{grid-template-columns:1fr}}
+  /* ── Compact phone layout ── */
+  @media(max-width:600px){
+    .grid{gap:12px}
+    #chart{height:330px !important}
+    .controls{gap:6px;padding:9px 10px}
+    .controls .ctrlbtn{height:34px;font-size:12px;padding:0 10px}
+    .controls .btn{padding:7px 10px;font-size:12px}
+    #rtBtn{display:none}
+    .price-now{font-size:12px}
+    .price-now b{font-size:14px}
+    .charthint{font-size:10px}
+    .panel{padding:12px}
+    .equity{padding:8px 0 6px}
+    .equity .big{font-size:34px}
+    .equity .ret{font-size:13px}
+    .stat-row{padding:5px 0}
+    .stat-row .k{font-size:12px}
+    .stat-row .v{font-size:13px}
+    .trade-ctl{margin-top:10px;gap:7px}
+    .qtywrap input{padding:9px;font-size:14px}
+    .bs button{padding:14px;font-size:16px}
+    .l2{max-height:128px;overflow:auto}
+    .log{max-height:116px}
+    .howto{font-size:13px;line-height:1.5}
+    .sim-backlinks{gap:12px !important;font-size:12px !important}
+  }
   .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
   #chart{height:430px;width:100%}
   .controls{display:flex;gap:8px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);flex-wrap:wrap;background:var(--panel2)}
@@ -195,7 +221,7 @@
 <body>
   <div class="sim-head" style="text-align:center;margin-bottom:18px;">
     <div style="font-family:var(--mono);font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#00f5ff;margin-bottom:10px;">Alpha Breakout Lab</div>
-    <h1 style="font-size:40px;">Catalyst Trading<br><span class="neon">Simulator</span></h1>
+    <h1 style="font-size:clamp(26px,7vw,40px);">Catalyst Trading<br><span class="neon">Simulator</span></h1>
     <div style="font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-top:8px;">Practice Mode</div>
     <div class="sim-backlinks" style="margin:16px 0 0;font-size:13px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;">
       <a href="/pdufa_calendar.html" style="color:#00f5ff;text-decoration:none;">→ PDUFA Calendar</a>
@@ -262,27 +288,6 @@
         </div>
       </div>
       <div class="charthint">🔍 Scroll to zoom · drag to pan · the future stays hidden until you step into it</div>
-      <div class="howto">
-        <b>How to play:</b> You start with a cash account (pick your size — $10k to $100k — up top) and some price history. Hit <b>▶| Step</b> to reveal the next bar — the future is hidden, just like real trading. Buy and sell as it unfolds, then see how you did at the end. Lesson of the game: a catalyst spike is usually an <b>exit</b>, not a place to chase.
-      </div>
-      <details class="csvguide">
-        <summary>📈 Practice a real catalyst — how to get &amp; load a CSV</summary>
-        <div class="csvbody">
-          <p>Want to drill a <b>real</b> move instead of the demo? You need a price-history <b>CSV</b> of the stock's catalyst day. Daily bars are plenty to practice; here are the easiest free routes:</p>
-          <p><b>Option A — Stooq (free, no account, best for daily):</b></p>
-          <ol>
-            <li>Put this in your browser's address bar, swapping in your ticker:<br><code>https://stooq.com/q/d/l/?s=cadl.us&amp;i=d</code></li>
-            <li>US tickers need the <code>.us</code> suffix (e.g. <code>cadl.us</code>, <code>vktx.us</code>).</li>
-            <li>It downloads a <code>.csv</code>. Hit <b>⬆ Load CSV</b> up top and pick it. Done.</li>
-          </ol>
-          <p><b>Other sources:</b></p>
-          <ul>
-            <li><b>Your broker</b> — most let you export chart data to CSV.</li>
-            <li><b>Nasdaq / Yahoo Finance</b> — historical-data pages offer a CSV download button.</li>
-          </ul>
-          <p class="csvnote">The file needs columns <code>Date, Open, High, Low, Close</code> (Volume optional, but needed for VWAP &amp; the Volume study). Your file stays in your browser; nothing is uploaded or stored.</p>
-        </div>
-      </details>
     </div>
 
     <div class="card panel">
@@ -323,6 +328,29 @@
       <div class="log" id="log"></div>
     </div>
   </div>
+
+  <!-- How-to + CSV guide: full width below the sim (keeps the trade panel close to the chart on phones) -->
+  <div class="howto">
+    <b>How to play:</b> You start with a cash account (pick your size — $10k to $100k — up top) and some price history. Hit <b>▶| Step</b> to reveal the next bar — the future is hidden, just like real trading. Buy and sell as it unfolds, then see how you did at the end. Lesson of the game: a catalyst spike is usually an <b>exit</b>, not a place to chase.
+  </div>
+  <details class="csvguide">
+    <summary>📈 Practice a real catalyst — how to get &amp; load a CSV</summary>
+    <div class="csvbody">
+      <p>Want to drill a <b>real</b> move instead of the demo? You need a price-history <b>CSV</b> of the stock's catalyst day. Daily bars are plenty to practice; here are the easiest free routes:</p>
+      <p><b>Option A — Stooq (free, no account, best for daily):</b></p>
+      <ol>
+        <li>Put this in your browser's address bar, swapping in your ticker:<br><code>https://stooq.com/q/d/l/?s=cadl.us&amp;i=d</code></li>
+        <li>US tickers need the <code>.us</code> suffix (e.g. <code>cadl.us</code>, <code>vktx.us</code>).</li>
+        <li>It downloads a <code>.csv</code>. Hit <b>⬆ Load CSV</b> up top and pick it. Done.</li>
+      </ol>
+      <p><b>Other sources:</b></p>
+      <ul>
+        <li><b>Your broker</b> — most let you export chart data to CSV.</li>
+        <li><b>Nasdaq / Yahoo Finance</b> — historical-data pages offer a CSV download button.</li>
+      </ul>
+      <p class="csvnote">The file needs columns <code>Date, Open, High, Low, Close</code> (Volume optional, but needed for VWAP &amp; the Volume study). Your file stays in your browser; nothing is uploaded or stored.</p>
+    </div>
+  </details>
 
   <div class="vault">
     <div class="vault-head">
