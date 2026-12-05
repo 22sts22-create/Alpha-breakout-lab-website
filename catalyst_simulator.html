@@ -73,29 +73,49 @@
   @media(max-width:880px){.grid{grid-template-columns:1fr}}
   /* ── Compact phone layout ── */
   @media(max-width:600px){
-    .grid{gap:12px}
-    #chart{height:330px !important}
-    .controls{gap:6px;padding:9px 10px}
+    .grid{gap:10px}
+    /* Chart-first: tall chart; zoom/pan disabled in JS so it can't be lost */
+    #chart{height:42vh !important;min-height:300px}
+    /* Setup controls become one swipeable row so the chart sits high */
+    .scenbar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:6px;padding-bottom:4px}
+    .scenbar::-webkit-scrollbar{display:none}
+    .scenbar>*{flex:0 0 auto}
+    .controls{gap:6px;padding:8px 10px}
     .controls .ctrlbtn{height:34px;font-size:12px;padding:0 10px}
     .controls .btn{padding:7px 10px;font-size:12px}
     #rtBtn{display:none}
     .price-now{font-size:12px}
     .price-now b{font-size:14px}
-    .charthint{font-size:10px}
+    .charthint{display:none}
     .panel{padding:12px}
     .equity{padding:8px 0 6px}
-    .equity .big{font-size:34px}
+    .equity .big{font-size:30px}
     .equity .ret{font-size:13px}
-    .stat-row{padding:5px 0}
+    .stat-row{padding:4px 0}
     .stat-row .k{font-size:12px}
     .stat-row .v{font-size:13px}
-    .trade-ctl{margin-top:10px;gap:7px}
-    .qtywrap input{padding:9px;font-size:14px}
-    .bs button{padding:14px;font-size:16px}
-    .l2{max-height:128px;overflow:auto}
-    .log{max-height:116px}
+    .l2{max-height:120px;overflow:auto}
+    .log{max-height:110px}
     .howto{font-size:13px;line-height:1.5}
     .sim-backlinks{gap:12px !important;font-size:12px !important}
+    /* Pinned trade bar: BUY/SELL always visible with the chart, no scrolling */
+    .trade-ctl{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;
+      display:grid;grid-template-columns:minmax(92px,auto) 1fr;gap:7px;align-items:center;
+      padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+      background:rgba(10,14,26,.97);backdrop-filter:blur(10px);
+      border-top:1px solid var(--line2);box-shadow:0 -8px 24px rgba(0,0,0,.6)}
+    .trade-ctl .qtywrap{grid-column:1;margin:0}
+    .trade-ctl .qtywrap input{padding:9px;font-size:14px;width:100%}
+    .trade-ctl .quick{grid-column:2;gap:5px}
+    .trade-ctl .quick button{flex:1;padding:8px 0;font-size:12px}
+    .trade-ctl .bs{grid-column:1 / -1;gap:8px}
+    .trade-ctl .bs button{padding:15px;font-size:17px}
+    .trade-strip{display:flex !important;grid-column:1 / -1;justify-content:space-between;align-items:center;
+      font-family:var(--mono);font-size:12px;color:var(--muted);padding:0 2px 1px}
+    .trade-strip b{color:var(--text);font-weight:700}
+    .trade-strip b.pos{color:var(--green)}
+    .trade-strip b.neg{color:var(--red)}
+    body{padding-bottom:150px}
   }
   .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
   #chart{height:430px;width:100%}
@@ -127,6 +147,7 @@
   .equity .big{font-family:var(--disp);font-size:44px;line-height:1;color:#fff;margin-top:2px}
   .equity .ret{font-family:var(--mono);font-size:14px;margin-top:4px}
   .trade-ctl{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+  .trade-strip{display:none}
   .qtywrap{display:flex;gap:6px;align-items:center}
   .qtywrap input{flex:1;background:var(--bg);border:1px solid var(--line);color:#fff;border-radius:8px;padding:10px;font-family:var(--mono);font-size:15px;text-align:right}
   .qtywrap .suffix{color:var(--muted);font-size:12px}
@@ -303,6 +324,10 @@
       <div class="stat-row"><span class="k">Realized P&amp;L</span><span class="v" id="realized">$0</span></div>
 
       <div class="trade-ctl">
+        <div class="trade-strip">
+          <span>Position <b id="mPos">Flat</b></span>
+          <span>Open P&amp;L <b id="mPnl">+$0</b></span>
+        </div>
         <div class="qtywrap">
           <input id="qty" type="number" min="1" step="1" value="500">
           <span class="suffix">shares</span>
@@ -1399,13 +1424,15 @@
   // ---- chart ----
   function buildChart(){
     var el=document.getElementById('chart');
+    var isPhone = window.matchMedia('(max-width:600px)').matches;
     chart=LightweightCharts.createChart(el,{
-      width:el.clientWidth, height:430,
+      width:el.clientWidth, height:el.clientHeight||430,
       layout:{background:{color:'#0a0e1a'}, textColor:'#8792ab', fontFamily:"'DM Mono', monospace"},
       grid:{vertLines:{color:'#17203a'}, horzLines:{color:'#17203a'}},
       rightPriceScale:{borderColor:'#1e2740'},
       timeScale:{borderColor:'#1e2740', timeVisible:false, secondsVisible:false},
-      crosshair:{mode:0}, handleScroll:true, handleScale:true
+      // Phone: zoom + pan off so you can never lose the chart; render() keeps it framed.
+      crosshair:{mode:0}, handleScroll:!isPhone, handleScale:!isPhone
     });
     // volume (bottom overlay) + study lines, drawn under the candles
     volSeries=chart.addHistogramSeries({priceScaleId:'vol',priceLineVisible:false,lastValueVisible:false});
@@ -1419,7 +1446,7 @@
       vwap:chart.addLineSeries(lineOpt('#ffd700',2))
     };
     series=chart.addCandlestickSeries({upColor:'#00ff88',downColor:'#ff4466',borderVisible:false,wickUpColor:'#00ff88',wickDownColor:'#ff4466'});
-    window.addEventListener('resize',function(){ chart.applyOptions({width:el.clientWidth}); });
+    window.addEventListener('resize',function(){ chart.applyOptions({width:el.clientWidth, height:el.clientHeight||430}); });
   }
 
   function curPrice(){ return data[revealed-1].close; }
@@ -1506,6 +1533,10 @@
     posEl.className = 'v '+(shares>0?'pos':shares<0?'neg':'');
     document.getElementById('avg').textContent=shares!==0?fmt(avgCost):'—';
     setV('unreal',unreal()); setV('realized',realized);
+    var mp=document.getElementById('mPos');
+    if(mp){ mp.textContent=posEl.textContent; mp.className=shares>0?'pos':shares<0?'neg':''; }
+    var mq=document.getElementById('mPnl');
+    if(mq){ var u=unreal(); mq.textContent=(u>=0?'+':'-')+fmt0(Math.abs(u)); mq.className=u>0?'pos':u<0?'neg':''; }
     document.getElementById('sellBtn').disabled=ended;
     document.getElementById('buyBtn').disabled=ended;
     document.getElementById('allBtn').disabled=shares===0||ended;
