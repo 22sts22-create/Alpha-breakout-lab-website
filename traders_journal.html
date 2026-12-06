@@ -8,6 +8,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-TS50K2HGX3');
+  window.ablTrack=function(n,p){try{if(window.gtag)gtag('event',n,p||{});}catch(e){}};
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1015,8 +1016,8 @@ function reminderIcs(iso, text){
   setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 function _findReminder(id){ return (loadReminders()||[]).find(r=>r.id===id); }
-function openGcalReminder(id){ const r=_findReminder(id); if(r) window.open(reminderGcalUrl(r.date,r.text),'_blank','noopener'); }
-function downloadReminderIcs(id){ const r=_findReminder(id); if(r) reminderIcs(r.date,r.text); }
+function openGcalReminder(id){ const r=_findReminder(id); if(r){ ablTrack('journal_cal_add',{type:'google'}); window.open(reminderGcalUrl(r.date,r.text),'_blank','noopener'); } }
+function downloadReminderIcs(id){ const r=_findReminder(id); if(r){ ablTrack('journal_cal_add',{type:'ics'}); reminderIcs(r.date,r.text); } }
 
 // ── BACKUP: export / import ──────────────────────────────────────
 function exportJournal() {
@@ -1806,6 +1807,7 @@ function saveTrade() {
     trades.push(trade);
   }
   saveTrades(trades);
+  ablTrack('journal_add_trade',{edit:!!editingTradeId});
   closeTradeModal();
 
   // Navigate to trade date
@@ -1824,6 +1826,7 @@ function saveReminder() {
   const reminders = loadReminders();
   reminders.push({ id: Date.now().toString(), date, text });
   saveReminders(reminders);
+  ablTrack('journal_add_reminder');
   closeReminderModal();
   renderCalendar();
 }

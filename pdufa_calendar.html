@@ -8,6 +8,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-TS50K2HGX3');
+  window.ablTrack=function(n,p){try{if(window.gtag)gtag('event',n,p||{});}catch(e){}};
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1887,6 +1888,7 @@ function reminderText(row){
 }
 
 function addJournalReminder(iso, i, btn){
+  ablTrack('pdufa_reminder');
   const row = CURRENT_ROWS[i];
   try {
     const list = JSON.parse(localStorage.getItem(ABL_REMINDERS_KEY)) || [];
@@ -1919,6 +1921,7 @@ function gcalUrl(iso, row){
 }
 
 function downloadIcs(iso, i){
+  ablTrack('pdufa_cal_add',{type:'ics'});
   const row = CURRENT_ROWS[i];
   const d = iso.replace(/-/g,"");
   const end = (() => { const dt = new Date(iso+"T00:00:00"); dt.setDate(dt.getDate()+1);
@@ -1958,7 +1961,7 @@ function catActions(row, i){
   const iso = row.isoDate;
   return `<div class="cat-actions" onclick="event.stopPropagation()">
       <button class="cat-btn remind" onclick="addJournalReminder('${iso}',${i},this)">🔔 Remind me in my Journal</button>
-      <a class="cat-btn gcal" href="${gcalUrl(iso,row)}" target="_blank" rel="noopener">📅 Add to Google Calendar</a>
+      <a class="cat-btn gcal" href="${gcalUrl(iso,row)}" target="_blank" rel="noopener" onclick="ablTrack('pdufa_cal_add',{type:'google'})">📅 Add to Google Calendar</a>
       <button class="cat-btn ics" onclick="downloadIcs('${iso}',${i})">⬇ Apple / Outlook (.ics)</button>
     </div>`;
 }
