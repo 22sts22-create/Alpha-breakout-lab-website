@@ -35,8 +35,25 @@
   .data{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.3);border-radius:12px;padding:22px 24px;margin:28px 0;}
   .data h3{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:1px;color:var(--green);text-transform:uppercase;margin-bottom:12px;}
   .data ul{margin:0 0 0 18px;} .data li{margin-bottom:8px;font-size:16px;}
+  .tbl-wrap{overflow-x:auto;margin:24px 0;-webkit-overflow-scrolling:touch;}
+  .rtable{width:100%;border-collapse:collapse;font-size:15px;min-width:430px;}
+  .rtable th,.rtable td{padding:11px 10px;text-align:right;border-bottom:1px solid var(--line);}
+  .rtable th:first-child,.rtable td:first-child{text-align:left;}
+  .rtable thead th{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.5px;color:var(--muted);text-transform:uppercase;font-weight:500;vertical-align:bottom;}
+  .rtable thead th span{display:block;font-size:10px;text-transform:none;letter-spacing:0;color:var(--muted);}
+  .rtable tbody td{font-family:'DM Mono',monospace;color:var(--fg);}
+  .rtable tbody td:first-child{font-family:'DM Sans',sans-serif;font-weight:700;color:#fff;}
+  .rtable .win{color:var(--green);font-weight:700;}
+  .rtable tr.avg td{border-top:2px solid rgba(148,163,184,.3);border-bottom:none;font-weight:700;color:#fff;padding-top:13px;}
+  .rtable tr.avg td.win{color:var(--green);}
   .disclaimer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:36px;padding-top:18px;}
   footer{border-top:1px solid var(--line);margin-top:20px;padding:30px 0;text-align:center;color:var(--muted);font-size:13px;}
+  @media(max-width:600px){
+    .rtable{min-width:0 !important;font-size:12.5px !important;}
+    .rtable th,.rtable td{padding:8px 4px !important;}
+    .rtable thead th{font-size:10px !important;letter-spacing:0 !important;}
+    .rtable thead th span{font-size:9px !important;}
+  }
 </style>
 </head>
 <body>
@@ -93,17 +110,55 @@
 
     <p>Here's why, and it's the real lesson: once you're consistently invested, the base of steady buying is doing all the work. The exact timing of a few extra dollars here and there barely moves the needle. Consistency is the engine. Everything else is rounding error.</p>
 
+    <h2>The proof, in numbers</h2>
+
+    <p>Don't just take our word for it — here's one of those runs in full. Five names, six years (2020–2026), measured as <strong style="color:#fff;">return per dollar invested</strong> so the dip strategy's extra cash gets counted fairly. We added one more column too: what if you skipped the monthly drip entirely and put the money in <em>all at once</em>, up front?</p>
+
+    <div class="tbl-wrap">
+      <table class="rtable">
+        <thead>
+          <tr>
+            <th>Stock</th>
+            <th>Steady<br>monthly</th>
+            <th>Buy extra<br><span>on the dips</span></th>
+            <th>All-in<br><span>up front</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>SPY</td><td>+47%</td><td>+47%</td><td class="win">+110%</td></tr>
+          <tr><td>QQQ</td><td>+54%</td><td>+61%</td><td class="win">+118%</td></tr>
+          <tr><td>QTUM</td><td>+122%</td><td>+129%</td><td class="win">+232%</td></tr>
+          <tr><td>AMT</td><td>−1%</td><td>+2%</td><td>+1%</td></tr>
+          <tr><td>POOL</td><td>−28%</td><td>−26%</td><td>−28%</td></tr>
+          <tr class="avg"><td>Average</td><td>+39%</td><td>+42%</td><td class="win">+86%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Two things jump out. <strong style="color:#fff;">Buying extra on the dips added almost nothing</strong> — three points on average, and exactly zero on SPY. But <strong style="color:#fff;">money invested from day one</strong> — the last column — roughly doubled the result. Same dollars, same stocks. The only difference was how long they were working for you.</p>
+
+    <p>That last column is the purest version of the whole idea: the longer your money is in the market, the more it compounds. Be honest about it, though — if you're investing a paycheck, you don't have a lump sum lying around to deploy; you invest as you earn. So the real takeaway isn't "go all-in." It's simpler: <strong style="color:#fff;">get invested, stay invested, and don't let cash sit idle waiting for a perfect moment.</strong></p>
+
     <h2>The takeaway</h2>
 
     <p>If you're building wealth by putting money into the market over time, the single most valuable habit isn't finding the perfect entry. It's this:</p>
 
     <div class="pull" style="font-size:20px;"><strong style="color:#fff;">Keep buying. Consistently. Through the ups and the downs. Time in the market beats timing the market.</strong></div>
 
-    <p>This is one of the most well-established findings in all of investing — and now you don't have to take our word for it, or anyone else's. We tested it on our own, with real data, and it held up every single time.</p>
+    <p>This is one of the most well-established findings in all of investing — and now you don't have to take our word for it, or anyone else's. We tested it on our own, with real data, and the pattern held up across every name we tried.</p>
 
     <p>It's also, honestly, freeing. You don't have to predict the perfect moment. You don't have to watch the market every day waiting to pounce. You just have to be consistent. That's a strategy anyone can follow — which is exactly the point.</p>
 
     <p><em>Note: this lesson is about long-term accumulation — steadily building a position over years. Active, short-term trading is a different game with different rules. But for most people building wealth over time, consistency wins.</em></p>
+
+    <div class="data" style="background:rgba(255,215,0,.06);border-color:rgba(255,215,0,.3);">
+      <h3 style="color:#ffd700;">The honest fine print</h3>
+      <ul>
+        <li>This works because <strong style="color:#fff;">markets rise about two-thirds of the time</strong> — it's the odds, not a guarantee. Put money in right before a crash and steady buying wins that stretch. It's a probability, not a law.</li>
+        <li>Look at POOL: it lost money every way we sliced it, and going all-in didn't save it. <strong style="color:#fff;">What you buy matters far more than when</strong> — the gap between the best and worst name here dwarfs the entire timing effect.</li>
+        <li>These are frictionless backtests over one mostly-rising window (2020–2026). Real life adds taxes, fees, and worse timing. Treat this as direction, not a promise.</li>
+      </ul>
+    </div>
 
     <div class="disclaimer">
       This article is educational and based on historical backtests of past price data. Past performance does not guarantee future results. Backtests do not include trading costs, taxes, or slippage, and real results will differ. Nothing here is financial advice — always do your own research and consider your own situation.
