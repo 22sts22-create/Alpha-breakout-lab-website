@@ -139,6 +139,7 @@ WATCHLIST_GROUPS = {
     "Healthcare":       ["UNH","CVS","HCA","THC"],
     "Industrial":       ["CAT","DE","HON","MMM","GE","ETN","BOBS"],
     "Momentum":         ["CADL","TSHA","SHOP","APP","COIN","MSTR","HUDI","IIPR","BULL"],
+    "ETF":              ["SPY","QQQ"],
 }
 # Flatten to a de-duplicated scan list (preserves order, drops any repeats).
 WATCHLIST = list(dict.fromkeys(t for group in WATCHLIST_GROUPS.values() for t in group))
