@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-05T04:36:49Z",
-  "generated_date": "2026-12-05",
-  "universe_size": 91,
+  "generated_at": "2026-12-08T08:25:30Z",
+  "generated_date": "2026-12-08",
+  "universe_size": 93,
   "universe_groups": {
     "AI / Tech": [
       "NVDA",
@@ -118,6 +118,10 @@
       "HUDI",
       "IIPR",
       "BULL"
+    ],
+    "ETF": [
+      "SPY",
+      "QQQ"
     ]
   },
   "data_source": "Alpaca IEX (end-of-day)",
