@@ -8,6 +8,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-TS50K2HGX3');
+  window.ablTrack=function(n,p){try{if(window.gtag)gtag('event',n,p||{});}catch(e){}};
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -119,6 +120,16 @@
   .toc-group .toc-terms a{color:var(--fg);}
   .toc-group .toc-terms a:hover{color:var(--accent2);}
 
+  .gsearch{margin:28px 0 6px;position:relative;}
+  .gsearch input{width:100%;background:var(--bg2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%238792ab' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cline x1='12.5' y1='12.5' x2='17' y2='17'/%3E%3C/svg%3E") no-repeat 15px center;border:1px solid var(--line);border-radius:10px;padding:14px 86px 14px 44px;color:var(--fg);font-family:'DM Sans',sans-serif;font-size:16px;outline:none;transition:border-color .15s;}
+  .gsearch input:focus{border-color:var(--accent);}
+  .gsearch input::placeholder{color:var(--muted);}
+  .gsearch-count{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:12.5px;font-family:'DM Mono',monospace;pointer-events:none;}
+  .gsearch-noresult{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:18px 20px;margin:6px 0 16px;}
+  .gsearch-noresult p{margin:0 0 6px;color:var(--fg);}
+  .gsearch-noresult p:last-child{margin:0;}
+  .gsearch-noresult .gsearch-sub{font-size:14.5px;color:var(--muted);}
+  .gsearch-noresult #gsearch-q{color:var(--accent2);font-weight:600;}
   footer{border-top:1px solid var(--line);margin-top:56px;padding:32px 0;text-align:center;color:var(--muted);font-size:13px;}
 </style>
 </head>
@@ -143,6 +154,15 @@
 
   <div class="intro-note">
     New here? <strong style="color:var(--accent2);">Start at the top</strong> — the first two sections cover the words every trader needs before anything else. Each entry has a <strong style="color:var(--accent2);">plain definition</strong>, and many add a <strong style="color:var(--green);">Trader's Insight</strong> — the earned lesson that tells you why it actually matters.
+  </div>
+
+  <div class="gsearch">
+    <input type="search" id="glossary-search" placeholder="Search terms — try margin, slippage, CRL…" autocomplete="off" aria-label="Search glossary terms">
+    <span id="gsearch-count" class="gsearch-count"></span>
+  </div>
+  <div id="gsearch-noresult" class="gsearch-noresult" hidden>
+    <p>No match for "<span id="gsearch-q"></span>" in the glossary yet.</p>
+    <p class="gsearch-sub">We add terms all the time — and we keep track of what gets searched so we know what to write next. <a id="gsearch-suggest" href="/#suggest">Suggest this term →</a></p>
   </div>
 
   <nav class="toc" aria-label="Glossary contents">
@@ -491,5 +511,48 @@
     Alpha Breakout Lab — free trading education. Nothing here is financial advice; always do your own research.
   </div>
 </footer>
+<script>
+(function(){
+  var input=document.getElementById('glossary-search');
+  if(!input) return;
+  var terms=[].slice.call(document.querySelectorAll('.term'));
+  var dividers=[].slice.call(document.querySelectorAll('.section-divider'));
+  var extras=[].slice.call(document.querySelectorAll('.toc, .intro-note, .container > p'));
+  var noResult=document.getElementById('gsearch-noresult');
+  var countEl=document.getElementById('gsearch-count');
+  var qSpan=document.getElementById('gsearch-q');
+  terms.forEach(function(t){ t._text=(t.textContent||'').toLowerCase(); });
+  var missTimer=null, logged={};
+  function logMiss(q){ if(!q||q.length<2||logged[q]) return; logged[q]=1; if(window.ablTrack) ablTrack('glossary_search_miss',{term:q}); }
+  function run(){
+    var raw=input.value.trim(), q=raw.toLowerCase();
+    clearTimeout(missTimer);
+    if(!q){
+      terms.forEach(function(t){t.style.display='';});
+      dividers.forEach(function(d){d.style.display='';});
+      extras.forEach(function(e){e.style.display='';});
+      noResult.hidden=true; countEl.textContent=''; return;
+    }
+    extras.forEach(function(e){e.style.display='none';});
+    var n=0;
+    terms.forEach(function(t){ var m=t._text.indexOf(q)>-1; t.style.display=m?'':'none'; if(m)n++; });
+    dividers.forEach(function(d){
+      var el=d.nextElementSibling, any=false;
+      while(el && !(el.classList && el.classList.contains('section-divider'))){
+        if(el.classList && el.classList.contains('term') && el.style.display!=='none'){any=true;break;}
+        el=el.nextElementSibling;
+      }
+      d.style.display=any?'':'none';
+    });
+    countEl.textContent=n+(n===1?' match':' matches');
+    if(n===0){ qSpan.textContent=raw; noResult.hidden=false; missTimer=setTimeout(function(){logMiss(q);},1400); }
+    else noResult.hidden=true;
+  }
+  input.addEventListener('input',run);
+  input.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){ var q=input.value.trim().toLowerCase(); if(q && !terms.some(function(t){return t._text.indexOf(q)>-1;})) logMiss(q); }
+  });
+})();
+</script>
 </body>
 </html>
