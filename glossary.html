@@ -545,7 +545,7 @@
       d.style.display=any?'':'none';
     });
     countEl.textContent=n+(n===1?' match':' matches');
-    if(n===0){ qSpan.textContent=raw; noResult.hidden=false; missTimer=setTimeout(function(){logMiss(q);},1400); }
+    if(n===0){ qSpan.textContent=raw; var sg=document.getElementById('gsearch-suggest'); if(sg) sg.href='/?q='+encodeURIComponent(raw)+'#suggest'; noResult.hidden=false; missTimer=setTimeout(function(){logMiss(q);},1400); }
     else noResult.hidden=true;
   }
   input.addEventListener('input',run);

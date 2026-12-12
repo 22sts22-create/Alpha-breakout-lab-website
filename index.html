@@ -950,6 +950,34 @@ body.banner-open .hero{padding-top:128px;}
   </div>
 </section>
 
+<!-- SUGGESTION BOX -->
+<section class="cta-section" id="suggest" style="padding-top:30px;">
+  <div class="section-inner" style="max-width:660px;">
+    <div class="sub-tag" style="text-align:center;">Got An Idea?</div>
+    <div class="cta-big" style="font-size:clamp(30px,4vw,46px);">SUGGESTION BOX</div>
+    <div class="cta-sub" style="margin-bottom:30px;">Found a bug, want a term defined, or have a feature idea? Tell us — we read every one. This site is built on what you ask for.</div>
+    <div class="sub-card" style="text-align:left;max-width:560px;margin:0 auto;">
+      <div class="sub-card-top"></div>
+      <div class="sub-card-body">
+        <form name="suggestions" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="sub-form" id="suggest-form">
+          <input type="hidden" name="form-name" value="suggestions">
+          <p hidden><label>Leave this blank: <input name="bot-field"></label></p>
+          <div class="sub-field">
+            <label class="sub-label" for="sg-msg">Your suggestion</label>
+            <textarea id="sg-msg" name="message" class="sub-input" rows="4" placeholder="A term we're missing, a bug you hit, a feature idea…" required style="resize:vertical;font-family:'Rajdhani',sans-serif;line-height:1.5;"></textarea>
+          </div>
+          <div class="sub-field">
+            <label class="sub-label" for="sg-email">Email <span style="opacity:.55;text-transform:none;letter-spacing:0;">— optional, only if you want a reply</span></label>
+            <input id="sg-email" type="email" name="email" class="sub-input" placeholder="you@email.com" autocomplete="email">
+          </div>
+          <button type="submit" class="sub-btn">Send Suggestion</button>
+        </form>
+        <div class="sub-success" id="suggest-success">✓ Got it — thank you. We read every suggestion.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-inner">
@@ -1204,6 +1232,32 @@ document.querySelectorAll('.series-card,.social-card,.slogan-item').forEach(el=>
     if(ddt){ ddt.addEventListener('click',function(e){ if(window.matchMedia('(max-width:900px)').matches){ e.preventDefault(); e.stopPropagation(); dd.classList.toggle('open'); } }); }
   });
   document.addEventListener('click',function(e){ if(nav.classList.contains('open') && !nav.contains(e.target)) close(); });
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('suggest-form');
+  if(!f) return;
+  // Pre-fill from a glossary "suggest this term" link (/?q=TERM#suggest)
+  try{
+    var q=new URLSearchParams(location.search).get('q');
+    if(q){ var m=document.getElementById('sg-msg'); if(m) m.value='Please add a glossary term: '+q; }
+  }catch(e){}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var body=new URLSearchParams(new FormData(f)).toString();
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
+      .then(function(r){
+        if(!r.ok) throw new Error('bad status');
+        f.style.display='none';
+        var s=document.getElementById('suggest-success'); if(s) s.style.display='block';
+        if(window.ablTrack) ablTrack('suggestion_submitted');
+      })
+      .catch(function(){
+        var s=document.getElementById('suggest-success');
+        if(s){ s.textContent="That didn't go through — please try again in a moment."; s.style.color='var(--red)'; s.style.borderColor='rgba(255,68,102,.25)'; s.style.background='rgba(255,68,102,.08)'; s.style.display='block'; }
+      });
+  });
 })();
 </script>
 </body>
