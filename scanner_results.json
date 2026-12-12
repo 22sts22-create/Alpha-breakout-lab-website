@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-11T12:11:45Z",
-  "generated_date": "2026-12-11",
+  "generated_at": "2026-12-12T12:24:17Z",
+  "generated_date": "2026-12-12",
   "universe_size": 93,
   "universe_groups": {
     "AI / Tech": [
@@ -131,6 +131,26 @@
     "min_volume": 500000,
     "strategy": "MA15 x MA65 crossover"
   },
-  "results": [],
+  "results": [
+    {
+      "ticker": "PINS",
+      "price": 20.5,
+      "ma15": 19.9,
+      "ma65": 19.92,
+      "gap_pct": -0.12,
+      "avg_vol": 969225,
+      "rsi": 54.5,
+      "rsi_label": "neutral",
+      "vsurge": 0.66,
+      "freshness": "NEAR CROSS",
+      "added_date": "2026-11-01",
+      "days_on_watchlist": 41,
+      "keyword_hit": false,
+      "news_sentiment": null,
+      "news": [
+        "UK Government Confirms Social Media Ban for Children Under 16"
+      ]
+    }
+  ],
   "news_hits": []
 }
