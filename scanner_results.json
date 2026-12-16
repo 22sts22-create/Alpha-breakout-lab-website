@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15T16:54:52Z",
-  "generated_date": "2026-12-15",
+  "generated_at": "2026-12-16T10:14:59Z",
+  "generated_date": "2026-12-16",
   "universe_size": 94,
   "universe_groups": {
     "AI / Tech": [
@@ -135,40 +135,40 @@
   "results": [
     {
       "ticker": "PINS",
-      "price": 19.57,
-      "ma15": 20.12,
+      "price": 19.36,
+      "ma15": 20.28,
       "ma65": 19.93,
-      "gap_pct": 0.92,
-      "avg_vol": 981149,
-      "rsi": 47.2,
+      "gap_pct": 1.77,
+      "avg_vol": 996311,
+      "rsi": 45.7,
       "rsi_label": "neutral",
-      "vsurge": 0.63,
-      "freshness": "TODAY",
+      "vsurge": 0.98,
+      "freshness": "1 DAY AGO",
       "added_date": "2026-11-01",
-      "days_on_watchlist": 44,
+      "days_on_watchlist": 45,
       "keyword_hit": false,
       "news_sentiment": null,
       "news": []
     },
     {
       "ticker": "AMZN",
-      "price": 253.33,
-      "ma15": 255.33,
-      "ma65": 255.12,
-      "gap_pct": 0.08,
-      "avg_vol": 1644987,
-      "rsi": 47.5,
+      "price": 250.92,
+      "ma15": 255.04,
+      "ma65": 255.08,
+      "gap_pct": -0.02,
+      "avg_vol": 1602073,
+      "rsi": 45.6,
       "rsi_label": "neutral",
-      "vsurge": 0.79,
-      "freshness": "TODAY",
+      "vsurge": 0.76,
+      "freshness": "1 DAY AGO",
       "added_date": "2026-11-01",
-      "days_on_watchlist": 44,
+      "days_on_watchlist": 45,
       "keyword_hit": false,
       "news_sentiment": "positive",
       "news": [
-        "Triton Digital Integrates Sounder AI with Amazon Ads for Podcast Brand Safe",
-        "Amazon and Santander Launch BNPL Partnership in Ireland",
-        "Amazon Warehouse Workers in Redlands Launch Unionization Campaign"
+        "Teamsters Union Conducts Coordinated Walkouts at Amazon Facilities",
+        "Amazon Expands Ultra-Fast Delivery Service to Over 300 Communities",
+        "Triton Digital Integrates Sounder AI with Amazon Ads for Podcast Brand Safe"
       ]
     }
   ],
