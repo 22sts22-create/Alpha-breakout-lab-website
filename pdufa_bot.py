@@ -388,6 +388,25 @@ def format_iso_date(date_str):
     return "2026-12-31"
 
 
+def clean_description(text, limit=240):
+    """Strip SEC-filing boilerplate from an auto-detected note; truncate on a word boundary."""
+    if not text:
+        return ""
+    t = text
+    t = re.sub(r'\bEX-?99\.1\b\s*\d*', ' ', t, flags=re.I)
+    t = re.sub(r'\bexhibit\s*99\.1\b', ' ', t, flags=re.I)
+    t = re.sub(r'\b[\w-]+\.htm\b', ' ', t, flags=re.I)
+    t = re.sub(r'UNITED STATES SECURITIES AND EXCHANGE COMMISSION[^\u2022.]*', ' ', t, flags=re.I)
+    t = re.sub(r'\bFORM\s*8-K\b', ' ', t, flags=re.I)
+    t = re.sub(r'\b0\d{6,}\b', ' ', t)
+    t = re.sub(r'\b\d{10,}\b', ' ', t)
+    t = re.sub(r'\b(FALSE|TRUE|Document)\b', ' ', t)
+    t = re.sub(r'\s{2,}', ' ', t).strip()
+    if len(t) > limit:
+        t = re.sub(r'\s+\S*$', '', t[:limit]).strip() + '\u2026'
+    return t
+
+
 def build_new_entry(finding):
     """Build a new PDUFA_DATA entry from a finding."""
     ticker = finding.get("ticker", "TBD")
@@ -397,7 +416,7 @@ def build_new_entry(finding):
     month_color = MONTH_COLORS.get(month, "#475569")
     iso_date = format_iso_date(pdufa_date)
     source = finding.get("source", "SEC Filing")
-    description = finding.get("description", "")[:200]
+    description = clean_description(finding.get("description", ""))
 
     return {
         "month": month,

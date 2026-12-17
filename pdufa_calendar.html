@@ -795,6 +795,11 @@
     <button class="filter-btn" onclick="filterTable('watchlist', this)">Watchlist</button>
   </div>
 
+  <div class="pdufa-search">
+    <input type="search" id="pdufa-search" placeholder="Search ticker, company, or drug — e.g. KYTX, Kyverna, Rett…" autocomplete="off" aria-label="Search catalysts">
+    <span id="pdufa-search-count" class="pdufa-search-count"></span>
+  </div>
+
   <!-- ══════════════════════════════ TABLE ══════════════════════════════ -->
   <div class="table-wrap">
     <table id="pdufa-table">
@@ -919,7 +924,7 @@
 
 <!-- ══════════════════════════════ PDUFA PRO ══════════════════════════════ -->
 <div class="container">
-  <div class="pro-box">
+  <div class="pro-box" id="pro">
     <div class="pro-inner">
       <div class="pro-copy">
         <div class="pro-kicker">💎 PDUFA Pro</div>
@@ -953,6 +958,18 @@
     background:linear-gradient(90deg,var(--gold),var(--accent));}
   .pro-manage{display:block;font-family:'DM Sans',sans-serif;font-size:12.5px;color:var(--muted);text-decoration:underline;text-align:center;margin-top:4px;transition:color .15s;}
   .pro-manage:hover{color:var(--gold);}
+  /* ── Catalyst search bar ── */
+  .pdufa-search{position:relative;margin:0 0 16px;}
+  .pdufa-search input{width:100%;background:rgba(15,21,39,.55);border:1px solid rgba(148,163,184,.22);border-radius:10px;padding:12px 96px 12px 16px;color:#e6ebf5;font-family:inherit;font-size:15px;outline:none;transition:border-color .15s;}
+  .pdufa-search input:focus{border-color:var(--accent,#00f5ff);}
+  .pdufa-search input::placeholder{color:#8792ab;}
+  .pdufa-search-count{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:#8792ab;font-size:12px;font-family:'DM Mono',monospace;pointer-events:none;}
+  /* ── Pro teaser inside expanded panels ── */
+  .pro-teaser{margin-top:14px;padding:14px 16px;border:1px dashed rgba(245,158,11,.4);border-radius:10px;background:linear-gradient(135deg,rgba(245,158,11,.06),rgba(124,58,237,.05));}
+  .pro-teaser-head{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:1px;color:var(--gold,#ffd700);text-transform:uppercase;margin-bottom:8px;}
+  .pro-teaser-item{font-size:13px;color:#cbd5e1;margin:4px 0;}
+  .pro-teaser-item b{color:#fff;}
+  .pro-teaser-cta{display:inline-block;margin-top:9px;font-size:13px;color:var(--gold,#ffd700);text-decoration:underline;}
   .pro-inner{display:flex;gap:40px;align-items:center;flex-wrap:wrap;justify-content:space-between;}
   .pro-copy{flex:1.4;min-width:300px;}
   .pro-kicker{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:2px;
@@ -1427,7 +1444,7 @@ const PDUFA_DATA = [
     cap: "Unknown",
     risk: "HIGH",
     notes: "Auto-detected from SEC EDGAR 8-K. Verify details in SEC filing. EX-99.1 2 anab-ex99_1.htm EX-99.1 EX-99.1 Exhibit 99.1 Anaptys Announces Second Quarter and Transitional Fiscal Year 2026 Financial Results and Provides Business Update • Jemperli global net sales of",
-    type: "standard"
+    type: "watchlist"
   },
   {
     month: "FEBRUARY",
@@ -2106,6 +2123,38 @@ function newBadge(row) {
   return (dropped >= 0 && dropped <= 7) ? ' <span class="new-badge">🆕 NEW</span>' : "";
 }
 
+// Clean SEC-filing junk out of auto-detected notes and truncate at a word boundary.
+function cleanNote(s){
+  if(!s) return s;
+  let t = String(s)
+    .replace(/\bEX-?99\.1\b\s*\d*/gi, ' ')
+    .replace(/\bexhibit\s*99\.1\b/gi, ' ')
+    .replace(/\b[\w-]+\.htm\b/gi, ' ')
+    .replace(/UNITED STATES SECURITIES AND EXCHANGE COMMISSION[^•.]*/gi, ' ')
+    .replace(/\bFORM\s*8-K\b/gi, ' ')
+    .replace(/\b0\d{6,}\b/g, ' ')
+    .replace(/\b\d{10,}\b/g, ' ')
+    .replace(/\b(FALSE|TRUE|Document)\b/g, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\s+([.,;:•])/g, '$1')
+    .replace(/[•\s]+$/, '')
+    .trim();
+  if (t.length >= 120 && !/[.!?)\]"']$/.test(t)) {
+    t = t.replace(/[\s•]*\S*$/, '').trim() + '…';
+  }
+  return t;
+}
+
+// Freemium teaser shown inside every expanded event panel.
+function proTeaserBlock(){
+  return `<div class="pro-teaser" style="grid-column:1 / -1;">
+      <div class="pro-teaser-head">🔒 Unlock with PDUFA Pro — $9/mo</div>
+      <div class="pro-teaser-item">🔒 <b>Financial health</b> — cash on hand, quarterly burn, runway &amp; dilution risk</div>
+      <div class="pro-teaser-item">🔒 <b>Insider signals</b> — Form 4 buying &amp; selling, flagged automatically</div>
+      <a class="pro-teaser-cta" href="#pro">See what Pro includes →</a>
+    </div>`;
+}
+
 function renderTable(data) {
   const tbody = document.getElementById("table-body");
   tbody.innerHTML = "";
@@ -2129,7 +2178,7 @@ function renderTable(data) {
       <td><span class="indication">${row.indication}</span></td>
       <td><span class="cap-badge" style="${capBadgeStyle(row.cap)}">${row.cap}</span></td>
       <td><span class="risk-badge ${riskClass}">${row.risk}</span>${poaBadgeCell(row)}</td>
-      <td><span class="notes">${row.notes}</span></td>
+      <td><span class="notes">${cleanNote(row.notes)}</span></td>
     `;
 
     const expandTr = document.createElement("tr");
@@ -2144,8 +2193,9 @@ function renderTable(data) {
             <div class="expand-item"><label>PDUFA Date</label><p>${row.date}</p></div>
             <div class="expand-item"><label>Market Cap Category</label><p>${row.cap}</p></div>
             <div class="expand-item"><label>Risk Assessment</label><p>${row.risk}</p></div>
-            <div class="expand-item" style="grid-column: 1 / -1;"><label>Full Notes</label><p>${row.notes}</p></div>
+            <div class="expand-item" style="grid-column: 1 / -1;"><label>Full Notes</label><p>${cleanNote(row.notes)}</p></div>
             ${poaExplainBlock(row)}
+            ${proTeaserBlock()}
             ${catActions(row, i)}
           </div>
         </div>
@@ -2162,18 +2212,50 @@ function toggleExpand(i) {
   if (el) el.classList.toggle("open");
 }
 
-function filterTable(type, btn) {
-  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
+let ACTIVE_FILTER = "all", SEARCH_TERM = "";
 
+function runView() {
   const base = liveData();   // already expired-filtered + sorted
   let filtered;
-  if (type === "all") filtered = base;
-  else if (type === "watchlist") filtered = base.filter(r => r.type === "watchlist");
-  else filtered = base.filter(r => r.risk === type || (r.risk === "VERY HIGH" && type === "HIGH"));
+  if (ACTIVE_FILTER === "all") filtered = base;
+  else if (ACTIVE_FILTER === "watchlist") filtered = base.filter(r => r.type === "watchlist");
+  else filtered = base.filter(r => r.risk === ACTIVE_FILTER || (r.risk === "VERY HIGH" && ACTIVE_FILTER === "HIGH"));
+
+  const q = SEARCH_TERM.trim().toLowerCase();
+  if (q) filtered = filtered.filter(r =>
+    ((r.ticker||"")+" "+(r.company||"")+" "+(r.drug||"")+" "+(r.indication||"")+" "+(r.notes||"")).toLowerCase().indexOf(q) > -1);
+
+  const cnt = document.getElementById("pdufa-search-count");
+  if (cnt) cnt.textContent = q ? (filtered.length + (filtered.length === 1 ? " match" : " matches")) : "";
 
   renderTable(filtered);
+  return filtered.length;
 }
+
+function filterTable(type, btn) {
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  ACTIVE_FILTER = type;
+  runView();
+}
+
+(function wirePdufaSearch(){
+  const input = document.getElementById("pdufa-search");
+  if (!input) return;
+  let missT = null; const logged = {};
+  input.addEventListener("input", function(){
+    SEARCH_TERM = input.value;
+    const n = runView();
+    clearTimeout(missT);
+    const q = input.value.trim().toLowerCase();
+    if (n === 0 && q.length >= 2){
+      missT = setTimeout(function(){
+        if (logged[q]) return; logged[q] = 1;
+        if (window.ablTrack) ablTrack("pdufa_search_miss", { q: q });
+      }, 1400);
+    }
+  });
+})();
 
 // Relocate the email-capture + PDUFA Pro boxes to the top of the page.
 (function moveConvertBlocks(){
