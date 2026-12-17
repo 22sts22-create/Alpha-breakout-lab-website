@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16T10:14:59Z",
-  "generated_date": "2026-12-16",
+  "generated_at": "2026-12-17T03:24:17Z",
+  "generated_date": "2026-12-17",
   "universe_size": 94,
   "universe_groups": {
     "AI / Tech": [
@@ -135,40 +135,40 @@
   "results": [
     {
       "ticker": "PINS",
-      "price": 19.36,
-      "ma15": 20.28,
+      "price": 19.02,
+      "ma15": 20.32,
       "ma65": 19.93,
-      "gap_pct": 1.77,
-      "avg_vol": 996311,
-      "rsi": 45.7,
+      "gap_pct": 1.93,
+      "avg_vol": 1013783,
+      "rsi": 43.3,
       "rsi_label": "neutral",
-      "vsurge": 0.98,
-      "freshness": "1 DAY AGO",
+      "vsurge": 0.81,
+      "freshness": "2 DAYS AGO",
       "added_date": "2026-11-01",
-      "days_on_watchlist": 45,
+      "days_on_watchlist": 46,
       "keyword_hit": false,
       "news_sentiment": null,
       "news": []
     },
     {
       "ticker": "AMZN",
-      "price": 250.92,
-      "ma15": 255.04,
-      "ma65": 255.08,
-      "gap_pct": -0.02,
-      "avg_vol": 1602073,
-      "rsi": 45.6,
+      "price": 250.09,
+      "ma15": 254.9,
+      "ma65": 255.11,
+      "gap_pct": -0.08,
+      "avg_vol": 1625840,
+      "rsi": 44.9,
       "rsi_label": "neutral",
-      "vsurge": 0.76,
-      "freshness": "1 DAY AGO",
+      "vsurge": 1.11,
+      "freshness": "2 DAYS AGO",
       "added_date": "2026-11-01",
-      "days_on_watchlist": 45,
+      "days_on_watchlist": 46,
       "keyword_hit": false,
-      "news_sentiment": "positive",
+      "news_sentiment": null,
       "news": [
-        "Teamsters Union Conducts Coordinated Walkouts at Amazon Facilities",
-        "Amazon Expands Ultra-Fast Delivery Service to Over 300 Communities",
-        "Triton Digital Integrates Sounder AI with Amazon Ads for Podcast Brand Safe"
+        "ButterflyMX Integrates with Amazon Key for Secure Property Access",
+        "Research Highlights Divergent AI Visibility Strategies for Amazon and Walma",
+        "AWS Partners with CelcomDigi to Launch AI Assistant in Malaysia"
       ]
     }
   ],
