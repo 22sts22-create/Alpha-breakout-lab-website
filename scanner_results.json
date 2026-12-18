@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T03:24:17Z",
-  "generated_date": "2026-12-17",
+  "generated_at": "2026-12-18T02:35:36Z",
+  "generated_date": "2026-12-18",
   "universe_size": 94,
   "universe_groups": {
     "AI / Tech": [
@@ -134,41 +134,24 @@
   },
   "results": [
     {
-      "ticker": "PINS",
-      "price": 19.02,
-      "ma15": 20.32,
-      "ma65": 19.93,
-      "gap_pct": 1.93,
-      "avg_vol": 1013783,
-      "rsi": 43.3,
-      "rsi_label": "neutral",
-      "vsurge": 0.81,
-      "freshness": "2 DAYS AGO",
-      "added_date": "2026-11-01",
-      "days_on_watchlist": 46,
-      "keyword_hit": false,
-      "news_sentiment": null,
-      "news": []
-    },
-    {
       "ticker": "AMZN",
-      "price": 250.09,
-      "ma15": 254.9,
-      "ma65": 255.11,
-      "gap_pct": -0.08,
-      "avg_vol": 1625840,
-      "rsi": 44.9,
+      "price": 259.49,
+      "ma15": 255.91,
+      "ma65": 255.32,
+      "gap_pct": 0.23,
+      "avg_vol": 1624995,
+      "rsi": 53.4,
       "rsi_label": "neutral",
-      "vsurge": 1.11,
-      "freshness": "2 DAYS AGO",
+      "vsurge": 0.94,
+      "freshness": "TODAY",
       "added_date": "2026-11-01",
-      "days_on_watchlist": 46,
+      "days_on_watchlist": 47,
       "keyword_hit": false,
       "news_sentiment": null,
       "news": [
-        "ButterflyMX Integrates with Amazon Key for Secure Property Access",
-        "Research Highlights Divergent AI Visibility Strategies for Amazon and Walma",
-        "AWS Partners with CelcomDigi to Launch AI Assistant in Malaysia"
+        "Amazon Advances Reclaimed Water Project for Canton Data Center",
+        "New York City Council Passes Delivery Protection Act Targeting Amazon's DSP",
+        "Amazon Joins Voluntary AI Safety Agreement"
       ]
     }
   ],
