@@ -134,7 +134,7 @@ WATCHLIST_GROUPS = {
     "Biotech":          ["RXRX","BEAM","EDIT","NTLA","SANA","ARKG"],
     "Energy / Nuclear": ["SMR","OKLO","UUUU","CCJ","NNE","BWXT","VST","CEG"],
     "EV / Auto":        ["TSLA","RIVN","LCID"],
-    "Consumer":         ["AMZN","META","GOOGL","NFLX","SPOT","SNAP","PINS","SBUX","DELL"],
+    "Consumer":         ["AMZN","META","GOOGL","NFLX","SPOT","SNAP","PINS","SBUX","DELL","PG"],
     "Finance":          ["JPM","BAC","GS","MS","C","WFC"],
     "Healthcare":       ["UNH","CVS","HCA","THC"],
     "Industrial":       ["CAT","DE","HON","MMM","GE","ETN","BOBS"],
