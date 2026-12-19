@@ -122,6 +122,13 @@
   .term-plain strong{color:var(--accent2);font-weight:500;}
   .term-context{color:var(--muted);font-size:14.5px;border-top:1px dashed var(--line);padding-top:10px;}
   .term-context strong{color:var(--green);font-weight:600;}
+  .term-deep{margin-top:10px;}
+  .term-deep>summary{cursor:pointer;color:var(--green);font-weight:600;font-size:13.5px;list-style:none;border-top:1px dashed var(--line);padding-top:10px;}
+  .term-deep>summary::-webkit-details-marker{display:none;}
+  .term-deep>summary::before{content:'▸ ';}
+  .term-deep[open]>summary::before{content:'▾ ';}
+  .term-deep>summary:hover{color:var(--accent2);}
+  .term-deep .term-context{border-top:none;padding-top:8px;}
 
   .intro-note{background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.25);border-radius:10px;padding:18px 20px;margin:32px 0 8px;font-size:15px;color:var(--fg);}
 
@@ -226,6 +233,10 @@
 
   <div class="intro-note">
     New here? <strong style="color:var(--accent2);">Start at the top</strong> — the first two sections cover the words every trader needs before anything else. Each entry has a <strong style="color:var(--accent2);">plain definition</strong>, and many add a <strong style="color:var(--green);">Trader's Insight</strong> — the earned lesson that tells you why it actually matters.
+  </div>
+
+  <div style="max-width:720px;margin:0 auto 14px;text-align:center;font-size:12.5px;line-height:1.6;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:10px 16px;">
+    <strong style="color:var(--fg);">Educational only — not financial advice.</strong> The reaction ranges in the FDA section are typical, documented patterns, not predictions. Always do your own research.
   </div>
 
   <div class="gsearch">
@@ -699,7 +710,10 @@
     <h3 class="term-name">Phase 3 Topline Results <a class="anchor" href="#phase-3" aria-label="Link to Phase 3 Results">#</a></h3>
     <div class="term-plain"><strong>Plain:</strong> The pivotal, late-stage trial the FDA filing hinges on — the make-or-break readout.</div>
     <div class="term-context"><strong>How it reacts:</strong> The single biggest mover in biotech. A clean hit can send a small-cap <strong>+50% to +100%+</strong>; a miss can take it <strong>−50% to −80%</strong>, and for a one-drug company a failure can be near-terminal. The asymmetry is the lesson: failures are, on average, more violent than successes are rewarding.</div>
-    <div class="term-context"><strong>Regime read:</strong> On a win, the same arc tends to repeat — a sharp run, a dead-cat bounce, then a fade — but the market's mood sets the speed. In a <strong>bull tape</strong> it compresses into about a day: a violent premarket gap (a $3 name can print $30), a sell-off at the open as early money takes profit, a midday settle, then often a violent run into power hour that blows off near its highs and tanks hard before the close — followed by a dead-cat bounce the next morning (into ~11:30–noon) that fades. In a <strong>bear tape</strong> it's muted: often the premarket spike <em>is</em> the whole move and it bleeds lower all session, or the same run-and-bounce arc stretches across two days instead of one. Read the market before you read the stock. On a <strong>miss</strong>, it's the mirror image — it tanks hard and fast; when the dump comes premarket, an oversold bounce is often catchable in the first hour before it resumes lower. These are observed tendencies, not guarantees — size and timing vary wildly.</div>
+    <details class="term-deep">
+      <summary>Deep dive: the intraday arc by market regime</summary>
+      <div class="term-context"><strong>Regime read:</strong> On a win, the same arc tends to repeat — a sharp run, a dead-cat bounce, then a fade — but the market's mood sets the speed. In a <strong>bull tape</strong> it compresses into about a day: a violent premarket gap (a $3 name can print $30), a sell-off at the open as early money takes profit, a midday settle, then often a violent run into power hour that blows off near its highs and tanks hard before the close — followed by a dead-cat bounce the next morning (into ~11:30–noon) that fades. In a <strong>bear tape</strong> it's muted: often the premarket spike <em>is</em> the whole move and it bleeds lower all session, or the same run-and-bounce arc stretches across two days instead of one. Read the market before you read the stock. On a <strong>miss</strong>, it's the mirror image — it tanks hard and fast; when the dump comes premarket, an oversold bounce is often catchable in the first hour before it resumes lower. These are observed tendencies, not guarantees — size and timing vary wildly.</div>
+    </details>
   </div>
 
   <div class="term" id="phase-2">
