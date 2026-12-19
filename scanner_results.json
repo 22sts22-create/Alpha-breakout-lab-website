@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-18T02:35:36Z",
-  "generated_date": "2026-12-18",
-  "universe_size": 94,
+  "generated_at": "2026-12-19T02:26:17Z",
+  "generated_date": "2026-12-19",
+  "universe_size": 97,
   "universe_groups": {
     "AI / Tech": [
       "NVDA",
@@ -84,7 +84,8 @@
       "SNAP",
       "PINS",
       "SBUX",
-      "DELL"
+      "DELL",
+      "PG"
     ],
     "Finance": [
       "JPM",
@@ -122,7 +123,9 @@
     ],
     "ETF": [
       "SPY",
-      "QQQ"
+      "QQQ",
+      "QNDX",
+      "SCHD"
     ]
   },
   "data_source": "Alpaca IEX (end-of-day)",
@@ -134,24 +137,87 @@
   },
   "results": [
     {
-      "ticker": "AMZN",
-      "price": 259.49,
-      "ma15": 255.91,
-      "ma65": 255.32,
-      "gap_pct": 0.23,
-      "avg_vol": 1624995,
-      "rsi": 53.4,
-      "rsi_label": "neutral",
-      "vsurge": 0.94,
+      "ticker": "AVGO",
+      "price": 391.28,
+      "ma15": 341.2,
+      "ma65": 340.18,
+      "gap_pct": 0.3,
+      "avg_vol": 1127869,
+      "rsi": 67.6,
+      "rsi_label": "strong",
+      "vsurge": 1.36,
       "freshness": "TODAY",
       "added_date": "2026-11-01",
+      "days_on_watchlist": 48,
+      "keyword_hit": false,
+      "news_sentiment": "positive",
+      "news": [
+        "Reports of SpaceX-Broadcom AI Chip Partnership Denied",
+        "SpaceX Developing AI Chip With Broadcom",
+        "Broadcom Announces New Continuous Security Capabilities for TrueSource Data"
+      ]
+    },
+    {
+      "ticker": "PLTR",
+      "price": 204.31,
+      "ma15": 182.64,
+      "ma65": 182.5,
+      "gap_pct": 0.07,
+      "avg_vol": 615706,
+      "rsi": 67.7,
+      "rsi_label": "strong",
+      "vsurge": 1.22,
+      "freshness": "TODAY",
+      "added_date": "2026-11-01",
+      "days_on_watchlist": 48,
+      "keyword_hit": false,
+      "news_sentiment": "mixed",
+      "news": [
+        "Reports of New York Attorney General Investigation into Palantir",
+        "Mizuho Adjusts Palantir Price Target to $230",
+        "Zeta Global and Palantir Expand Partnership to Include Tealium's Data Infra"
+      ]
+    },
+    {
+      "ticker": "AMZN",
+      "price": 264.68,
+      "ma15": 256.61,
+      "ma65": 255.52,
+      "gap_pct": 0.42,
+      "avg_vol": 1596487,
+      "rsi": 57.3,
+      "rsi_label": "neutral",
+      "vsurge": 0.94,
+      "freshness": "1 DAY AGO",
+      "added_date": "2026-11-01",
+      "days_on_watchlist": 48,
+      "keyword_hit": false,
+      "news_sentiment": "negative",
+      "news": [
+        "Amazon Partners with Zipline for Drone Delivery",
+        "Amazon MGM Studios and IO Interactive Announce Sequel to 007 First Light",
+        "Amazon Pay India CEO Vikas Bansal Resigns"
+      ]
+    },
+    {
+      "ticker": "SHOP",
+      "price": 165.85,
+      "ma15": 153.03,
+      "ma65": 153.51,
+      "gap_pct": -0.31,
+      "avg_vol": 607390,
+      "rsi": 62.2,
+      "rsi_label": "strong",
+      "vsurge": 0.99,
+      "freshness": "NEAR CROSS",
+      "added_date": "2026-11-02",
       "days_on_watchlist": 47,
       "keyword_hit": false,
-      "news_sentiment": null,
+      "news_sentiment": "positive",
       "news": [
-        "Amazon Advances Reclaimed Water Project for Canton Data Center",
-        "New York City Council Passes Delivery Protection Act Targeting Amazon's DSP",
-        "Amazon Joins Voluntary AI Safety Agreement"
+        "Supermetrics Integrates Shopify Data into New ChatGPT Marketing Plugin",
+        "Piper Sandler Raises Shopify Price Target",
+        "Mizuho Securities Maintains Shopify Buy Rating and Raises Price Target"
       ]
     }
   ],
