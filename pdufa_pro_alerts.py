@@ -55,6 +55,8 @@ DIGEST_WEEKDAY= int(os.environ.get("DIGEST_WEEKDAY", "0"))       # 0 = Monday
 ALERT_WINDOWS = [int(x) for x in os.environ.get("ALERT_WINDOWS", "7,1").split(",") if x.strip()]
 FORCE_RUN     = os.environ.get("FORCE_RUN", "") == "1"           # build digest even if not the weekday
 DRY_RUN       = os.environ.get("DRY_RUN", "") == "1"             # force preview file instead of a draft
+DISCOVER      = os.environ.get("ALERT_DISCOVER", "1") == "1"      # also alert on brand-new dates (mirror the free bot)
+HEARTBEAT_URL = os.environ.get("HEARTBEAT_URL", "")              # dead-man's-switch ping (e.g. healthchecks.io) every run
 
 # ── MailerLite (PAID group — separate from the free alerts list) ──────────────
 MAILERLITE_API_KEY  = os.environ.get("MAILERLITE_API_KEY", "")
@@ -275,6 +277,59 @@ def pushover(msg):
         log.warning(f"pushover failed: {e}")
 
 
+def heartbeat():
+    """Ping a dead-man's-switch (e.g. healthchecks.io) so a silent or dead VPS cron
+    is visible — even on weeks with nothing to send. Set HEARTBEAT_URL to enable.
+    Only fires on a successful run, so a missed ping means 'something's wrong'."""
+    if not HEARTBEAT_URL:
+        return
+    try:
+        requests.get(HEARTBEAT_URL, timeout=10)
+        log.info("heartbeat pinged")
+    except Exception as e:
+        log.warning(f"heartbeat failed: {e}")
+
+
+# ── New-catalyst alert (mirrors the free bot, so paid never gets less) ────────
+def run_discoveries(events, pro, sent):
+    """Alert the moment a brand-new catalyst appears on the calendar — the Pro
+    counterpart to the free bot's 'new date found' email, with Pro financials.
+    The FIRST run after deploy SEEDS silently: it marks everything already on the
+    calendar as seen and sends nothing, so it can never blast the whole list. If
+    the state file is ever lost it simply re-seeds — it fails quiet, never spammy."""
+    valid = [e for e in events
+             if not is_vague(e["date"]) and e.get("isoDate")
+             and e["days"] is not None and e["days"] >= 0]
+
+    def seen_key(e):
+        return f"seen-{e['ticker']}-{e['isoDate']}"
+
+    if "discover-seeded" not in sent:
+        for e in valid:
+            sent.add(seen_key(e))
+        sent.add("discover-seeded")
+        log.info(f"discovery seeded ({len(valid)} existing catalysts marked seen) — no email on first run")
+        return sent, None
+
+    new = [e for e in valid if seen_key(e) not in sent]
+    if not new:
+        log.info("no brand-new catalysts since last run")
+        return sent, None
+
+    new.sort(key=lambda e: e["days"])
+    n = len(new)
+    subject = f"{n} new FDA catalyst{'s' if n != 1 else ''} added — {datetime.now().strftime('%b %d')}"
+    lead = (f"{n} new FDA decision date{'s have' if n != 1 else ' has'} been added to the tracker. "
+            f"Here's the Pro snapshot on each.")
+    html = build_email(new, pro, "New Catalyst Added", lead)
+    ok, msg = deliver(subject, html)
+    if ok:
+        for e in new:
+            sent.add(seen_key(e))
+        pushover(f"{subject} ({msg})")
+    return sent, (subject, [e["ticker"] for e in new], msg)
+
+
 # ── The two modes ───────────────────────────────────────────────────────────--
 def run_digest(events, pro, sent):
     today = datetime.now()
@@ -335,20 +390,33 @@ def main():
 
     events = load_events()
     if not events:
-        log.error("no events — aborting")
+        log.error("no events — aborting (heartbeat NOT pinged, so a dead feed stays visible)")
         return
     pro = load_pro_data()
     sent = load_state()
 
+    results = []
+
+    # New-catalyst alert — fires whenever a brand-new date appears, so the paid
+    # list is never behind the free list. Runs on every invocation.
+    if DISCOVER:
+        sent, r = run_discoveries(events, pro, sent)
+        if r:
+            results.append(r)
+
+    # Countdown — weekly digest (Mondays) or day-window alerts.
     if ALERT_MODE == "windows":
-        sent, result = run_windows(events, pro, sent)
+        sent, r = run_windows(events, pro, sent)
     else:
-        sent, result = run_digest(events, pro, sent)
+        sent, r = run_digest(events, pro, sent)
+    if r:
+        results.append(r)
 
     save_state(sent)
-    if result:
-        subject, tickers, msg = result
+    for subject, tickers, msg in results:
         log.info(f"ALERT: {subject} → {', '.join(tickers)} [{msg}]")
+
+    heartbeat()   # tell the dead-man's-switch we ran — even on a quiet week
     log.info("done.")
 
 
