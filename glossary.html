@@ -232,7 +232,7 @@
       <div id="tg-play">
         <div class="tg-hud">
           <span class="tg-lives" id="tg-lives" aria-label="Lives remaining">❤❤❤</span>
-          <span><span class="tg-score" id="tg-score">0</span> pts &nbsp;·&nbsp; <span class="tg-streak" id="tg-streak">0</span>🔥</span>
+          <span>$<span class="tg-score" id="tg-score">0</span> &nbsp;·&nbsp; <span class="tg-streak" id="tg-streak">0</span>🔥</span>
           <button type="button" class="tg-close" id="tg-close" aria-label="Close game">×</button>
         </div>
         <div class="tg-bar"><span id="tg-bar"></span></div>
@@ -249,7 +249,7 @@
         <h3 id="tg-end-title">Nice run</h3>
         <div class="tg-end-sub" id="tg-end-sub"></div>
         <div class="tg-stats">
-          <div class="tg-stat"><div class="n" id="tg-f-score">0</div><div class="l">Score</div></div>
+          <div class="tg-stat"><div class="n" id="tg-f-score">$0</div><div class="l">Earned</div></div>
           <div class="tg-stat"><div class="n" id="tg-f-streak">0</div><div class="l">Best streak</div></div>
           <div class="tg-stat"><div class="n" id="tg-f-acc">0%</div><div class="l">Accuracy</div></div>
           <div class="tg-stat"><div class="n" id="tg-f-master">0/0</div><div class="l">Mastered</div></div>
@@ -810,11 +810,11 @@
     buttons.forEach(function(b){ b.disabled=true; if(b.getAttribute('data-id')===current.id) b.classList.add('correct'); });
     var right=(chosenId===current.id);
     if(right){
-      var mult=1+Math.floor(streak/3)*0.5; if(mult>3)mult=3;
+      var mult=1+Math.floor(streak/3)*0.25; if(mult>2)mult=2;
       var gained=Math.round(100*mult);
       score+=gained; streak++; if(streak>bestStreakRun)bestStreakRun=streak; correctCount++;
       store.mastery[current.id]=Math.min((store.mastery[current.id]||0)+1,MASTER_AT); save(store);
-      elFb.innerHTML='+'+gained+' pts'+(mult>1?' · '+mult+'× streak':'');
+      elFb.innerHTML='+$'+gained+(mult>1?' · '+mult+'× streak':'');
     } else {
       btn.classList.add('wrong');
       streak=0; lives--;
@@ -837,7 +837,7 @@
     document.getElementById('tg-end-kicker').textContent=cleared?'Deck cleared':'Out of lives';
     document.getElementById('tg-end-title').textContent=cleared?'You cleared the deck!':(acc>=80?'Strong run':'Keep going');
     document.getElementById('tg-end-sub').textContent=cleared?'Every term answered. Survival first — come back to keep them sharp.':'Survival first, profit second. The terms you missed are the ones worth studying.';
-    document.getElementById('tg-f-score').textContent=score;
+    document.getElementById('tg-f-score').textContent='$'+score;
     document.getElementById('tg-f-streak').textContent=bestStreakRun;
     document.getElementById('tg-f-acc').textContent=acc+'%';
     document.getElementById('tg-f-master').textContent=masteredCount()+'/'+TOTAL;
