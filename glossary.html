@@ -72,6 +72,7 @@
     {"@type":"DefinedTerm","name":"Liquidity / Volume","description":"How easily you can buy or sell a stock without moving its price.","url":"https://alphabreakoutlab.com/glossary.html#liquidity-volume"},
     {"@type":"DefinedTerm","name":"Backtesting","description":"Testing a strategy on historical price data to see how it would have performed.","url":"https://alphabreakoutlab.com/glossary.html#backtesting"},
     {"@type":"DefinedTerm","name":"Out-of-Sample Testing","description":"Checking a strategy on data it wasn't developed or tuned on.","url":"https://alphabreakoutlab.com/glossary.html#out-of-sample-testing"},
+    {"@type":"DefinedTerm","name":"Paper Trading","description":"Practicing trades with fake money in real market conditions to learn without risking real capital.","url":"https://alphabreakoutlab.com/glossary.html#paper-trading"},
     {"@type":"DefinedTerm","name":"Curve-Fitting (Overfitting)","description":"Tuning a strategy so tightly to past data that it captures noise instead of a real pattern.","url":"https://alphabreakoutlab.com/glossary.html#curve-fitting"},
     {"@type":"DefinedTerm","name":"Whipsaw","description":"When price rapidly reverses direction, triggering a buy then a sell (or vice versa) at a loss.","url":"https://alphabreakoutlab.com/glossary.html#whipsaw"},
     {"@type":"DefinedTerm","name":"Regime (Market Regime)","description":"The overall character of the market at a given time — trending, choppy, volatile, or calm.","url":"https://alphabreakoutlab.com/glossary.html#regime"},
@@ -198,6 +199,9 @@
   .tg-fl-actions{display:flex;gap:10px;justify-content:center;margin-bottom:10px;}
   .tg-fl-hintrow{text-align:center;font-size:11.5px;color:var(--muted);}
   @media(max-width:520px){.tg-opts{grid-template-columns:1fr;}}
+  .to-top{position:fixed;right:18px;bottom:18px;z-index:900;width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--accent2);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s,border-color .15s,box-shadow .15s;}
+  .to-top.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+  .to-top:hover{border-color:var(--accent);box-shadow:0 6px 20px rgba(0,245,255,.2);}
   footer{border-top:1px solid var(--line);margin-top:56px;padding:32px 0;text-align:center;color:var(--muted);font-size:13px;}
 </style>
 </head>
@@ -342,7 +346,7 @@
     </div>
     <div class="toc-group">
       <a href="#sec-discipline" class="toc-sec">Discipline &amp; Testing</a>
-      <span class="toc-terms"><a href="#backtesting">Backtesting</a>, <a href="#out-of-sample-testing">Out-of-Sample Testing</a>, <a href="#curve-fitting">Curve-Fitting</a>, <a href="#whipsaw">Whipsaw</a>, <a href="#regime">Regime</a></span>
+      <span class="toc-terms"><a href="#backtesting">Backtesting</a>, <a href="#out-of-sample-testing">Out-of-Sample Testing</a>, <a href="#paper-trading">Paper Trading</a>, <a href="#curve-fitting">Curve-Fitting</a>, <a href="#whipsaw">Whipsaw</a>, <a href="#regime">Regime</a></span>
     </div>
     <div class="toc-group">
       <a href="#sec-catalysts" class="toc-sec">FDA Catalysts &amp; Reactions</a>
@@ -643,6 +647,12 @@
     <div class="term-context"><strong>Why it matters:</strong> The single best defense against fooling yourself. If a strategy shines on the data you built it with but falls apart on data it's never seen, the "edge" was just a fit to the past. A real edge survives on unseen data.</div>
   </div>
 
+  <div class="term" id="paper-trading">
+    <h3 class="term-name">Paper Trading <a class="anchor" href="#paper-trading" aria-label="Link to Paper Trading">#</a></h3>
+    <div class="term-plain"><strong>Plain:</strong> Practicing trades with fake money in real market conditions — placing simulated buys and sells to learn without risking a cent.</div>
+    <div class="term-context"><strong>Why it matters:</strong> It's how you test a strategy — and yourself — before real money is on the line. The catch: it can't fully replicate the fear and greed of risking real money, so paper success doesn't guarantee live success — but it will quickly expose a broken plan or sloppy execution. Prove it on paper first; you can do exactly that with the <a href="/simulator.html">strategy simulator</a>.</div>
+  </div>
+
   <div class="term" id="curve-fitting">
     <h3 class="term-name">Curve-Fitting (Overfitting) <a class="anchor" href="#curve-fitting" aria-label="Link to Curve-Fitting">#</a></h3>
     <div class="term-plain"><strong>Plain:</strong> Tuning a strategy so tightly to past data that it captures noise instead of a real pattern.</div>
@@ -735,6 +745,8 @@
   </div>
 
 </div>
+
+<button type="button" class="to-top" id="to-top" aria-label="Back to top" title="Back to top">↑</button>
 
 <footer>
   <div class="container">
@@ -973,6 +985,12 @@
     }
   });
 })();
+</script>
+<script>
+(function(){var b=document.getElementById('to-top');if(!b)return;
+function t(){ if(window.pageYOffset>400) b.classList.add('show'); else b.classList.remove('show'); }
+window.addEventListener('scroll',t,{passive:true}); t();
+b.onclick=function(){ window.scrollTo({top:0,behavior:'smooth'}); };})();
 </script>
 </body>
 </html>
