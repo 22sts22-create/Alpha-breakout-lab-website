@@ -184,6 +184,19 @@
   .tg-stat .l{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-top:2px;}
   .tg-end-btns{display:flex;gap:10px;justify-content:center;}
   .tg-note{margin-top:16px;text-align:center;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;}
+  .tg-cta-btns{display:flex;gap:8px;flex-wrap:wrap;}
+  .tg-card{perspective:1200px;margin-bottom:16px;}
+  .tg-card-inner{position:relative;width:100%;min-height:235px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer;}
+  .tg-card.flipped .tg-card-inner{transform:rotateY(180deg);}
+  .tg-face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:center;}
+  .tg-face-front{align-items:center;text-align:center;}
+  .tg-term{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.5px;color:var(--accent);line-height:1.08;}
+  .tg-face-front .tg-hint{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:12px;}
+  .tg-face-back{transform:rotateY(180deg);justify-content:flex-start;overflow-y:auto;}
+  .tg-b-plain{color:var(--fg);font-size:15px;line-height:1.5;margin-bottom:10px;}
+  .tg-b-why{color:var(--muted);font-size:13.5px;line-height:1.55;border-top:1px dashed var(--line);padding-top:10px;}
+  .tg-fl-actions{display:flex;gap:10px;justify-content:center;margin-bottom:10px;}
+  .tg-fl-hintrow{text-align:center;font-size:11.5px;color:var(--muted);}
   @media(max-width:520px){.tg-opts{grid-template-columns:1fr;}}
   footer{border-top:1px solid var(--line);margin-top:56px;padding:32px 0;text-align:center;color:var(--muted);font-size:13px;}
 </style>
@@ -222,10 +235,13 @@
 
   <div class="tg-cta">
     <div class="tg-cta-txt">
-      <strong>Think you know these?</strong> Test yourself with the Term Challenge — a quick game built from every term on this page.
-      <span class="tg-cta-sub">Three lives, build a streak, and master the deck over time. Progress saves on this device.</span>
+      <strong>Think you know these?</strong> Two ways to drill every term on this page — flip through flashcards, or test yourself in the Term Challenge.
+      <span class="tg-cta-sub">Flashcards train recall; the Challenge adds lives and a streak. Progress saves on this device.</span>
     </div>
-    <button type="button" class="tg-btn" id="tg-launch">▶ Play</button>
+    <div class="tg-cta-btns">
+      <button type="button" class="tg-btn sec" id="tg-launch-flash">🔁 Flashcards</button>
+      <button type="button" class="tg-btn" id="tg-launch">▶ Challenge</button>
+    </div>
   </div>
 
   <div class="tg-overlay" id="tg-overlay" role="dialog" aria-modal="true" aria-label="Term Challenge game">
@@ -258,6 +274,40 @@
         <div class="tg-end-btns">
           <button type="button" class="tg-btn" id="tg-again">Play again</button>
           <button type="button" class="tg-btn sec" id="tg-done">Done</button>
+        </div>
+      </div>
+      <div id="tg-flash" style="display:none;">
+        <div class="tg-hud">
+          <span id="tg-fl-reviewed" style="font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);">0 reviewed</span>
+          <span style="color:var(--muted);font-family:'DM Mono',monospace;font-size:12px;">Mastered <span id="tg-fl-master" style="color:var(--accent2)">0/0</span></span>
+          <button type="button" class="tg-close" id="tg-fl-close" aria-label="Close flashcards">×</button>
+        </div>
+        <div class="tg-bar" id="tg-fl-barwrap"><span id="tg-fl-bar"></span></div>
+        <div class="tg-card" id="tg-fl-card">
+          <div class="tg-card-inner">
+            <div class="tg-face tg-face-front">
+              <div class="tg-term" id="tg-fl-term"></div>
+              <div class="tg-hint">Tap to flip</div>
+            </div>
+            <div class="tg-face tg-face-back">
+              <div class="tg-b-plain" id="tg-fl-plain"></div>
+              <div class="tg-b-why" id="tg-fl-why"></div>
+            </div>
+          </div>
+        </div>
+        <div class="tg-fl-actions" id="tg-fl-actions" style="visibility:hidden;">
+          <button type="button" class="tg-btn sec" id="tg-fl-again">Review again</button>
+          <button type="button" class="tg-btn" id="tg-fl-got">Got it ✓</button>
+        </div>
+        <div class="tg-fl-hintrow" id="tg-fl-hintrow">Space or tap to flip, then rate how you did</div>
+        <div id="tg-fl-done" class="tg-end" style="display:none;">
+          <div class="tg-q-label">Flashcards</div>
+          <h3>Deck reviewed</h3>
+          <div class="tg-end-sub" id="tg-fl-done-sub"></div>
+          <div class="tg-end-btns">
+            <button type="button" class="tg-btn" id="tg-fl-restart">Go again</button>
+            <button type="button" class="tg-btn sec" id="tg-fl-done-btn">Done</button>
+          </div>
         </div>
       </div>
       <div class="tg-note">Play money — not real dollars. This is a vocabulary game for learning, not trading or financial advice.</div>
@@ -749,7 +799,9 @@
     var name=(h?h.textContent:'').replace(/#\s*$/,'').trim();
     var pd=t.querySelector('.term-plain');
     var def=(pd?pd.textContent:'').replace(/^\s*Plain:\s*/i,'').trim();
-    return {id:t.id,name:name,short:shortName(name),def:def};
+    var wc=t.querySelector('.term-context');
+    var why=(wc?wc.textContent:'').replace(/^\s*(Why it matters|How it reacts|Regime read):\s*/i,'').trim();
+    return {id:t.id,name:name,short:shortName(name),def:def,why:why};
   }).filter(function(d){return d.id&&d.def&&d.name;});
   var TOTAL=deck.length;
   if(!TOTAL) return;
@@ -777,6 +829,7 @@
   }
 
   function start(){
+    store=load();
     lives=LIVES;score=0;streak=0;bestStreakRun=0;asked=0;correctCount=0;locked=false;
     var un=deck.filter(function(d){return (store.mastery[d.id]||0)<MASTER_AT;});
     var ma=deck.filter(function(d){return (store.mastery[d.id]||0)>=MASTER_AT;});
@@ -846,20 +899,78 @@
     if(window.ablTrack) ablTrack('term_game_over',{score:score,best_streak:bestStreakRun,accuracy:acc,mastered:masteredCount(),result:cleared?'cleared':'dead'});
   }
 
-  function open(){ overlay.classList.add('open'); document.body.style.overflow='hidden'; start(); }
+  // ---- Flashcards mode ----
+  var fPlay=document.getElementById('tg-flash');
+  var elFlTerm=document.getElementById('tg-fl-term'),elFlPlain=document.getElementById('tg-fl-plain'),
+      elFlWhy=document.getElementById('tg-fl-why'),elFlCard=document.getElementById('tg-fl-card'),
+      elFlActions=document.getElementById('tg-fl-actions'),elFlReviewed=document.getElementById('tg-fl-reviewed'),
+      elFlMaster=document.getElementById('tg-fl-master'),elFlBar=document.getElementById('tg-fl-bar'),
+      elFlDone=document.getElementById('tg-fl-done');
+  var flQueue,flReviewed,flCurrent,flFlipped;
+
+  function flLive(on){ ['tg-fl-barwrap','tg-fl-card','tg-fl-actions','tg-fl-hintrow'].forEach(function(id){var e=document.getElementById(id); if(e) e.style.display=on?'':'none';}); }
+  function flUpd(){ elFlReviewed.textContent=flReviewed+' reviewed'; elFlMaster.textContent=masteredCount()+'/'+TOTAL; elFlBar.style.width=Math.round(masteredCount()/TOTAL*100)+'%'; }
+
+  function flStart(){
+    store=load(); flReviewed=0;
+    var un=deck.filter(function(d){return (store.mastery[d.id]||0)<MASTER_AT;});
+    var ma=deck.filter(function(d){return (store.mastery[d.id]||0)>=MASTER_AT;});
+    flQueue=shuffle(un).concat(shuffle(ma));
+    elPlay.style.display='none'; elEnd.style.display='none'; fPlay.style.display='';
+    elFlDone.style.display='none'; flLive(true);
+    if(window.ablTrack) ablTrack('flashcards_start',{mastered:masteredCount(),total:TOTAL});
+    flNext();
+  }
+  function flNext(){
+    if(!flQueue.length){ return flEnd(); }
+    flCurrent=flQueue.shift(); flFlipped=false;
+    elFlCard.classList.remove('flipped'); elFlActions.style.visibility='hidden';
+    elFlTerm.textContent=flCurrent.name; elFlPlain.textContent=flCurrent.def; elFlWhy.textContent=flCurrent.why||'';
+    flUpd();
+  }
+  function flFlip(){ if(flFlipped) return; flFlipped=true; elFlCard.classList.add('flipped'); elFlActions.style.visibility='visible'; }
+  function flRate(got){
+    if(!flFlipped) return; flReviewed++;
+    if(got){ store.mastery[flCurrent.id]=Math.min((store.mastery[flCurrent.id]||0)+1,MASTER_AT); }
+    else { store.mastery[flCurrent.id]=0; var pos=Math.min(4,flQueue.length); flQueue.splice(pos,0,flCurrent); }
+    save(store); flNext();
+  }
+  function flEnd(){
+    flLive(false); elFlDone.style.display='';
+    document.getElementById('tg-fl-done-sub').textContent='You reviewed '+flReviewed+' card'+(flReviewed===1?'':'s')+'. Mastered '+masteredCount()+' of '+TOTAL+' — come back to keep them sharp.';
+    if(window.ablTrack) ablTrack('flashcards_done',{reviewed:flReviewed,mastered:masteredCount(),total:TOTAL});
+  }
+
+  // ---- open / close / wiring ----
+  function open(){ overlay.classList.add('open'); document.body.style.overflow='hidden'; fPlay.style.display='none'; start(); }
+  function openFlash(){ overlay.classList.add('open'); document.body.style.overflow='hidden'; flStart(); }
   function close(){ overlay.classList.remove('open'); document.body.style.overflow=''; }
 
   launch.onclick=open;
+  document.getElementById('tg-launch-flash').onclick=openFlash;
   document.getElementById('tg-close').onclick=close;
   document.getElementById('tg-done').onclick=close;
   document.getElementById('tg-again').onclick=start;
+  document.getElementById('tg-fl-close').onclick=close;
+  document.getElementById('tg-fl-done-btn').onclick=close;
+  document.getElementById('tg-fl-restart').onclick=flStart;
+  document.getElementById('tg-fl-got').onclick=function(){ flRate(true); };
+  document.getElementById('tg-fl-again').onclick=function(){ flRate(false); };
+  elFlCard.onclick=flFlip;
   overlay.addEventListener('click',function(e){ if(e.target===overlay) close(); });
   document.addEventListener('keydown',function(e){
     if(!overlay.classList.contains('open')) return;
     if(e.key==='Escape'){ close(); return; }
-    if(elPlay.style.display==='none') return;
-    if(!locked){ var n=parseInt(e.key,10); if(n>=1&&n<=4){ var b=elOpts.querySelectorAll('.tg-opt')[n-1]; if(b) b.click(); } }
-    else if(e.key==='Enter'){ if(elCont.style.display!=='none') elCont.click(); }
+    if(elPlay.style.display!=='none'){
+      if(!locked){ var n=parseInt(e.key,10); if(n>=1&&n<=4){ var b=elOpts.querySelectorAll('.tg-opt')[n-1]; if(b) b.click(); } }
+      else if(e.key==='Enter'){ if(elCont.style.display!=='none') elCont.click(); }
+      return;
+    }
+    if(fPlay.style.display!=='none'){
+      if(elFlDone.style.display!=='none') return;
+      if(!flFlipped){ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); flFlip(); } }
+      else { if(e.key==='ArrowRight'||e.key==='2'){ flRate(true); } else if(e.key==='ArrowLeft'||e.key==='1'){ flRate(false); } else if(e.key===' '||e.key==='Enter'){ e.preventDefault(); } }
+    }
   });
 })();
 </script>
