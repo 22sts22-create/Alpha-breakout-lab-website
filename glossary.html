@@ -142,6 +142,48 @@
   .gsearch-noresult p:last-child{margin:0;}
   .gsearch-noresult .gsearch-sub{font-size:14.5px;color:var(--muted);}
   .gsearch-noresult #gsearch-q{color:var(--accent2);font-weight:600;}
+
+  /* Term Challenge game */
+  .tg-cta{background:linear-gradient(135deg,rgba(0,245,255,.08),rgba(124,58,237,.10));border:1px solid rgba(0,245,255,.25);border-radius:12px;padding:16px 20px;margin:10px 0 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .tg-cta-txt{font-size:14.5px;color:var(--fg);flex:1;min-width:220px;}
+  .tg-cta-txt strong{color:var(--accent2);}
+  .tg-cta-sub{display:block;color:var(--muted);font-size:13px;margin-top:4px;}
+  .tg-btn{background:var(--accent);color:#031018;border:none;border-radius:9px;padding:12px 24px;font-family:'DM Mono',monospace;font-size:13px;font-weight:500;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:transform .1s,box-shadow .15s;white-space:nowrap;}
+  .tg-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,245,255,.25);}
+  .tg-btn.sec{background:transparent;color:var(--muted);border:1px solid var(--line);}
+  .tg-btn.sec:hover{color:var(--fg);box-shadow:none;}
+  .tg-overlay{position:fixed;inset:0;background:rgba(4,7,14,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;}
+  .tg-overlay.open{display:flex;}
+  .tg-panel{background:var(--card);border:1px solid var(--line);border-radius:16px;width:100%;max-width:560px;padding:22px 24px;box-shadow:0 24px 80px rgba(0,0,0,.6);}
+  .tg-hud{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:'DM Mono',monospace;font-size:13px;color:var(--muted);}
+  .tg-lives{letter-spacing:3px;font-size:14px;}
+  .tg-score{color:var(--accent2);}
+  .tg-streak{color:var(--green);}
+  .tg-close{background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer;line-height:1;padding:0 2px;}
+  .tg-close:hover{color:var(--fg);}
+  .tg-bar{height:6px;background:var(--bg2);border-radius:4px;overflow:hidden;margin:12px 0 18px;}
+  .tg-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--green));width:0;transition:width .3s;}
+  .tg-q-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+  .tg-q{font-size:17px;line-height:1.5;color:var(--fg);margin-bottom:18px;min-height:50px;}
+  .tg-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tg-opt{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:13px 14px;color:var(--fg);font-family:'DM Sans',sans-serif;font-size:14.5px;text-align:left;cursor:pointer;transition:border-color .12s,background .12s;display:flex;gap:9px;align-items:flex-start;}
+  .tg-opt:hover:not(:disabled){border-color:var(--accent);}
+  .tg-opt .tg-key{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 6px;flex:none;}
+  .tg-opt.correct{border-color:var(--green);background:rgba(0,255,136,.12);}
+  .tg-opt.wrong{border-color:#ff5470;background:rgba(255,84,112,.12);}
+  .tg-opt:disabled{cursor:default;}
+  .tg-next{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px;}
+  .tg-feedback{font-size:13.5px;color:var(--muted);}
+  .tg-feedback strong{color:var(--green);}
+  .tg-end{text-align:center;}
+  .tg-end h3{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:1px;color:var(--accent);margin:2px 0 4px;}
+  .tg-end-sub{color:var(--muted);font-size:14px;margin-bottom:18px;max-width:420px;margin-left:auto;margin-right:auto;}
+  .tg-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+  .tg-stat{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:13px;}
+  .tg-stat .n{font-family:'DM Mono',monospace;font-size:22px;color:var(--accent2);}
+  .tg-stat .l{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-top:2px;}
+  .tg-end-btns{display:flex;gap:10px;justify-content:center;}
+  @media(max-width:520px){.tg-opts{grid-template-columns:1fr;}}
   footer{border-top:1px solid var(--line);margin-top:56px;padding:32px 0;text-align:center;color:var(--muted);font-size:13px;}
 </style>
 </head>
@@ -175,6 +217,49 @@
   <div id="gsearch-noresult" class="gsearch-noresult" hidden>
     <p>No match for "<span id="gsearch-q"></span>" in the glossary yet.</p>
     <p class="gsearch-sub">We add terms all the time — and we keep track of what gets searched so we know what to write next. <a id="gsearch-suggest" href="/#suggest">Suggest this term →</a></p>
+  </div>
+
+  <div class="tg-cta">
+    <div class="tg-cta-txt">
+      <strong>Think you know these?</strong> Test yourself with the Term Challenge — a quick game built from every term on this page.
+      <span class="tg-cta-sub">Three lives, build a streak, and master the deck over time. Progress saves on this device.</span>
+    </div>
+    <button type="button" class="tg-btn" id="tg-launch">▶ Play</button>
+  </div>
+
+  <div class="tg-overlay" id="tg-overlay" role="dialog" aria-modal="true" aria-label="Term Challenge game">
+    <div class="tg-panel">
+      <div id="tg-play">
+        <div class="tg-hud">
+          <span class="tg-lives" id="tg-lives" aria-label="Lives remaining">❤❤❤</span>
+          <span><span class="tg-score" id="tg-score">0</span> pts &nbsp;·&nbsp; <span class="tg-streak" id="tg-streak">0</span>🔥</span>
+          <button type="button" class="tg-close" id="tg-close" aria-label="Close game">×</button>
+        </div>
+        <div class="tg-bar"><span id="tg-bar"></span></div>
+        <div class="tg-q-label">Which term fits this?</div>
+        <div class="tg-q" id="tg-q"></div>
+        <div class="tg-opts" id="tg-opts"></div>
+        <div class="tg-next">
+          <span class="tg-feedback" id="tg-feedback"></span>
+          <button type="button" class="tg-btn" id="tg-continue" style="display:none;">Next →</button>
+        </div>
+      </div>
+      <div id="tg-end" class="tg-end" style="display:none;">
+        <div class="tg-q-label" id="tg-end-kicker">Game over</div>
+        <h3 id="tg-end-title">Nice run</h3>
+        <div class="tg-end-sub" id="tg-end-sub"></div>
+        <div class="tg-stats">
+          <div class="tg-stat"><div class="n" id="tg-f-score">0</div><div class="l">Score</div></div>
+          <div class="tg-stat"><div class="n" id="tg-f-streak">0</div><div class="l">Best streak</div></div>
+          <div class="tg-stat"><div class="n" id="tg-f-acc">0%</div><div class="l">Accuracy</div></div>
+          <div class="tg-stat"><div class="n" id="tg-f-master">0/0</div><div class="l">Mastered</div></div>
+        </div>
+        <div class="tg-end-btns">
+          <button type="button" class="tg-btn" id="tg-again">Play again</button>
+          <button type="button" class="tg-btn sec" id="tg-done">Done</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <nav class="toc" aria-label="Glossary contents">
@@ -644,6 +729,135 @@
   input.addEventListener('input',run);
   input.addEventListener('keydown',function(e){
     if(e.key==='Enter'){ var q=input.value.trim().toLowerCase(); if(q && !terms.some(function(t){return t._text.indexOf(q)>-1;})) logMiss(q); }
+  });
+})();
+</script>
+<script>
+(function(){
+  var launch=document.getElementById('tg-launch');
+  if(!launch) return;
+  var overlay=document.getElementById('tg-overlay');
+  var KEY='abl_termgame_v1', MASTER_AT=2, LIVES=3;
+
+  function shortName(n){ return n.split(' — ')[0].split(' (')[0].trim(); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  var deck=[].slice.call(document.querySelectorAll('.term')).map(function(t){
+    var h=t.querySelector('.term-name');
+    var name=(h?h.textContent:'').replace(/#\s*$/,'').trim();
+    var pd=t.querySelector('.term-plain');
+    var def=(pd?pd.textContent:'').replace(/^\s*Plain:\s*/i,'').trim();
+    return {id:t.id,name:name,short:shortName(name),def:def};
+  }).filter(function(d){return d.id&&d.def&&d.name;});
+  var TOTAL=deck.length;
+  if(!TOTAL) return;
+
+  function load(){ try{var r=JSON.parse(localStorage.getItem(KEY));return (r&&r.mastery)?{mastery:r.mastery,best:r.best||{score:0,streak:0}}:{mastery:{},best:{score:0,streak:0}};}catch(e){return {mastery:{},best:{score:0,streak:0}};} }
+  function save(s){ try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){} }
+  var store=load();
+
+  var elLives=document.getElementById('tg-lives'),elScore=document.getElementById('tg-score'),
+      elStreak=document.getElementById('tg-streak'),elBar=document.getElementById('tg-bar'),
+      elQ=document.getElementById('tg-q'),elOpts=document.getElementById('tg-opts'),
+      elFb=document.getElementById('tg-feedback'),elCont=document.getElementById('tg-continue'),
+      elPlay=document.getElementById('tg-play'),elEnd=document.getElementById('tg-end');
+
+  var queue,lives,score,streak,bestStreakRun,asked,correctCount,current,locked;
+
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function masteredCount(){var c=0;for(var k in store.mastery){if(store.mastery[k]>=MASTER_AT)c++;}return c;}
+
+  function updHud(){
+    var l=Math.max(lives,0);
+    elLives.textContent=new Array(l+1).join('❤')+new Array(LIVES-l+1).join('·');
+    elScore.textContent=score; elStreak.textContent=streak;
+    elBar.style.width=Math.round(masteredCount()/TOTAL*100)+'%';
+  }
+
+  function start(){
+    lives=LIVES;score=0;streak=0;bestStreakRun=0;asked=0;correctCount=0;locked=false;
+    var un=deck.filter(function(d){return (store.mastery[d.id]||0)<MASTER_AT;});
+    var ma=deck.filter(function(d){return (store.mastery[d.id]||0)>=MASTER_AT;});
+    queue=shuffle(un).concat(shuffle(ma));
+    elEnd.style.display='none'; elPlay.style.display='';
+    if(window.ablTrack) ablTrack('term_game_start',{mastered:masteredCount(),total:TOTAL});
+    nextQ();
+  }
+
+  function nextQ(){
+    locked=false; elFb.innerHTML=''; elCont.style.display='none';
+    if(!queue.length){ return end(true); }
+    current=queue.shift();
+    var pool=deck.filter(function(d){return d.id!==current.id;}); shuffle(pool);
+    var opts=[current],used={}; used[current.short.toLowerCase()]=1;
+    for(var i=0;i<pool.length&&opts.length<4;i++){var s=pool[i].short.toLowerCase();if(!used[s]){used[s]=1;opts.push(pool[i]);}}
+    shuffle(opts);
+    elQ.textContent=current.def;
+    elOpts.innerHTML='';
+    opts.forEach(function(o,idx){
+      var b=document.createElement('button');
+      b.type='button'; b.className='tg-opt'; b.setAttribute('data-id',o.id);
+      b.innerHTML='<span class="tg-key">'+(idx+1)+'</span><span>'+esc(o.short)+'</span>';
+      b.onclick=function(){ answer(o.id,b); };
+      elOpts.appendChild(b);
+    });
+    updHud();
+  }
+
+  function answer(chosenId,btn){
+    if(locked) return; locked=true; asked++;
+    var buttons=elOpts.querySelectorAll('.tg-opt');
+    buttons.forEach(function(b){ b.disabled=true; if(b.getAttribute('data-id')===current.id) b.classList.add('correct'); });
+    var right=(chosenId===current.id);
+    if(right){
+      var mult=1+Math.floor(streak/3)*0.5; if(mult>3)mult=3;
+      var gained=Math.round(100*mult);
+      score+=gained; streak++; if(streak>bestStreakRun)bestStreakRun=streak; correctCount++;
+      store.mastery[current.id]=Math.min((store.mastery[current.id]||0)+1,MASTER_AT); save(store);
+      elFb.innerHTML='+'+gained+' pts'+(mult>1?' · '+mult+'× streak':'');
+    } else {
+      btn.classList.add('wrong');
+      streak=0; lives--;
+      store.mastery[current.id]=0; save(store);
+      var pos=Math.min(3,queue.length); queue.splice(pos,0,current);
+      elFb.innerHTML='It was <strong>'+esc(current.short)+'</strong>';
+    }
+    updHud();
+    elCont.style.display='';
+    if(lives<=0){ elCont.textContent='See results →'; elCont.onclick=function(){end(false);}; }
+    else { elCont.textContent='Next →'; elCont.onclick=nextQ; }
+  }
+
+  function end(cleared){
+    elPlay.style.display='none'; elEnd.style.display='';
+    var acc=asked?Math.round(correctCount/asked*100):0;
+    if(bestStreakRun>(store.best.streak||0)) store.best.streak=bestStreakRun;
+    if(score>(store.best.score||0)) store.best.score=score;
+    save(store);
+    document.getElementById('tg-end-kicker').textContent=cleared?'Deck cleared':'Out of lives';
+    document.getElementById('tg-end-title').textContent=cleared?'You cleared the deck!':(acc>=80?'Strong run':'Keep going');
+    document.getElementById('tg-end-sub').textContent=cleared?'Every term answered. Survival first — come back to keep them sharp.':'Survival first, profit second. The terms you missed are the ones worth studying.';
+    document.getElementById('tg-f-score').textContent=score;
+    document.getElementById('tg-f-streak').textContent=bestStreakRun;
+    document.getElementById('tg-f-acc').textContent=acc+'%';
+    document.getElementById('tg-f-master').textContent=masteredCount()+'/'+TOTAL;
+    if(window.ablTrack) ablTrack('term_game_over',{score:score,best_streak:bestStreakRun,accuracy:acc,mastered:masteredCount(),result:cleared?'cleared':'dead'});
+  }
+
+  function open(){ overlay.classList.add('open'); document.body.style.overflow='hidden'; start(); }
+  function close(){ overlay.classList.remove('open'); document.body.style.overflow=''; }
+
+  launch.onclick=open;
+  document.getElementById('tg-close').onclick=close;
+  document.getElementById('tg-done').onclick=close;
+  document.getElementById('tg-again').onclick=start;
+  overlay.addEventListener('click',function(e){ if(e.target===overlay) close(); });
+  document.addEventListener('keydown',function(e){
+    if(!overlay.classList.contains('open')) return;
+    if(e.key==='Escape'){ close(); return; }
+    if(elPlay.style.display==='none') return;
+    if(!locked){ var n=parseInt(e.key,10); if(n>=1&&n<=4){ var b=elOpts.querySelectorAll('.tg-opt')[n-1]; if(b) b.click(); } }
+    else if(e.key==='Enter'){ if(elCont.style.display!=='none') elCont.click(); }
   });
 })();
 </script>
