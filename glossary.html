@@ -177,6 +177,8 @@
   .tg-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,245,255,.25);}
   .tg-btn.sec{background:transparent;color:var(--muted);border:1px solid var(--line);}
   .tg-btn.sec:hover{color:var(--fg);box-shadow:none;}
+  .tg-btn.flash{background:var(--green);color:#03140b;border:none;}
+  .tg-btn.flash:hover{box-shadow:0 6px 20px rgba(0,255,136,.35);}
   .tg-overlay{position:fixed;inset:0;background:rgba(4,7,14,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;}
   .tg-overlay.open{display:flex;}
   .tg-panel{background:var(--card);border:1px solid var(--line);border-radius:16px;width:100%;max-width:560px;padding:22px 24px;box-shadow:0 24px 80px rgba(0,0,0,.6);}
@@ -271,7 +273,7 @@
       <span class="tg-cta-sub">Flashcards train recall; the Challenge adds lives and a streak. Progress saves on this device.</span>
     </div>
     <div class="tg-cta-btns">
-      <button type="button" class="tg-btn sec" id="tg-launch-flash">🔁 Flashcards</button>
+      <button type="button" class="tg-btn flash" id="tg-launch-flash">🔁 Flashcards</button>
       <button type="button" class="tg-btn" id="tg-launch">▶ Challenge</button>
     </div>
   </div>
@@ -976,6 +978,7 @@
     if(!flFlipped) return; flReviewed++;
     if(got){ store.mastery[flCurrent.id]=Math.min((store.mastery[flCurrent.id]||0)+1,MASTER_AT); }
     else { store.mastery[flCurrent.id]=0; var pos=Math.min(4,flQueue.length); flQueue.splice(pos,0,flCurrent); }
+    if(flReviewed===5 && window.ablTrack) ablTrack('flashcards_engaged',{reviewed:flReviewed});
     save(store); flNext();
   }
   function flEnd(){
