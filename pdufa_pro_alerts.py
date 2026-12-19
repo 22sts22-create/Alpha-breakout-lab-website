@@ -190,8 +190,17 @@ def build_email(events, pro, title, lead):
     rows = ""
     for e in events:
         runway, dilution, insider = pro_bits(e["ticker"], pro)
-        dleft = e["days"]
-        dleft_txt = "today" if dleft == 0 else (f"in {dleft} day" + ("" if dleft == 1 else "s"))
+        # Only show a countdown we can trust. Vague ("Q1 2027"), undated, or past
+        # events show their date string alone — never an invented "in N days".
+        dleft = e.get("days")
+        if is_vague(e.get("date", "")) or dleft is None or dleft < 0:
+            dleft_txt = ""
+        elif dleft == 0:
+            dleft_txt = "today"
+        else:
+            dleft_txt = f"in {dleft} day" + ("" if dleft == 1 else "s")
+        date_sub = (f"<br><span style='color:#D97706;font-size:12px;'>{dleft_txt}</span>"
+                    if dleft_txt else "")
         rows += (
             "<tr>"
             f"<td style='padding:12px;border-bottom:1px solid #E2E8F0;'>"
@@ -199,7 +208,7 @@ def build_email(events, pro, title, lead):
             f"<span style='color:#64748B;font-size:12px;'>{e['company']}</span></td>"
             f"<td style='padding:12px;border-bottom:1px solid #E2E8F0;color:#334155;'>{e['drug']}</td>"
             f"<td style='padding:12px;border-bottom:1px solid #E2E8F0;white-space:nowrap;color:#1E293B;'>"
-            f"{e['date']}<br><span style='color:#D97706;font-size:12px;'>{dleft_txt}</span></td>"
+            f"{e['date']}{date_sub}</td>"
             f"<td style='padding:12px;border-bottom:1px solid #E2E8F0;color:#334155;font-size:13px;line-height:1.7;'>"
             f"⏳ {runway}<br>📉 {dilution}<br>👀 {insider}</td>"
             "</tr>"
@@ -297,12 +306,17 @@ def run_discoveries(events, pro, sent):
     The FIRST run after deploy SEEDS silently: it marks everything already on the
     calendar as seen and sends nothing, so it can never blast the whole list. If
     the state file is ever lost it simply re-seeds — it fails quiet, never spammy."""
-    valid = [e for e in events
-             if not is_vague(e["date"]) and e.get("isoDate")
-             and e["days"] is not None and e["days"] >= 0]
+    # 1:1 PARITY WITH THE FREE BOT: the free bot (pdufa_bot.py) alerts on ANY new
+    # ticker that isn't "TBD" and has a date — it does NOT filter out vague dates,
+    # far-out dates, or missing isoDates. Pro must never send less than free, so the
+    # discovery trigger mirrors that rule exactly. (The weekly digest below still
+    # applies its own near-term window; this is only the "new catalyst added" alert.)
+    valid = [e for e in events if e.get("ticker") and e["ticker"] != "TBD"]
 
     def seen_key(e):
-        return f"seen-{e['ticker']}-{e['isoDate']}"
+        # Key on ticker + whatever date identity exists (isoDate, else the raw date
+        # string) so vague-dated catalysts still get a stable, de-dupable key.
+        return f"seen-{e['ticker']}-{e.get('isoDate') or e.get('date') or ''}"
 
     if "discover-seeded" not in sent:
         for e in valid:
