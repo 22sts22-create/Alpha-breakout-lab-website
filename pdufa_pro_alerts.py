@@ -51,7 +51,7 @@ PREVIEW    = os.environ.get("ALERT_PREVIEW_PATH", os.path.join(_here, "pdufa_pro
 # ── Config (safe to tweak / set as GitHub Secrets or workflow env) ────────────
 ALERT_MODE    = os.environ.get("ALERT_MODE", "digest")          # "digest" | "windows"
 DIGEST_DAYS   = int(os.environ.get("DIGEST_DAYS", "7"))          # digest look-ahead window
-DIGEST_WEEKDAY= int(os.environ.get("DIGEST_WEEKDAY", "0"))       # 0 = Monday
+DIGEST_WEEKDAY= int(os.environ.get("DIGEST_WEEKDAY", "6"))       # 6 = Sunday (Python weekday: Mon=0 … Sun=6)
 ALERT_WINDOWS = [int(x) for x in os.environ.get("ALERT_WINDOWS", "7,1").split(",") if x.strip()]
 FORCE_RUN     = os.environ.get("FORCE_RUN", "") == "1"           # build digest even if not the weekday
 DRY_RUN       = os.environ.get("DRY_RUN", "") == "1"             # force preview file instead of a draft
