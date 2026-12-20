@@ -40,6 +40,8 @@
   body{background:var(--bg);color:var(--fg);font-family:'DM Sans',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
   .container{max-width:860px;margin:0 auto;padding:0 20px;}
   a{color:var(--cyan);text-decoration:none;}
+  .gl{color:inherit;border-bottom:1px dotted rgba(0,229,255,.55);}
+  .gl:hover{color:var(--cyan);border-bottom-style:solid;}
   header{border-bottom:1px solid var(--line);padding:30px 0 26px;background:linear-gradient(180deg,rgba(0,229,255,.05),transparent);}
   .brand{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:14px;}
   header h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,8vw,68px);line-height:1;letter-spacing:1px;}
@@ -102,7 +104,7 @@
   <div class="container">
 
     <div class="intro">
-      <strong>One promise before you start:</strong> paper trade (practice with fake money) until you're consistently not losing — then, and only then, risk real money you can afford to lose. This path won't make you profitable. It'll make you <em>prepared</em>, which is the part most people skip.
+      <strong>One promise before you start:</strong> <a class="gl" href="/glossary.html#paper-trading" target="_blank" rel="noopener">paper trade</a> (practice with fake money) until you're consistently not losing — then, and only then, risk real money you can afford to lose. This path won't make you profitable. It'll make you <em>prepared</em>, which is the part most people skip.
     </div>
 
     <div class="path">
@@ -123,7 +125,7 @@
         <div class="card">
           <div class="step-kicker">Step 1 · Learn the language</div>
           <h2>Speak Trader</h2>
-          <p>You can't trade what you can't read. Before charts or strategies, you need the vocabulary — bid and ask, long vs. short, stop-loss, what a "breakout" actually is. Skipping this is why so much of what comes next feels like noise.</p>
+          <p>You can't trade what you can't read. Before charts or strategies, you need the vocabulary — <a class="gl" href="/glossary.html#bid-ask-spread" target="_blank" rel="noopener">bid and ask</a>, <a class="gl" href="/glossary.html#long-position" target="_blank" rel="noopener">long</a> vs. <a class="gl" href="/glossary.html#short-position" target="_blank" rel="noopener">short</a>, <a class="gl" href="/glossary.html#stop-loss" target="_blank" rel="noopener">stop-loss</a>, what a "<a class="gl" href="/glossary.html#breakout" target="_blank" rel="noopener">breakout</a>" actually is. Skipping this is why so much of what comes next feels like noise.</p>
           <p>Don't try to memorize all 60 terms. Learn the "Start Here" basics, then drill them until they stick — there's a flashcard game and a challenge built right in.</p>
           <span class="doit-label">Do it:</span><a class="doit" href="/glossary.html" onclick="ablTrack('startpath_step',{step:'1_glossary'})">Open the glossary →</a>
         </div>
@@ -134,7 +136,7 @@
         <div class="card">
           <div class="step-kicker">Step 2 · Read a chart</div>
           <h2>See What Price Is Doing</h2>
-          <p>Price isn't random noise — it leaves patterns. Support and resistance (price floors and ceilings), trend, and moving averages (the average price over a stretch of time, smoothed into a line) are how traders "see" a stock. A strategy is just a set of rules built on what the chart shows.</p>
+          <p>Price isn't random noise — it leaves patterns. <a class="gl" href="/glossary.html#support-resistance" target="_blank" rel="noopener">Support and resistance</a> (price floors and ceilings), trend, and <a class="gl" href="/glossary.html#moving-average" target="_blank" rel="noopener">moving averages</a> (the average price over a stretch of time, smoothed into a line) are how traders "see" a stock. A strategy is just a set of rules built on what the chart shows.</p>
           <p>The fastest way to understand one is to watch it run. Fire up a moving-average strategy on real data and see exactly where it buys, where it sells, and why.</p>
           <span class="doit-label">Do it:</span><a class="doit" href="/simulator.html" onclick="ablTrack('startpath_step',{step:'2_alphadesk'})">Run a strategy in AlphaDesk →</a>
         </div>
@@ -145,8 +147,8 @@
         <div class="card">
           <div class="step-kicker">Step 3 · The most important step — don't skip it</div>
           <h2>Risk Management</h2>
-          <p>This is the step that keeps you alive, and it's the one beginners skip. Before <em>any</em> trade, you answer two questions: how much can I lose if I'm wrong, and where's my exit (my stop-loss)?</p>
-          <p>Risk only a small, fixed slice of your account on any single trade — many traders cap it at 1–2% — size the position to that limit, and know your reward-to-risk before you click buy. Do this and a losing streak is a flesh wound. Skip it and one bad trade can end you.</p>
+          <p>This is the step that keeps you alive, and it's the one beginners skip. Before <em>any</em> trade, you answer two questions: how much can I lose if I'm wrong, and where's my exit (my <a class="gl" href="/glossary.html#stop-loss" target="_blank" rel="noopener">stop-loss</a>)?</p>
+          <p>Risk only a small, fixed slice of your account on any single trade — many traders cap it at 1–2% — <a class="gl" href="/glossary.html#position-sizing" target="_blank" rel="noopener">size the position</a> to that limit, and know your <a class="gl" href="/glossary.html#risk-reward" target="_blank" rel="noopener">reward-to-risk</a> before you click buy. Do this and a losing streak is a flesh wound. Skip it and one bad trade can end you.</p>
           <span class="doit-label">Do it:</span><a class="doit" href="/#tools" onclick="ablTrack('startpath_step',{step:'3_sizer'})">Open the Position Sizer →</a>
         </div>
       </div>
@@ -178,7 +180,7 @@
         <div class="card">
           <div class="step-kicker">Step 6 · Go deeper</div>
           <h2>Catalysts</h2>
-          <p>Sometimes a stock moves because of an event — earnings, an FDA decision, an SEC filing. These "catalysts" can create big, fast moves. But an event is <strong>not</strong> a buy signal: a known catalyst is often already priced in, and the reaction can go either way.</p>
+          <p>Sometimes a stock moves because of an event — earnings, an <a class="gl" href="/glossary.html#fda-approval-reaction" target="_blank" rel="noopener">FDA decision</a>, an SEC filing. These "<a class="gl" href="/glossary.html#binary-event" target="_blank" rel="noopener">catalysts</a>" can create big, fast moves. But an event is <strong>not</strong> a buy signal: a known catalyst is often already priced in, and the reaction can go either way.</p>
           <p>Learn to read the calendar and the filings so you understand what you're trading — not just that "something's happening." This is the niche this site knows best.</p>
           <span class="doit-label">Do it:</span><a class="doit" href="/pdufa_calendar.html" onclick="ablTrack('startpath_step',{step:'6_pdufa'})">Explore the PDUFA calendar →</a>
         </div>
