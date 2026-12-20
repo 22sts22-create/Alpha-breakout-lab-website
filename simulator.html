@@ -176,6 +176,8 @@ tbody tr:hover{background:rgba(0,245,255,.04);}
 </style>
 </head>
 <body>
+<!-- TOP DISCLAIMER RIBBON -->
+<div style="background:#0a1220;border-bottom:1px solid rgba(0,229,255,.18);color:rgba(255,255,255,.6);font-family:'DM Sans','Rajdhani',system-ui,sans-serif;font-size:13px;line-height:1.45;text-align:center;padding:8px 16px;margin-top:67px;">⚠️ Educational only — not financial advice, and not a recommendation to buy or sell. Trading involves real risk of loss; always do your own research.</div>
 
 <nav>
   <div class="nav-inner">
@@ -613,5 +615,6 @@ function movingAvg(arr,period){const out=[];for(let i=0;i<arr.length;i++){if(i<p
 
 window.addEventListener('resize',()=>{if(!lastResult)return;if(lastResult.type==='compare'){if(chartView==='__all__')drawCompareChart(lastResult);else{const r=lastResult.runs.find(x=>x.label===chartView);r?drawCompareSingle(r,lastResult):drawCompareChart(lastResult);}}else{if(chartView==='__all__')drawPortfolioChart(lastResult);else{const r=lastResult.results.find(x=>x.ticker===chartView);r?drawStockChart(r):drawPortfolioChart(lastResult);}}});
 </script>
+<footer style="text-align:center;padding:28px 20px;margin-top:40px;border-top:1px solid rgba(0,229,255,.12);font-family:'DM Sans',system-ui,sans-serif;font-size:13px;color:rgba(255,255,255,.55);line-height:1.5;">Alpha Breakout Lab — free trading education. Educational only, not financial advice. The simulator uses hypothetical and historical data — simulated results don't reflect real trading, and past patterns don’t predict future ones. Always do your own research.</footer>
 </body>
 </html>
