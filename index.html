@@ -581,21 +581,16 @@ body.banner-open .hero{padding-top:128px;}
     <div class="hero-desc">Where Markets Break Free — Free Trading Education for Beginners</div>
     <div class="hero-btns">
       <a href="#series" class="btn-primary">Start Learning Free</a>
-      <a href="#merch" class="btn-secondary">Shop Merch</a>
+      <a href="#tools" class="btn-secondary">Explore the Tools</a>
     </div>
     <div class="hero-stats">
       <div class="stat"><div class="stat-num">23+</div><div class="stat-label">Free Lessons</div></div>
       <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Free Content</div></div>
-      <div class="stat"><div class="stat-num">0→1</div><div class="stat-label">Complete Journey</div></div>
+      <div class="stat"><div class="stat-num">0→1</div><div class="stat-label">Beginner Journey</div></div>
       <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Potential</div></div>
     </div>
   </div>
 </section>
-
-<!-- TICKER -->
-<div class="ticker">
-  <div class="ticker-track" id="tickerTrack"></div>
-</div>
 
 <!-- ABOUT -->
 <section class="about" id="about">
@@ -620,8 +615,8 @@ body.banner-open .hero{padding-top:128px;}
 <section id="series">
   <div class="section-inner">
     <div class="section-tag">// Free Video Series</div>
-    <div class="section-title">Your Complete<br>Trading <span>Education</span></div>
-    <div class="section-desc">From absolute beginner to confident trader — every lesson you need, completely free.</div>
+    <div class="section-title">Your<br>Trading <span>Education</span></div>
+    <div class="section-desc">From absolute beginner toward your first trade — clear, honest lessons, free.</div>
     <div class="series-grid">
       <a href="https://www.youtube.com/playlist?list=PLTboNcFKUSJA1fxaVqIFobtdXTBgEFuDP" target="_blank" rel="noopener" class="series-card">
         <div class="series-title">Zero to First Trade</div>
@@ -662,7 +657,7 @@ body.banner-open .hero{padding-top:128px;}
   <div class="section-inner">
     <div class="section-tag">// Alpha Trading Tools</div>
     <div class="section-title">Tools That Give You<br>The <span>Edge</span></div>
-    <div class="section-desc">Free tools built by traders, for traders. No subscriptions. No paywalls. Just alpha.</div>
+    <div class="section-desc">Free tools built by traders, for traders. Every tool here, free to use — just alpha.</div>
     <div class="tools-grid">
       <div class="tools-bot-row">
         <div>
@@ -1216,9 +1211,6 @@ function closeBanner(dismissed){
 }
 /* announcement banner removed */
 
-const tickers=[{sym:'AAPL',price:'189.42',chg:'+1.23%',up:true},{sym:'TSLA',price:'248.75',chg:'+3.59%',up:true},{sym:'NVDA',price:'875.20',chg:'+1.44%',up:true},{sym:'SPY',price:'512.88',chg:'+0.81%',up:true},{sym:'AMZN',price:'185.20',chg:'-0.77%',up:false},{sym:'META',price:'502.13',chg:'+2.01%',up:true},{sym:'QQQ',price:'445.92',chg:'+1.29%',up:true},{sym:'AMD',price:'168.30',chg:'+4.16%',up:true},{sym:'MSFT',price:'415.60',chg:'+0.78%',up:true},{sym:'GOOGL',price:'156.40',chg:'-0.56%',up:false}];
-const track=document.getElementById('tickerTrack');
-track.innerHTML=[...tickers,...tickers].map(t=>`<span class="tick-item"><span class="tick-sym">${t.sym}</span><span>${t.price}</span><span class="${t.up?'tick-up':'tick-dn'}">${t.chg} ${t.up?'▲':'▼'}</span></span><span class="tick-sep">|</span>`).join('');
 
 const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}});},{threshold:0.1});
 document.querySelectorAll('.series-card,.social-card,.slogan-item').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity .6s ease, transform .6s ease';observer.observe(el);});
