@@ -186,6 +186,12 @@ def main():
     html = _replace_block(html, "<!-- RESULTS:START -->", "<!-- RESULTS:END -->", build_results_html(data))
     html = _replace_block(html, "<!-- UNIVERSE:START -->", "<!-- UNIVERSE:END -->", build_universe_html(data))
 
+    # Keep the "Scan universe · ~N stocks" title in sync with the real count,
+    # so it never drifts out of step with the universe the way a hand-typed number does.
+    total = data.get("universe_size")
+    if total:
+        html = re.sub(r'Scan universe[^<]*?~\d+\s*stocks', f'Scan universe \u00b7 ~{total} stocks', html)
+
     # Date stamp
     gdate = data.get("generated_date", "")
     try:
