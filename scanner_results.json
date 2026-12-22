@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-19T02:26:17Z",
-  "generated_date": "2026-12-19",
-  "universe_size": 97,
+  "generated_at": "2026-12-22T04:03:15Z",
+  "generated_date": "2026-12-22",
+  "universe_size": 109,
   "universe_groups": {
     "AI / Tech": [
       "NVDA",
@@ -14,7 +14,17 @@
       "INTC",
       "QCOM",
       "TSM",
-      "ANT"
+      "ANT",
+      "ANET",
+      "VRT"
+    ],
+    "Software / Cloud": [
+      "MSFT",
+      "CRWD",
+      "NOW",
+      "PANW",
+      "NET",
+      "DDOG"
     ],
     "Space / Defense": [
       "ASTS",
@@ -33,7 +43,6 @@
       "AFRM",
       "LC",
       "PYPL",
-      "SQ",
       "NU",
       "HOOD"
     ],
@@ -49,8 +58,7 @@
       "QBTS",
       "RGTI",
       "QUBT",
-      "AEHR",
-      "MCHP"
+      "AEHR"
     ],
     "Biotech": [
       "RXRX",
@@ -87,6 +95,11 @@
       "DELL",
       "PG"
     ],
+    "Growth": [
+      "UBER",
+      "CVNA",
+      "ABNB"
+    ],
     "Finance": [
       "JPM",
       "BAC",
@@ -100,6 +113,11 @@
       "CVS",
       "HCA",
       "THC"
+    ],
+    "Large Cap": [
+      "AAPL",
+      "LLY",
+      "COST"
     ],
     "Industrial": [
       "CAT",
@@ -117,7 +135,6 @@
       "APP",
       "COIN",
       "MSTR",
-      "HUDI",
       "IIPR",
       "BULL"
     ],
@@ -137,88 +154,123 @@
   },
   "results": [
     {
-      "ticker": "AVGO",
-      "price": 391.28,
-      "ma15": 341.2,
-      "ma65": 340.18,
-      "gap_pct": 0.3,
-      "avg_vol": 1127869,
-      "rsi": 67.6,
+      "ticker": "SHOP",
+      "price": 173.62,
+      "ma15": 155.49,
+      "ma65": 154.21,
+      "gap_pct": 0.83,
+      "avg_vol": 604043,
+      "rsi": 67.0,
       "rsi_label": "strong",
-      "vsurge": 1.36,
+      "vsurge": 1.1,
       "freshness": "TODAY",
+      "added_date": "2026-11-02",
+      "days_on_watchlist": 50,
+      "keyword_hit": false,
+      "news_sentiment": null,
+      "news": [
+        "Shopify Unveils AI-Powered Platform \"Shell\"",
+        "Shopify Participates in OpenAI's New 'Voyager' AI Testing Program",
+        "Supermetrics Integrates Shopify Data into New ChatGPT Marketing Plugin"
+      ]
+    },
+    {
+      "ticker": "AVGO",
+      "price": 399.81,
+      "ma15": 346.22,
+      "ma65": 340.83,
+      "gap_pct": 1.58,
+      "avg_vol": 1078813,
+      "rsi": 69.4,
+      "rsi_label": "strong",
+      "vsurge": 0.69,
+      "freshness": "1 DAY AGO",
       "added_date": "2026-11-01",
-      "days_on_watchlist": 48,
+      "days_on_watchlist": 51,
       "keyword_hit": false,
       "news_sentiment": "positive",
       "news": [
-        "Reports of SpaceX-Broadcom AI Chip Partnership Denied",
-        "SpaceX Developing AI Chip With Broadcom",
-        "Broadcom Announces New Continuous Security Capabilities for TrueSource Data"
+        "Broadcom Agrees to Guarantee Financing for OpenAI Custom Chip Deployment",
+        "UBS Names Broadcom a Top Pick for 2027",
+        "Reports of SpaceX-Broadcom AI Chip Partnership Denied"
       ]
     },
     {
       "ticker": "PLTR",
-      "price": 204.31,
-      "ma15": 182.64,
-      "ma65": 182.5,
-      "gap_pct": 0.07,
-      "avg_vol": 615706,
-      "rsi": 67.7,
+      "price": 207.01,
+      "ma15": 185.21,
+      "ma65": 182.95,
+      "gap_pct": 1.23,
+      "avg_vol": 586388,
+      "rsi": 68.9,
       "rsi_label": "strong",
-      "vsurge": 1.22,
-      "freshness": "TODAY",
+      "vsurge": 0.97,
+      "freshness": "1 DAY AGO",
       "added_date": "2026-11-01",
-      "days_on_watchlist": 48,
+      "days_on_watchlist": 51,
       "keyword_hit": false,
-      "news_sentiment": "mixed",
+      "news_sentiment": "positive",
       "news": [
-        "Reports of New York Attorney General Investigation into Palantir",
-        "Mizuho Adjusts Palantir Price Target to $230",
-        "Zeta Global and Palantir Expand Partnership to Include Tealium's Data Infra"
+        "Palantir CEO Alex Karp Discusses Strategy to Shorten Customer Contract Term",
+        "Palantir CEO Alex Karp Discusses AI Risks and Intellectual Property Concern"
       ]
     },
     {
       "ticker": "AMZN",
-      "price": 264.68,
-      "ma15": 256.61,
-      "ma65": 255.52,
-      "gap_pct": 0.42,
-      "avg_vol": 1596487,
-      "rsi": 57.3,
-      "rsi_label": "neutral",
-      "vsurge": 0.94,
-      "freshness": "1 DAY AGO",
+      "price": 269.51,
+      "ma15": 257.37,
+      "ma65": 255.77,
+      "gap_pct": 0.63,
+      "avg_vol": 1500551,
+      "rsi": 60.6,
+      "rsi_label": "strong",
+      "vsurge": 0.72,
+      "freshness": "2 DAYS AGO",
       "added_date": "2026-11-01",
-      "days_on_watchlist": 48,
+      "days_on_watchlist": 51,
       "keyword_hit": false,
       "news_sentiment": "negative",
       "news": [
-        "Amazon Partners with Zipline for Drone Delivery",
-        "Amazon MGM Studios and IO Interactive Announce Sequel to 007 First Light",
-        "Amazon Pay India CEO Vikas Bansal Resigns"
+        "Amazon Reaches $8.25 Million Settlement in D.C. Prime Delivery Lawsuit",
+        "NLRB Complaint Alleges Amazon is Joint Employer of Delivery Drivers",
+        "Instinct Partners with Amazon for AI Product Recommendations"
       ]
     },
     {
-      "ticker": "SHOP",
-      "price": 165.85,
-      "ma15": 153.03,
-      "ma65": 153.51,
-      "gap_pct": -0.31,
-      "avg_vol": 607390,
-      "rsi": 62.2,
+      "ticker": "CVNA",
+      "price": 81.06,
+      "ma15": 75.97,
+      "ma65": 68.01,
+      "gap_pct": 11.71,
+      "avg_vol": 590850,
+      "rsi": 65.2,
       "rsi_label": "strong",
-      "vsurge": 0.99,
-      "freshness": "NEAR CROSS",
-      "added_date": "2026-11-02",
-      "days_on_watchlist": 47,
+      "vsurge": 0.47,
+      "freshness": "UPTREND",
+      "added_date": "2026-12-22",
+      "days_on_watchlist": 0,
       "keyword_hit": false,
-      "news_sentiment": "positive",
+      "news_sentiment": null,
       "news": [
-        "Supermetrics Integrates Shopify Data into New ChatGPT Marketing Plugin",
-        "Piper Sandler Raises Shopify Price Target",
-        "Mizuho Securities Maintains Shopify Buy Rating and Raises Price Target"
+        "Carvana Director Ira J. Platt Files Form 144 for Proposed Sale of Common St"
       ]
+    },
+    {
+      "ticker": "PINS",
+      "price": 20.45,
+      "ma15": 20.31,
+      "ma65": 20.0,
+      "gap_pct": 1.55,
+      "avg_vol": 1015955,
+      "rsi": 54.7,
+      "rsi_label": "neutral",
+      "vsurge": 0.62,
+      "freshness": "UPTREND",
+      "added_date": "2026-11-01",
+      "days_on_watchlist": 51,
+      "keyword_hit": false,
+      "news_sentiment": null,
+      "news": []
     }
   ],
   "news_hits": []
