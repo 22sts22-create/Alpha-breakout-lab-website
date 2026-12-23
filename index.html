@@ -1099,7 +1099,7 @@ body.banner-open .hero{padding-top:128px;}
     <div class="modal-body">
       <div class="tip-box" style="margin-bottom:20px;background:rgba(0,255,136,.06);border-color:rgba(0,255,136,.25);">
         <div style="font-family:'Orbitron',monospace;font-size:11px;letter-spacing:3px;color:#00ff88;margin-bottom:4px;">// HOW TO USE</div>
-        <div style="font-family:'Rajdhani',sans-serif;font-size:16px;color:rgba(255,255,255,.6);">Add each buy below — the price you paid and the number of shares — then put today's price at the top and hit Calculate. You'll get your average cost and profit/loss on the spot. Heads up: this isn't connected to live market data — it only does the math on the numbers you type in.</div>
+        <div style="font-family:'Rajdhani',sans-serif;font-size:16px;color:rgba(255,255,255,.6);">Add each buy below — the price you paid and the number of shares — then put today's price at the top and the calculator will automatically calculate the results. You'll get your average cost and profit/loss on the spot. Heads up: this isn't connected to live market data — it only does the math on the numbers you type in.</div>
       </div>
       <div style="display:flex;gap:16px;margin-bottom:20px;align-items:flex-end;">
         <div style="flex:1;"><label class="tool-label">Current Stock Price ($)</label><input class="tool-input" id="dca-current" type="number" placeholder="6.62" step="0.01" min="0.01" oninput="calcDCA()"></div>
@@ -1109,7 +1109,6 @@ body.banner-open .hero{padding-top:128px;}
         <div style="font-family:'Orbitron',monospace;font-size:11px;letter-spacing:3px;color:#00ff88;margin-bottom:12px;">// YOUR BUYS</div>
         <div id="dca-entries"></div>
         <button onclick="addDCAEntry()" style="margin-top:10px;background:rgba(0,255,136,.1);border:1px solid rgba(0,255,136,.3);color:#00ff88;padding:10px 22px;font-family:'Orbitron',monospace;font-size:11px;letter-spacing:3px;cursor:pointer;border-radius:4px;width:100%;">+ ADD BUY</button>
-        <button onclick="calcDCA();var r=document.getElementById('dca-results');if(r.style.display!=='none')r.scrollIntoView({behavior:'smooth',block:'nearest'});" style="margin-top:12px;background:rgba(0,255,136,.9);border:1px solid #00ff88;color:#041018;padding:14px 22px;font-family:'Orbitron',monospace;font-size:13px;letter-spacing:3px;font-weight:700;cursor:pointer;border-radius:4px;width:100%;">CALCULATE</button>
       </div>
       <div class="results-panel" id="dca-results" style="display:none;border-color:rgba(0,255,136,.2);background:rgba(0,255,136,.04);">
         <div class="result-grid three">
