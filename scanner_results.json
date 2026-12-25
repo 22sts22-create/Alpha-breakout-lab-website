@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T03:34:57Z",
-  "generated_date": "2026-12-24",
+  "generated_at": "2026-12-25T03:17:05Z",
+  "generated_date": "2026-12-25",
   "universe_size": 109,
   "universe_groups": {
     "AI / Tech": [
@@ -154,18 +154,58 @@
   },
   "results": [
     {
-      "ticker": "SHOP",
-      "price": 178.45,
-      "ma15": 160.22,
-      "ma65": 155.26,
-      "gap_pct": 3.19,
-      "avg_vol": 627384,
-      "rsi": 69.7,
+      "ticker": "SPCX",
+      "price": 155.13,
+      "ma15": 145.28,
+      "ma65": 145.14,
+      "gap_pct": 0.09,
+      "avg_vol": 3824269,
+      "rsi": 62.2,
       "rsi_label": "strong",
-      "vsurge": 0.66,
-      "freshness": "2 DAYS AGO",
+      "vsurge": 0.45,
+      "freshness": "TODAY",
+      "added_date": "2026-11-01",
+      "days_on_watchlist": 54,
+      "keyword_hit": false,
+      "news_sentiment": "positive",
+      "news": [
+        "SpaceX Joins Frontier Model Forum",
+        "SpaceX Plans $250 Billion Nvidia Chip Procurement for 2027",
+        "Yorkville Analyst Raises SpaceX Price Target to $250"
+      ]
+    },
+    {
+      "ticker": "CVNA",
+      "price": 80.67,
+      "ma15": 77.74,
+      "ma65": 68.73,
+      "gap_pct": 13.11,
+      "avg_vol": 507631,
+      "rsi": 63.4,
+      "rsi_label": "strong",
+      "vsurge": 0.28,
+      "freshness": "UPTREND",
+      "added_date": "2026-12-22",
+      "days_on_watchlist": 3,
+      "keyword_hit": false,
+      "news_sentiment": null,
+      "news": [
+        "Citi Analysts Name Carvana Among Top Internet Sector Picks for 2027"
+      ]
+    },
+    {
+      "ticker": "SHOP",
+      "price": 180.13,
+      "ma15": 162.83,
+      "ma65": 155.85,
+      "gap_pct": 4.49,
+      "avg_vol": 616335,
+      "rsi": 70.6,
+      "rsi_label": "overbought",
+      "vsurge": 0.3,
+      "freshness": "UPTREND",
       "added_date": "2026-11-02",
-      "days_on_watchlist": 52,
+      "days_on_watchlist": 53,
       "keyword_hit": false,
       "news_sentiment": "positive",
       "news": [
@@ -175,64 +215,45 @@
       ]
     },
     {
-      "ticker": "CVNA",
-      "price": 81.45,
-      "ma15": 77.1,
-      "ma65": 68.47,
-      "gap_pct": 12.6,
-      "avg_vol": 535516,
-      "rsi": 65.8,
-      "rsi_label": "strong",
-      "vsurge": 0.44,
-      "freshness": "UPTREND",
-      "added_date": "2026-12-22",
-      "days_on_watchlist": 2,
-      "keyword_hit": false,
-      "news_sentiment": null,
-      "news": [
-        "Citi Analysts Name Carvana Among Top Internet Sector Picks for 2027"
-      ]
-    },
-    {
       "ticker": "AVGO",
-      "price": 399.57,
-      "ma15": 353.31,
-      "ma65": 341.77,
-      "gap_pct": 3.38,
-      "avg_vol": 1000475,
-      "rsi": 67.0,
+      "price": 398.42,
+      "ma15": 356.93,
+      "ma65": 342.44,
+      "gap_pct": 4.23,
+      "avg_vol": 948200,
+      "rsi": 66.4,
       "rsi_label": "strong",
-      "vsurge": 0.52,
+      "vsurge": 0.27,
       "freshness": "UPTREND",
       "added_date": "2026-11-01",
-      "days_on_watchlist": 53,
+      "days_on_watchlist": 54,
       "keyword_hit": false,
       "news_sentiment": null,
       "news": [
-        "Erste Group Upgrades Broadcom to Buy Rating",
-        "Wells Fargo Names Broadcom a Top Pick for 2027",
-        "Broadcom Agrees to Guarantee Financing for OpenAI Custom Chip Deployment"
+        "Broadcom Executives Report Multiple Insider Share Sales",
+        "JPMorgan Designates Broadcom as a Top Semiconductor Pick for 2027",
+        "Broadcom Executives Report Insider Stock Sales"
       ]
     },
     {
-      "ticker": "PLTR",
-      "price": 207.84,
-      "ma15": 188.48,
-      "ma65": 183.65,
-      "gap_pct": 2.63,
-      "avg_vol": 510653,
-      "rsi": 68.6,
+      "ticker": "AMZN",
+      "price": 274.28,
+      "ma15": 259.79,
+      "ma65": 256.65,
+      "gap_pct": 1.22,
+      "avg_vol": 1250757,
+      "rsi": 63.7,
       "rsi_label": "strong",
-      "vsurge": 0.54,
+      "vsurge": 0.25,
       "freshness": "UPTREND",
       "added_date": "2026-11-01",
-      "days_on_watchlist": 53,
+      "days_on_watchlist": 54,
       "keyword_hit": false,
       "news_sentiment": "positive",
       "news": [
-        "Palantir Faces Increasing Resistance in European Government Adoption",
-        "Palantir Technologies CFO David A. Glazer Sells Shares",
-        "Palantir CEO Alex Karp Discusses Strategy to Shorten Customer Contract Term"
+        "Amazon Air Implements Volan Technology for Asset Tracking",
+        "Amazon Expands Use of Volan Technology for Operational Intelligence",
+        "Amazon Declines to Release Film About OpenAI Amid Growing Business Ties"
       ]
     }
   ],
