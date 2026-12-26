@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25T03:17:05Z",
-  "generated_date": "2026-12-25",
+  "generated_at": "2026-12-26T03:14:15Z",
+  "generated_date": "2026-12-26",
   "universe_size": 109,
   "universe_groups": {
     "AI / Tech": [
@@ -165,13 +165,13 @@
       "vsurge": 0.45,
       "freshness": "TODAY",
       "added_date": "2026-11-01",
-      "days_on_watchlist": 54,
+      "days_on_watchlist": 55,
       "keyword_hit": false,
-      "news_sentiment": "positive",
+      "news_sentiment": null,
       "news": [
+        "Jefferies Initiates Coverage on SpaceX with $210 Price Target",
         "SpaceX Joins Frontier Model Forum",
-        "SpaceX Plans $250 Billion Nvidia Chip Procurement for 2027",
-        "Yorkville Analyst Raises SpaceX Price Target to $250"
+        "SpaceX Plans $250 Billion Nvidia Chip Procurement for 2027"
       ]
     },
     {
@@ -186,7 +186,7 @@
       "vsurge": 0.28,
       "freshness": "UPTREND",
       "added_date": "2026-12-22",
-      "days_on_watchlist": 3,
+      "days_on_watchlist": 4,
       "keyword_hit": false,
       "news_sentiment": null,
       "news": [
@@ -205,13 +205,13 @@
       "vsurge": 0.3,
       "freshness": "UPTREND",
       "added_date": "2026-11-02",
-      "days_on_watchlist": 53,
+      "days_on_watchlist": 54,
       "keyword_hit": false,
       "news_sentiment": "positive",
       "news": [
-        "Shopify Expands AI Integration by Opening Platform Capabilities to Third-Pa",
-        "Personizely Outlines A/B Testing Strategies for Growing Shopify Stores",
-        "Shopify Unveils AI-Powered Platform \"Shell\""
+        "Shopify Reports AI Commerce Growth and Announces CES 2027 Consulting Initia",
+        "Shopify Reports Growth in AI-Driven Merchant Traffic and Orders",
+        "Shopify Expands AI Integration by Opening Platform Capabilities to Third-Pa"
       ]
     },
     {
@@ -226,13 +226,13 @@
       "vsurge": 0.27,
       "freshness": "UPTREND",
       "added_date": "2026-11-01",
-      "days_on_watchlist": 54,
+      "days_on_watchlist": 55,
       "keyword_hit": false,
       "news_sentiment": null,
       "news": [
+        "Broadcom Stock Declines Amidst New U.S. Export Control Legislation",
         "Broadcom Executives Report Multiple Insider Share Sales",
-        "JPMorgan Designates Broadcom as a Top Semiconductor Pick for 2027",
-        "Broadcom Executives Report Insider Stock Sales"
+        "JPMorgan Designates Broadcom as a Top Semiconductor Pick for 2027"
       ]
     },
     {
@@ -247,7 +247,7 @@
       "vsurge": 0.25,
       "freshness": "UPTREND",
       "added_date": "2026-11-01",
-      "days_on_watchlist": 54,
+      "days_on_watchlist": 55,
       "keyword_hit": false,
       "news_sentiment": "positive",
       "news": [
