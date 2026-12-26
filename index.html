@@ -1187,6 +1187,9 @@ body.banner-open .hero{padding-top:128px;}
 
 <script>
 function openTool(id){document.getElementById('modal-'+id).classList.add('open');document.body.style.overflow='hidden';}
+function openToolFromHash(){var h=(location.hash||'').replace('#','').toLowerCase();var tools={positionsizer:1,dca:1,riskreward:1};if(tools[h]&&document.getElementById('modal-'+h))openTool(h);}
+if(document.readyState!=='loading')openToolFromHash();else window.addEventListener('DOMContentLoaded',openToolFromHash);
+window.addEventListener('hashchange',openToolFromHash);
 function closeTool(id){document.getElementById('modal-'+id).classList.remove('open');document.body.style.overflow='';}
 document.querySelectorAll('.modal-overlay').forEach(el=>{el.addEventListener('click',e=>{if(e.target===el)closeTool(el.id.replace('modal-',''));});});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-overlay.open').forEach(el=>el.classList.remove('open'));});
