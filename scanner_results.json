@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-26T03:14:15Z",
-  "generated_date": "2026-12-26",
+  "generated_at": "2026-12-29T04:47:37Z",
+  "generated_date": "2026-12-29",
   "universe_size": 109,
   "universe_groups": {
     "AI / Tech": [
@@ -155,105 +155,81 @@
   "results": [
     {
       "ticker": "SPCX",
-      "price": 155.13,
-      "ma15": 145.28,
-      "ma65": 145.14,
-      "gap_pct": 0.09,
-      "avg_vol": 3824269,
-      "rsi": 62.2,
+      "price": 154.45,
+      "ma15": 146.77,
+      "ma65": 145.24,
+      "gap_pct": 1.06,
+      "avg_vol": 3887651,
+      "rsi": 61.3,
       "rsi_label": "strong",
-      "vsurge": 0.45,
-      "freshness": "TODAY",
+      "vsurge": 0.74,
+      "freshness": "1 DAY AGO",
       "added_date": "2026-11-01",
-      "days_on_watchlist": 55,
+      "days_on_watchlist": 58,
       "keyword_hit": false,
       "news_sentiment": null,
       "news": [
-        "Jefferies Initiates Coverage on SpaceX with $210 Price Target",
-        "SpaceX Joins Frontier Model Forum",
-        "SpaceX Plans $250 Billion Nvidia Chip Procurement for 2027"
+        "Investor Jim Chanos Reports Short Position on SpaceX",
+        "SpaceX to Initiate Second Batch of Share Transfers to Children's Investment",
+        "All Nippon Airways to Install Starlink on Boeing 787 Fleet"
       ]
     },
     {
       "ticker": "CVNA",
-      "price": 80.67,
-      "ma15": 77.74,
-      "ma65": 68.73,
-      "gap_pct": 13.11,
-      "avg_vol": 507631,
-      "rsi": 63.4,
+      "price": 79.92,
+      "ma15": 78.19,
+      "ma65": 68.97,
+      "gap_pct": 13.37,
+      "avg_vol": 509547,
+      "rsi": 61.1,
       "rsi_label": "strong",
-      "vsurge": 0.28,
+      "vsurge": 0.43,
       "freshness": "UPTREND",
       "added_date": "2026-12-22",
-      "days_on_watchlist": 4,
+      "days_on_watchlist": 7,
       "keyword_hit": false,
       "news_sentiment": null,
-      "news": [
-        "Citi Analysts Name Carvana Among Top Internet Sector Picks for 2027"
-      ]
+      "news": []
     },
     {
       "ticker": "SHOP",
-      "price": 180.13,
-      "ma15": 162.83,
-      "ma65": 155.85,
-      "gap_pct": 4.49,
-      "avg_vol": 616335,
-      "rsi": 70.6,
-      "rsi_label": "overbought",
-      "vsurge": 0.3,
+      "price": 175.04,
+      "ma15": 165.06,
+      "ma65": 156.3,
+      "gap_pct": 5.6,
+      "avg_vol": 611489,
+      "rsi": 64.2,
+      "rsi_label": "strong",
+      "vsurge": 0.5,
       "freshness": "UPTREND",
       "added_date": "2026-11-02",
-      "days_on_watchlist": 54,
-      "keyword_hit": false,
-      "news_sentiment": "positive",
-      "news": [
-        "Shopify Reports AI Commerce Growth and Announces CES 2027 Consulting Initia",
-        "Shopify Reports Growth in AI-Driven Merchant Traffic and Orders",
-        "Shopify Expands AI Integration by Opening Platform Capabilities to Third-Pa"
-      ]
-    },
-    {
-      "ticker": "AVGO",
-      "price": 398.42,
-      "ma15": 356.93,
-      "ma65": 342.44,
-      "gap_pct": 4.23,
-      "avg_vol": 948200,
-      "rsi": 66.4,
-      "rsi_label": "strong",
-      "vsurge": 0.27,
-      "freshness": "UPTREND",
-      "added_date": "2026-11-01",
-      "days_on_watchlist": 55,
+      "days_on_watchlist": 57,
       "keyword_hit": false,
       "news_sentiment": null,
       "news": [
-        "Broadcom Stock Declines Amidst New U.S. Export Control Legislation",
-        "Broadcom Executives Report Multiple Insider Share Sales",
-        "JPMorgan Designates Broadcom as a Top Semiconductor Pick for 2027"
+        "Shopify Reports AI Commerce Growth and Announces CES 2027 Consulting Initia",
+        "Shopify Reports Growth in AI-Driven Merchant Traffic and Orders"
       ]
     },
     {
       "ticker": "AMZN",
-      "price": 274.28,
-      "ma15": 259.79,
-      "ma65": 256.65,
-      "gap_pct": 1.22,
-      "avg_vol": 1250757,
-      "rsi": 63.7,
+      "price": 274.0,
+      "ma15": 261.1,
+      "ma65": 257.03,
+      "gap_pct": 1.58,
+      "avg_vol": 1223995,
+      "rsi": 63.4,
       "rsi_label": "strong",
-      "vsurge": 0.25,
+      "vsurge": 0.43,
       "freshness": "UPTREND",
       "added_date": "2026-11-01",
-      "days_on_watchlist": 55,
+      "days_on_watchlist": 58,
       "keyword_hit": false,
-      "news_sentiment": "positive",
+      "news_sentiment": null,
       "news": [
-        "Amazon Air Implements Volan Technology for Asset Tracking",
-        "Amazon Expands Use of Volan Technology for Operational Intelligence",
-        "Amazon Declines to Release Film About OpenAI Amid Growing Business Ties"
+        "Amazon Reports Progress in Combating Fake Reviews",
+        "Amazon Integrates AI Shopping Assistants on Platform",
+        "Amazon AI Medical Assistant Security Vulnerability Reported"
       ]
     }
   ],
