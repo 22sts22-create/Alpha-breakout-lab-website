@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-30T03:37:02Z",
-  "generated_date": "2026-12-30",
+  "generated_at": "2026-12-31T03:46:55Z",
+  "generated_date": "2026-12-31",
   "universe_size": 109,
   "universe_groups": {
     "AI / Tech": [
@@ -154,86 +154,84 @@
   },
   "results": [
     {
-      "ticker": "SPCX",
-      "price": 154.51,
-      "ma15": 148.52,
-      "ma65": 145.33,
-      "gap_pct": 2.2,
-      "avg_vol": 3829522,
-      "rsi": 61.3,
-      "rsi_label": "strong",
-      "vsurge": 0.64,
-      "freshness": "2 DAYS AGO",
-      "added_date": "2026-11-01",
-      "days_on_watchlist": 59,
-      "keyword_hit": false,
-      "news_sentiment": "positive",
-      "news": [
-        "SpaceX Files for FCC Approval of Lunarlink Satellite Network",
-        "SpaceX Announces Lunarlink Communications System",
-        "SpaceX CEO Elon Musk Denies Reports of Nvidia Chip Discounts"
-      ]
-    },
-    {
       "ticker": "AVGO",
-      "price": 398.08,
-      "ma15": 368.58,
-      "ma65": 343.96,
-      "gap_pct": 7.16,
-      "avg_vol": 901322,
-      "rsi": 64.7,
+      "price": 394.08,
+      "ma15": 374.07,
+      "ma65": 344.65,
+      "gap_pct": 8.54,
+      "avg_vol": 878519,
+      "rsi": 62.7,
       "rsi_label": "strong",
-      "vsurge": 0.39,
+      "vsurge": 0.62,
       "freshness": "UPTREND",
       "added_date": "2026-11-01",
-      "days_on_watchlist": 59,
+      "days_on_watchlist": 60,
       "keyword_hit": false,
       "news_sentiment": null,
       "news": [
         "Broadcom Teams Up With Frore Systems to Cool Next-Generation AI XPUs",
-        "President Trump Allows Legislation Restricting AI Chip Exports to China to ",
-        "Broadcom Stock Declines Amidst New U.S. Export Control Legislation"
+        "President Trump Allows Legislation Restricting AI Chip Exports to China to "
       ]
     },
     {
       "ticker": "SHOP",
-      "price": 177.29,
-      "ma15": 167.08,
-      "ma65": 156.84,
-      "gap_pct": 6.53,
-      "avg_vol": 594666,
-      "rsi": 65.7,
+      "price": 176.07,
+      "ma15": 168.76,
+      "ma65": 157.34,
+      "gap_pct": 7.26,
+      "avg_vol": 586328,
+      "rsi": 64.1,
       "rsi_label": "strong",
-      "vsurge": 0.31,
+      "vsurge": 0.41,
       "freshness": "UPTREND",
       "added_date": "2026-11-02",
-      "days_on_watchlist": 58,
+      "days_on_watchlist": 59,
+      "keyword_hit": false,
+      "news_sentiment": "positive",
+      "news": [
+        "Rosenblatt Securities Raises Shopify Price Target to $190"
+      ]
+    },
+    {
+      "ticker": "SPCX",
+      "price": 150.96,
+      "ma15": 149.58,
+      "ma65": 145.41,
+      "gap_pct": 2.87,
+      "avg_vol": 3787818,
+      "rsi": 56.0,
+      "rsi_label": "neutral",
+      "vsurge": 0.65,
+      "freshness": "UPTREND",
+      "added_date": "2026-11-01",
+      "days_on_watchlist": 60,
       "keyword_hit": false,
       "news_sentiment": null,
       "news": [
-        "Shopify Reports AI Commerce Growth and Announces CES 2027 Consulting Initia",
-        "Shopify Reports Growth in AI-Driven Merchant Traffic and Orders"
+        "SpaceX Initiates Share Distribution to Children via Trump Accounts",
+        "Elon Musk Confirms SpaceX Operates Over 1.2 Million Nvidia Blackwell Chips",
+        "SpaceX Engineers Cut Off from Anthropic AI Tools After Unauthorized Use"
       ]
     },
     {
       "ticker": "AMZN",
-      "price": 274.01,
-      "ma15": 262.35,
-      "ma65": 257.41,
-      "gap_pct": 1.92,
-      "avg_vol": 1185236,
-      "rsi": 63.4,
+      "price": 271.7,
+      "ma15": 263.18,
+      "ma65": 257.8,
+      "gap_pct": 2.09,
+      "avg_vol": 1096436,
+      "rsi": 60.2,
       "rsi_label": "strong",
-      "vsurge": 0.54,
+      "vsurge": 0.6,
       "freshness": "UPTREND",
       "added_date": "2026-11-01",
-      "days_on_watchlist": 59,
+      "days_on_watchlist": 60,
       "keyword_hit": false,
       "news_sentiment": null,
       "news": [
-        "Amazon Reports Progress in Combating Fake Reviews",
-        "Amazon Integrates AI Shopping Assistants on Platform",
-        "Amazon AI Medical Assistant Security Vulnerability Reported"
+        "Quantum X Labs Validates Encryption Technology via Amazon Braket",
+        "States Reportedly Considering Fines for Amazon and Walmart Over Low-Wage Wo",
+        "Amazon Reports Progress in Combating Fake Reviews"
       ]
     }
   ],
