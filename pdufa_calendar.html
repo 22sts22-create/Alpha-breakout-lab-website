@@ -753,9 +753,6 @@
   </div>
 </header>
 
-<!-- Email capture + PDUFA Pro get moved here (top of page) by JS on load -->
-<div class="container" id="top-convert"></div>
-
 <div class="container">
 
   <!-- ══════════════════════════════ DISCLAIMER ══════════════════════════════ -->
@@ -825,6 +822,9 @@
       </tbody>
     </table>
   </div>
+
+  <!-- Email capture + PDUFA Pro get moved here (just under the list) by JS on load -->
+  <div id="list-convert"></div>
 
   <!-- ══════════════════════════════ HOW IT WORKS ══════════════════════════════ -->
   <div class="section-divider" id="how-it-works"><span>How PDUFA Dates Work</span></div>
@@ -2134,9 +2134,9 @@ function filterTable(type, btn) {
   });
 })();
 
-// Relocate the email-capture + PDUFA Pro boxes to the top of the page.
+// Relocate the email-capture + PDUFA Pro boxes to just under the catalyst list.
 (function moveConvertBlocks(){
-  const host = document.getElementById("top-convert");
+  const host = document.getElementById("list-convert");
   if (!host) return;
   const optin = document.querySelector(".optin-box");
   const pro   = document.querySelector(".pro-box");
