@@ -250,39 +250,25 @@
     margin-bottom: 6px;
   }
 
-  /* ── Stats row ── */
-  .stats-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 16px;
-    margin: 32px 0;
-  }
-
-  .stat-card {
+  /* ── Stats strip (compact, single line) ── */
+  .stats-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px 14px;
+    margin: 20px 0;
+    padding: 12px 18px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 20px;
-    text-align: center;
-    transition: border-color 0.2s;
-  }
-
-  .stat-card:hover { border-color: var(--accent); }
-
-  .stat-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 42px;
-    line-height: 1;
-    color: var(--accent2);
-    margin-bottom: 4px;
-  }
-
-  .stat-label {
-    font-size: 11px;
+    font-size: 14px;
     color: var(--muted);
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
+    letter-spacing: 0.3px;
   }
+  .stats-strip b { font-weight: 800; color: var(--accent2); }
+  .stat-dot { color: var(--border); }
+  @media(max-width:480px){ .stats-strip{ font-size: 13px; } }
 
   /* ── Filters ── */
   .filter-row {
@@ -762,23 +748,12 @@
   </div>
 
   <!-- ══════════════════════════════ STATS ══════════════════════════════ -->
-  <div class="stats-row fade-in">
-    <div class="stat-card">
-      <div class="stat-num" id="stat-tracked">9</div>
-      <div class="stat-label">Tracked Events</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num">~67%</div>
-      <div class="stat-label">Historical FDA Approval Rate</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num" id="stat-next">61</div>
-      <div class="stat-label">Days to Next PDUFA</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num" id="stat-high">5</div>
-      <div class="stat-label">High Risk Events</div>
-    </div>
+  <div class="stats-strip fade-in">
+    <span><b id="stat-tracked">9</b> catalysts tracked</span>
+    <span class="stat-dot">·</span>
+    <span>next in <b id="stat-next">61</b> days</span>
+    <span class="stat-dot">·</span>
+    <span><b>~67%</b> approved historically</span>
   </div>
 
   <!-- ══════════════════════════════ FILTERS ══════════════════════════════ -->
