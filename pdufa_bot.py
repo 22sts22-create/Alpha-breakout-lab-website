@@ -635,22 +635,15 @@ def send_pushover_notification(findings, new_entries_count, errors, ml_draft_res
     today = datetime.now().strftime("%b %d, %Y")
 
     if new_entries_count > 0:
-        title = f"🚀 {new_entries_count} NEW PDUFA Date(s) Found!"
+        title = f"🔎 {new_entries_count} NEW PDUFA Date(s) — Needs Review"
         new_tickers = [f.get('ticker', '?') for f in findings if f.get('added')]
         message = f"<b>Alpha Breakout Lab PDUFA Bot</b> — {today}\n\n"
-        message += f"<b>New entries added:</b> {new_entries_count}\n"
+        message += f"<b>Staged for your review (NOT on the site yet):</b> {new_entries_count}\n"
         message += f"<b>Tickers:</b> {', '.join(new_tickers)}\n\n"
         for f in findings:
             if f.get('added'):
                 message += f"• <b>{f.get('ticker','?')}</b> — {f.get('pdufa_date','TBD')} ({f.get('source','')})\n"
-        message += f"\n⚠️ Auto-detected — verify before trading!"
-        # Tell me whether an email draft is waiting for review
-        if ml_draft_result is not None:
-            ok, msg = ml_draft_result
-            if ok:
-                message += f"\n\n📧 Email DRAFT created in MailerLite — review & send it."
-            else:
-                message += f"\n\n📧 Email draft NOT created ({msg}) — check bot logs."
+        message += f"\n⚠️ Auto-detected & UNVERIFIED. Confirm against the filing, then add it to the calendar yourself. Saved in pdufa_pending_review.json — no subscriber email was drafted."
         priority = 1
     else:
         title = f"✅ PDUFA Bot — Daily Check Complete"
@@ -682,6 +675,51 @@ def send_pushover_notification(findings, new_entries_count, errors, ml_draft_res
             log.error(f"Pushover failed: {resp.status_code} — {resp.text}")
     except Exception as e:
         log.error(f"Pushover notification failed: {e}")
+
+
+# ── Hold-for-review staging ─────────────────────────────────────────────────
+# Auto-detected PDUFA dates are STAGED to this file for manual verification.
+# They are never auto-published to pdufa_calendar.html and never auto-drafted to
+# subscribers. Tosh confirms each against the filing, then promotes the good ones
+# into the live calendar by hand. (build_new_entry / inject_new_entries /
+# create_mailerlite_draft are kept for that future promote step.)
+PENDING_FILE = "pdufa_pending_review.json"
+
+
+def load_pending_review():
+    """Load the pending-review queue; return [] if missing or malformed."""
+    try:
+        with open(PENDING_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data if isinstance(data, list) else []
+    except (FileNotFoundError, ValueError):
+        return []
+
+
+def write_pending_review(new_findings, pending):
+    """Append new detections to the pending-review queue (deduped by ticker).
+    Returns (added_count, pending_total)."""
+    pending_tickers = {p.get("ticker") for p in pending}
+    added = 0
+    for f in new_findings:
+        ticker = f.get("ticker", "")
+        if not ticker or ticker in pending_tickers:
+            continue
+        pending.append({
+            "ticker": ticker,
+            "company": f.get("entity", "Unknown Company"),
+            "pdufa_date": f.get("pdufa_date", "TBD"),
+            "source": f.get("source", "SEC Filing"),
+            "raw_headline": clean_description(f.get("description", "")),
+            "detected_on": time.strftime("%Y-%m-%d"),
+            "status": "UNVERIFIED",
+        })
+        pending_tickers.add(ticker)
+        added += 1
+    if added:
+        with open(PENDING_FILE, "w", encoding="utf-8") as fp:
+            json.dump(pending, fp, indent=2, ensure_ascii=False)
+    return added, len(pending)
 
 
 def main():
@@ -717,35 +755,34 @@ def main():
 
     log.info(f"Total findings before dedup: {len(all_findings)}")
 
-    new_entries = []
+    # HOLD-FOR-REVIEW: stage detections, never auto-publish to the live page.
+    pending = load_pending_review()
+    pending_tickers = {p.get("ticker") for p in pending}
+
+    staged_findings = []
     seen_this_run = set()
     for finding in all_findings:
         ticker = finding.get("ticker", "")
-        if not ticker or ticker in existing_tickers or ticker == "TBD":
+        if not ticker or ticker == "TBD":
             continue
+        if ticker in existing_tickers or ticker in pending_tickers:
+            continue  # already on the calendar or already staged
         if ticker in seen_this_run:      # dedupe within this run too
             continue
         if not finding.get("pdufa_date"):
             continue
-        new_entries.append(build_new_entry(finding))
-        finding["added"] = True
+        staged_findings.append(finding)
+        finding["added"] = True          # reuse flag for the Pushover digest
         seen_this_run.add(ticker)
-        log.info(f"New entry queued: {ticker} — {finding.get('pdufa_date')}")
+        log.info(f"Staged for review: {ticker} — {finding.get('pdufa_date')}")
 
-    ml_draft_result = None
-    if new_entries:
-        updated_html, entries_added = inject_new_entries(html_content, new_entries)
-        if entries_added > 0:
-            with open("pdufa_calendar.html", "w", encoding="utf-8") as f:
-                f.write(updated_html)
-            log.info(f"Calendar updated with {entries_added} new entries")
-            # Create a DRAFT email campaign (waits for manual review + send)
-            ok, msg = create_mailerlite_draft(new_entries)
-            ml_draft_result = (ok, msg)
+    if staged_findings:
+        entries_added, pending_total = write_pending_review(staged_findings, pending)
+        log.info(f"Staged {entries_added} detection(s) for review (pending total: {pending_total})")
     else:
-        log.info("No new entries to add — calendar unchanged")
+        log.info("No new detections — nothing staged, calendar untouched")
 
-    send_pushover_notification(all_findings, entries_added, errors, ml_draft_result)
+    send_pushover_notification(all_findings, entries_added, errors)
 
     log.info("=" * 60)
     log.info(f"Bot run complete. New entries added: {entries_added}")
