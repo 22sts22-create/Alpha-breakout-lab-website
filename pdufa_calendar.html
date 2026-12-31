@@ -1720,6 +1720,21 @@ function poaEstimate(row){
   return { enough:true, pct, tier, flags };
 }
 
+// Stopgap (2026-12-31): derive each catalyst's risk tier from its transparent
+// approval-odds estimate, so the page stops labeling nearly everything "HIGH"
+// (the stored risk field was a bot default). Risk now tracks the odds we already
+// show, and can't contradict them. To be replaced by catalyst-type tags in the
+// Saturday rework; thresholds are a first calibration, adjustable then.
+function riskFromPoa(row){
+  const e = poaEstimate(row);
+  if (!e.enough) return "MEDIUM";   // odds unknown -> neutral, not HIGH
+  if (e.pct >= 78) return "LOW";    // strong odds (Priority Review, strong data)
+  if (e.pct >= 68) return "MEDIUM"; // around the base rate
+  if (e.pct >= 58) return "HIGH";   // below base rate (resubmission, flags)
+  return "VERY HIGH";               // weak odds
+}
+PDUFA_DATA.forEach(function(r){ r.risk = riskFromPoa(r); });
+
 function poaBadgeCell(row){
   const e = poaEstimate(row);
   if (!e.enough){
