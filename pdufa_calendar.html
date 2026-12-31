@@ -1680,7 +1680,9 @@ const LAST_UPDATED = "2026-12-01";
 const POA_BASE = 70; // standard original NDA/BLA that has reached its PDUFA date
 
 function poaEstimate(row){
-  const n = (row.notes || "");
+  // Scan notes AND indication — regulatory flags (Priority Review, resubmission
+  // class, Breakthrough, etc.) may live in either field.
+  const n = ((row.notes || "") + " " + (row.indication || ""));
   const drug = (row.drug || "");
   // Not enough to score: auto-detected stubs, placeholder drug, or non-PDUFA watchlist items.
   const thin = /auto-detected/i.test(n) || /see filing for details/i.test(drug);
@@ -1702,8 +1704,8 @@ function poaEstimate(row){
                                                           add(+2, "De-risking factor");
 
   // ── Negative signals (resubmission penalty absorbs the prior-CRL event; don't double-count) ──
-  if (/class 2 resubmission|class ii resubmission/i.test(n))      add(-10, "Class 2 resubmission (post-CRL)");
-  else if (/class 1 resubmission|class i resubmission/i.test(n))  add(-3,  "Class 1 resubmission");
+  if (/(class 2|class ii)\b.{0,24}resubmission|resubmission.{0,24}(class 2|class ii)\b/i.test(n))      add(-10, "Class 2 resubmission (post-CRL)");
+  else if (/(class 1|class i)\b.{0,24}resubmission|resubmission.{0,24}(class 1|class i)\b/i.test(n))  add(-3,  "Class 1 resubmission");
   else if (/resubmission/i.test(n))                              add(-5,  "Resubmission (post-CRL)");
   else if (/\bcrl\b|complete response letter/i.test(n))          add(-6,  "Prior CRL");
 
