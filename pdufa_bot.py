@@ -415,8 +415,6 @@ def build_new_entry(finding):
     month = get_month_from_date(pdufa_date)
     month_color = MONTH_COLORS.get(month, "#475569")
     iso_date = format_iso_date(pdufa_date)
-    source = finding.get("source", "SEC Filing")
-    description = clean_description(finding.get("description", ""))
 
     return {
         "month": month,
@@ -425,11 +423,15 @@ def build_new_entry(finding):
         "isoDate": iso_date,
         "ticker": ticker,
         "company": entity,
-        "drug": "See filing for details",
-        "indication": "See filing for details",
+        "drug": "Pending verification",
+        "indication": "Pending verification",
         "cap": "Unknown",
         "risk": "HIGH",
-        "notes": f"Auto-detected from {source}. Verify details in SEC filing. {description}",
+        # Auto-detected entries are published flagged-but-unverified. Do NOT dump the
+        # raw filing headline here: it is often about financing or an unrelated event
+        # (see the BFRI mislabel, Dec 2026) and reads as a verified fact on the page.
+        # The headline still reaches Tosh in the Pushover/MailerLite alert for verification.
+        "notes": "\u26a0\ufe0f Auto-detected PDUFA date \u2014 not yet verified by us. Confirm the drug, indication and date in the company's SEC filing before relying on it.",
         "added": time.strftime("%Y-%m-%d"),
         "type": "standard",
     }
