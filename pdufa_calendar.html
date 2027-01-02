@@ -535,6 +535,31 @@
   .src-line a:hover { text-decoration: underline; }
   .src-upd { color: #8792ab; font-size: 12px; }
 
+  /* Track record */
+  .track-record { margin: 28px 0; padding: 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+  .track-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .track-head h2 { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 1px; color: var(--text); }
+  .track-score { font-size: 13px; color: #94a3b8; }
+  .track-score b { color: #00f5ff; }
+  .track-intro { font-size: 13px; color: #94a3b8; line-height: 1.55; margin: 8px 0 16px; max-width: 760px; }
+  .track-empty { font-size: 13px; color: #8792ab; line-height: 1.6; padding: 14px; border: 1px dashed var(--border); border-radius: 8px; }
+  .track-row { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .track-row:last-child { border-bottom: none; }
+  .track-main { font-size: 14px; }
+  .track-drug { color: #94a3b8; }
+  .track-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 6px; font-size: 12px; align-items: center; }
+  .track-out { padding: 2px 9px; border-radius: 999px; font-weight: 700; }
+  .track-out-approved { background: rgba(16,185,129,0.14); color: #6ee7b7; }
+  .track-out-crl { background: rgba(239,68,68,0.14); color: #fca5a5; }
+  .track-out-extended { background: rgba(245,158,11,0.14); color: #fcd34d; }
+  .track-out-withdrawn { background: rgba(100,116,139,0.18); color: #cbd5e1; }
+  .track-odds { color: #8792ab; }
+  .track-verdict { font-weight: 700; }
+  .track-v-correct { color: #6ee7b7; }
+  .track-v-missed { color: #fca5a5; }
+  .track-v-push, .track-v-na { color: #8792ab; }
+  .track-note { color: #94a3b8; }
+
   /* Personal watchlist star */
   .watch-star {
     background: none; border: none; cursor: pointer; font-size: 15px; line-height: 1;
@@ -954,6 +979,16 @@
       </tbody>
     </table>
   </div>
+
+  <!-- ══════════════════════════════ TRACK RECORD ══════════════════════════════ -->
+  <section class="track-record" id="track-record">
+    <div class="track-head">
+      <h2>Our Track Record</h2>
+      <div class="track-score" id="track-score"><b>0</b> calls scored yet</div>
+    </div>
+    <p class="track-intro">Every catalyst above carries an approval-odds estimate we publish <b>before</b> the FDA decides. When a date resolves, the drug moves here with what actually happened — scored against the odds we gave it, wins and misses alike. Nothing is back-filled (see <i>"How we estimate approval odds"</i> above the table for the method).</p>
+    <div id="track-body"></div>
+  </section>
 
   <!-- Email capture + PDUFA Pro get moved here (just under the list) by JS on load -->
   <div id="list-convert"></div>
@@ -2147,8 +2182,64 @@ function sortKey(r) {
   return new Date(r.isoDate).getTime();
 }
 
+// ── Track record (built in public) ──────────────────────────────────────────
+// An entry resolves when an `outcome` is set on it: "approved" | "crl" |
+// "extended" | "withdrawn", with optional `outcomeDate` (ISO) and `outcomeNote`.
+// Until then it stays in the upcoming calendar. Resolved entries leave the calendar
+// and appear in the track record, scored against the odds we published BEFORE the
+// decision. Nothing is back-filled — entries only resolve going forward.
+const OUTCOME_LABEL = { approved:"Approved", crl:"Complete Response Letter", extended:"Extended", withdrawn:"Withdrawn" };
+function trackData(){
+  return PDUFA_DATA.filter(r => r.outcome && OUTCOME_LABEL[r.outcome])
+    .sort((a,b) => (new Date(b.outcomeDate || b.isoDate)) - (new Date(a.outcomeDate || a.isoDate)));
+}
+// Was our published estimate directionally right? Only approve/CRL are scored;
+// extensions and withdrawals are unresolved and excluded from the hit rate.
+function callVerdict(row){
+  const e = poaEstimate(row);
+  if (!e.enough) return "na";
+  if (row.outcome === "approved") return e.tier === "fav" ? "correct" : (e.tier === "low" ? "missed" : "push");
+  if (row.outcome === "crl")      return e.tier === "low" ? "correct" : (e.tier === "fav" ? "missed" : "push");
+  return "na";
+}
+function renderTrackRecord(){
+  const host = document.getElementById("track-body");
+  if (!host) return;
+  const rows = trackData();
+  const scored = rows.filter(r => { const v = callVerdict(r); return v === "correct" || v === "missed"; });
+  const correct = scored.filter(r => callVerdict(r) === "correct").length;
+  const pct = scored.length ? Math.round(100 * correct / scored.length) : null;
+  const scoreEl = document.getElementById("track-score");
+  if (scoreEl){
+    scoreEl.innerHTML = scored.length
+      ? `<b>${scored.length}</b> call${scored.length===1?"":"s"} scored &middot; <b>${correct}</b> correct &middot; <b>${pct}%</b> hit rate`
+      : `<b>0</b> calls scored yet`;
+  }
+  if (!rows.length){
+    host.innerHTML = `<div class="track-empty">No decisions have resolved yet. We publish every call and how it turns out &mdash; the wins <i>and</i> the misses &mdash; as each PDUFA date above passes. Nothing here is back-filled; the first entries post once the upcoming dates resolve.</div>`;
+    return;
+  }
+  host.innerHTML = rows.map(r => {
+    const e = poaEstimate(r);
+    const v = callVerdict(r);
+    const vLabel = v === "correct" ? "Call: correct"
+      : (v === "missed" ? "Call: missed"
+      : ((r.outcome === "extended" || r.outcome === "withdrawn") ? "Unresolved" : "No strong call"));
+    const odds = e.enough ? (e.pct + "% est.") : "\u2014";
+    return `<div class="track-row">
+      <div class="track-main"><span class="ticker">${r.ticker}</span> <span class="track-drug">${r.drug}</span></div>
+      <div class="track-meta">
+        <span class="track-out track-out-${r.outcome}">${OUTCOME_LABEL[r.outcome]}</span>
+        <span class="track-odds">We said ${odds}</span>
+        <span class="track-verdict track-v-${v}">${vLabel}</span>
+        ${r.outcomeNote ? `<span class="track-note">${r.outcomeNote}</span>` : ""}
+      </div>
+    </div>`;
+  }).join("");
+}
+
 function liveData() {
-  const rows = PDUFA_DATA.filter(r => !isExpired(r));
+  const rows = PDUFA_DATA.filter(r => !isExpired(r) && !r.outcome);   // resolved entries move to the track record
   const desc = (SORT_ORDER === "latest" || SORT_ORDER === "newest");
   rows.sort((a, b) => desc ? sortKey(b) - sortKey(a) : sortKey(a) - sortKey(b));
   return rows;
@@ -2359,6 +2450,7 @@ const INITIAL = liveData();
 renderTable(INITIAL);
 updateStats(INITIAL);
 applyFreshness(INITIAL);
+renderTrackRecord();
 </script>
 <script>
 // Site nav: mobile burger + dropdown toggles (ported from homepage)

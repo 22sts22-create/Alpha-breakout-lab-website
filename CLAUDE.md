@@ -46,3 +46,10 @@ ARE reachable from here/GitHub.
   methodology box mirrors its weights — keep the two in sync.
 - Keep the entry schema compatible with `pdufa_pro_enrich.py` (the paid Pro backend reads
   this page): new fields are fine, don't rename/remove `ticker` or `date`.
+- **Track record** (built in public): when a catalyst's date resolves, record the result on
+  its entry by adding `outcome: "approved" | "crl" | "extended" | "withdrawn"` (plus optional
+  `outcomeDate: "YYYY-MM-DD"` and `outcomeNote: "…"`). The entry then leaves the upcoming
+  calendar and appears in the **Track Record** section, scored by `callVerdict()` against the
+  odds we published (approve/CRL are scored; extended/withdrawn are excluded from the hit
+  rate). NEVER back-fill tickers that were never on the calendar — the integrity is that the
+  estimate was posted *before* the decision. Entries resolve going forward only.
