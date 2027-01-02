@@ -451,6 +451,17 @@
   .risk-MEDIUM { background: rgba(6,182,212,0.15); color: #00f5ff; border: 1px solid rgba(6,182,212,0.3); }
   .risk-LOW { background: rgba(16,185,129,0.15); color: #00ff88; border: 1px solid rgba(16,185,129,0.3); }
 
+  /* Catalyst type (neutral — replaces the risk-tier label) */
+  .type-badge {
+    display: inline-block; padding: 3px 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.3px; white-space: nowrap;
+  }
+  .type-new   { background: rgba(6,182,212,0.12);  color: #67e8f9; border: 1px solid rgba(6,182,212,0.30); }
+  .type-gene  { background: rgba(168,85,247,0.14); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.35); }
+  .type-label { background: rgba(16,185,129,0.12); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.30); }
+  .type-resub { background: rgba(245,158,11,0.12); color: #fcd34d; border: 1px solid rgba(245,158,11,0.30); }
+  .type-other { background: rgba(100,116,139,0.14);color: #cbd5e1; border: 1px solid rgba(100,116,139,0.30); }
+
   /* Notes */
   .notes { font-size: 12px; color: #94A3B8; max-width: 320px; line-height: 1.5; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 
@@ -762,8 +773,10 @@
   <div class="filter-row">
     <span class="filter-label">Filter:</span>
     <button class="filter-btn active" onclick="filterTable('all', this)">All Events</button>
-    <button class="filter-btn" onclick="filterTable('HIGH', this)">High Risk</button>
-    <button class="filter-btn" onclick="filterTable('MEDIUM', this)">Medium Risk</button>
+    <button class="filter-btn" onclick="filterTable('New Drug', this)">New Drug</button>
+    <button class="filter-btn" onclick="filterTable('Gene/Cell Therapy', this)">Gene/Cell</button>
+    <button class="filter-btn" onclick="filterTable('Label Expansion', this)">Label Expansion</button>
+    <button class="filter-btn" onclick="filterTable('Resubmission', this)">Resubmission</button>
     <button class="filter-btn" onclick="filterTable('watchlist', this)">Watchlist</button>
   </div>
 
@@ -783,7 +796,7 @@
           <th>Company &amp; Drug</th>
           <th>Indication</th>
           <th>Cap Size</th>
-          <th>Risk &amp; Odds</th>
+          <th>Type &amp; Odds</th>
           <th>Key Notes</th>
         </tr>
       </thead>
@@ -1727,6 +1740,23 @@ function riskFromPoa(row){
 }
 PDUFA_DATA.forEach(function(r){ r.risk = riskFromPoa(r); });
 
+// Catalyst-type tags (Jan 2027 rework): neutral label for what KIND of FDA
+// catalyst each row is, replacing the old risk-tier label that read as fear-noise.
+// Auto-derived from the entry's own text — modality first (gene/cell therapy),
+// then regulatory posture (resubmission, label expansion) — so new entries
+// classify themselves. A gene/cell therapy that is also a resubmission tags as
+// Gene/Cell Therapy (the resubmission is still spelled out in its notes).
+function catTypeOf(row){
+  const s = ((row.indication || "") + " " + (row.notes || "") + " " + (row.drug || "")).toLowerCase();
+  if (/not a pdufa|cms reimbursement/.test(s)) return "Other";
+  if (/gene therapy|gene editing|crispr|cell therapy|\bcar[- ]?t\b|tabelecleucel|tab-cel|cardiosphere|one-time gene/.test(s)) return "Gene/Cell Therapy";
+  if (/resubmission|resubmit/.test(s)) return "Resubmission";
+  if (/\bsnda\b|\bsbla\b|label expansion|accelerated (?:\u2192|to) tradition|expand \w+ to /.test(s)) return "Label Expansion";
+  return "New Drug";
+}
+const CAT_CLASS = { "New Drug":"new", "Gene/Cell Therapy":"gene", "Label Expansion":"label", "Resubmission":"resub", "Other":"other" };
+PDUFA_DATA.forEach(function(r){ r.catType = catTypeOf(r); });
+
 function poaBadgeCell(row){
   const e = poaEstimate(row);
   if (!e.enough){
@@ -2015,10 +2045,10 @@ function renderTable(data) {
   }
   data.forEach((row, i) => {
     const days = daysUntil(row.isoDate);
-    const riskClass = "risk-" + (row.risk === "VERY HIGH" ? "VERY" : row.risk);
+    const typeClass = "type-" + (CAT_CLASS[row.catType] || "other");
 
     const tr = document.createElement("tr");
-    tr.dataset.risk = row.risk;
+    tr.dataset.catType = row.catType;
     tr.dataset.type = row.type;
     tr.onclick = () => toggleExpand(i);
     tr.innerHTML = `
@@ -2031,7 +2061,7 @@ function renderTable(data) {
       </td>
       <td><span class="indication">${row.indication}</span></td>
       <td><span class="cap-badge" style="${capBadgeStyle(row.cap)}">${row.cap}</span></td>
-      <td><span class="risk-badge ${riskClass}">${row.risk}</span>${poaBadgeCell(row)}</td>
+      <td><span class="type-badge ${typeClass}">${row.catType}</span>${poaBadgeCell(row)}</td>
       <td><span class="notes">${cleanNote(row.notes)}</span></td>
     `;
 
@@ -2046,7 +2076,7 @@ function renderTable(data) {
             <div class="expand-item"><label>Indication</label><p>${row.indication}</p></div>
             <div class="expand-item"><label>PDUFA Date</label><p>${row.date}</p></div>
             <div class="expand-item"><label>Market Cap Category</label><p>${row.cap}</p></div>
-            <div class="expand-item"><label>Risk Assessment</label><p>${row.risk}</p></div>
+            <div class="expand-item"><label>Catalyst Type</label><p>${row.catType}</p></div>
             <div class="expand-item" style="grid-column: 1 / -1;"><label>Full Notes</label><p>${cleanNote(row.notes)}</p></div>
             ${poaExplainBlock(row)}
             ${proTeaserBlock()}
@@ -2073,7 +2103,7 @@ function runView() {
   let filtered;
   if (ACTIVE_FILTER === "all") filtered = base;
   else if (ACTIVE_FILTER === "watchlist") filtered = base.filter(r => r.type === "watchlist");
-  else filtered = base.filter(r => r.risk === ACTIVE_FILTER || (r.risk === "VERY HIGH" && ACTIVE_FILTER === "HIGH"));
+  else filtered = base.filter(r => r.catType === ACTIVE_FILTER);
 
   const q = SEARCH_TERM.trim().toLowerCase();
   if (q) filtered = filtered.filter(r =>
