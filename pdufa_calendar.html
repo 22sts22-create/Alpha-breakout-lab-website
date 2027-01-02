@@ -483,6 +483,15 @@
   .src-line a:hover { text-decoration: underline; }
   .src-upd { color: #8792ab; font-size: 12px; }
 
+  /* Personal watchlist star */
+  .watch-star {
+    background: none; border: none; cursor: pointer; font-size: 15px; line-height: 1;
+    color: #4b5675; padding: 2px 3px; vertical-align: middle;
+    transition: color .15s, transform .1s;
+  }
+  .watch-star:hover { color: #ffd700; transform: scale(1.18); }
+  .watch-star.on { color: #ffd700; }
+
   /* Notes */
   .notes { font-size: 12px; color: #94A3B8; max-width: 320px; line-height: 1.5; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 
@@ -2113,7 +2122,10 @@ function renderTable(data) {
   tbody.innerHTML = "";
   CURRENT_ROWS = data;
   if (!data.length) {
-    tbody.innerHTML = `<tr><td colspan="8" style="padding:28px;text-align:center;color:#94a3b8;">No matching catalyst found — it may have been extended, approved, or not yet filed. New dates are added as they're verified.</td></tr>`;
+    const emptyMsg = (ACTIVE_FILTER === "watchlist")
+      ? "Your watchlist is empty. Tap the &#9734; star on any row to save it here &mdash; stored on this device. (Cross-device sync and date-moved alerts are coming to Pro.)"
+      : "No matching catalyst found — it may have been extended, approved, or not yet filed. New dates are added as they're verified.";
+    tbody.innerHTML = `<tr><td colspan="8" style="padding:28px;text-align:center;color:#94a3b8;">${emptyMsg}</td></tr>`;
     return;
   }
   data.forEach((row, i) => {
@@ -2127,7 +2139,7 @@ function renderTable(data) {
     tr.innerHTML = `
       <td><span class="month-badge" style="background:rgba(100,116,139,0.12);color:#cbd5e1;border:1px solid rgba(100,116,139,0.28);">${row.month}</span></td>
       <td><span class="date-cell">${row.date}</span>${daysLabel(days, row.date)}</td>
-      <td><span class="ticker">${row.ticker}</span>${newBadge(row)}</td>
+      <td><span class="ticker">${row.ticker}</span>${newBadge(row)}${starBtn(row)}</td>
       <td>
         <div class="company-name">${row.company}</div>
         <div class="drug-name">${row.drug}</div>
@@ -2170,13 +2182,42 @@ function toggleExpand(i) {
   if (el) el.classList.toggle("open");
 }
 
+// ── Personal watchlist (saved on this device; cross-device sync is a Pro feature) ──
+const ABL_WATCH_KEY = "abl_pdufa_watchlist";
+let WATCH = new Set();
+(function loadWatch(){
+  try { const raw = localStorage.getItem(ABL_WATCH_KEY); if (raw) WATCH = new Set(JSON.parse(raw)); }
+  catch(e){ WATCH = new Set(); }   // private mode / storage blocked — degrade to in-memory
+})();
+function saveWatch(){
+  try { localStorage.setItem(ABL_WATCH_KEY, JSON.stringify([...WATCH])); } catch(e){}
+}
+function toggleWatch(ticker, ev){
+  if (ev) ev.stopPropagation();   // don't trigger the row's expand
+  if (WATCH.has(ticker)) WATCH.delete(ticker); else WATCH.add(ticker);
+  saveWatch();
+  if (ACTIVE_FILTER === "watchlist") { runView(); return; }   // row may drop in/out of view
+  const on = WATCH.has(ticker);
+  if (ev && ev.currentTarget){
+    ev.currentTarget.classList.toggle("on", on);
+    ev.currentTarget.textContent = on ? "\u2605" : "\u2606";
+    ev.currentTarget.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+}
+function starBtn(row){
+  const on = WATCH.has(row.ticker);
+  return ` <button class="watch-star${on ? " on" : ""}" onclick="toggleWatch('${row.ticker}', event)" `
+    + `title="Save ${row.ticker} to your watchlist (this device)" aria-label="Save ${row.ticker} to watchlist" `
+    + `aria-pressed="${on ? "true" : "false"}">${on ? "\u2605" : "\u2606"}</button>`;
+}
+
 let ACTIVE_FILTER = "all", SEARCH_TERM = "";
 
 function runView() {
   const base = liveData();   // already expired-filtered + sorted
   let filtered;
   if (ACTIVE_FILTER === "all") filtered = base;
-  else if (ACTIVE_FILTER === "watchlist") filtered = base.filter(r => r.type === "watchlist");
+  else if (ACTIVE_FILTER === "watchlist") filtered = base.filter(r => WATCH.has(r.ticker));
   else filtered = base.filter(r => r.catType === ACTIVE_FILTER);
 
   const q = SEARCH_TERM.trim().toLowerCase();
