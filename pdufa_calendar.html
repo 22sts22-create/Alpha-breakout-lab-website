@@ -104,7 +104,7 @@
 }
 </script>
 
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=DM+Mono:wght@400;500&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #080B14;
@@ -113,6 +113,7 @@
     --border: #1e2740;
     --accent: #7C3AED;
     --accent2: #00f5ff;
+    --cyan: #00f5ff;
     --gold: #ffd700;
     --green: #00ff88;
     --red: #ff4466;
@@ -130,6 +131,7 @@
     font-family: 'DM Sans', sans-serif;
     min-height: 100vh;
     overflow-x: hidden;
+    padding-top: 70px;   /* clear the fixed site nav */
   }
 
   /* Grid background */
@@ -307,6 +309,56 @@
 
   /* ── Jump nav ── */
   html { scroll-behavior: smooth; }
+  /* ── Site nav bar (ported from homepage for consistency) ── */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(0,10,30,0.92);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(0,245,255,0.15);
+    padding:0 5%;}
+  .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:70px;}
+  .nav-logo{display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:1;text-decoration:none;}
+  .nav-alpha{font-family:'Orbitron',monospace;font-size:20px;font-weight:900;
+    color:transparent;-webkit-text-stroke:1.5px var(--cyan);
+    text-shadow:0 0 14px var(--cyan);letter-spacing:4px;line-height:1;}
+  .nav-sub{font-family:'Rajdhani',sans-serif;font-size:10px;font-weight:600;
+    color:rgba(255,255,255,.7);letter-spacing:4px;text-transform:uppercase;line-height:1;}
+  .nav-links{display:flex;gap:36px;list-style:none;align-items:center;}
+  .nav-links a{text-decoration:none;font-family:'Rajdhani',sans-serif;font-size:16px;
+    font-weight:600;letter-spacing:2px;color:rgba(255,255,255,.7);text-transform:uppercase;
+    transition:color .3s;}
+  .nav-links a:hover{color:var(--cyan);}
+  .nav-dd{position:relative;}
+  .nav-dd-toggle{cursor:pointer;}
+  .nav-dd-menu{display:none;position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);
+    min-width:210px;background:rgba(5,14,34,0.98);backdrop-filter:blur(12px);
+    border:1px solid rgba(0,245,255,0.2);border-radius:8px;padding:8px;list-style:none;
+    box-shadow:0 16px 40px rgba(0,0,0,.5);z-index:120;}
+  .nav-dd-menu::before{content:'';position:absolute;left:-24px;right:-24px;top:-20px;height:20px;}
+  .nav-dd:hover .nav-dd-menu,.nav-dd.open .nav-dd-menu{display:block;}
+  .nav-dd-menu li{width:100%;}
+  .nav-dd-menu a{display:block;padding:10px 14px;border-radius:6px;font-size:14px;letter-spacing:1.5px;white-space:nowrap;color:rgba(255,255,255,.7);text-decoration:none;font-family:'Rajdhani',sans-serif;text-transform:uppercase;}
+  .nav-dd-menu a:hover{background:rgba(0,245,255,0.08);color:var(--cyan);}
+  .nav-cta{background:linear-gradient(135deg,rgba(0,245,255,.15),rgba(0,80,180,.15));
+    border:1px solid var(--cyan);border-radius:4px;
+    padding:8px 22px;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;
+    letter-spacing:3px;color:var(--cyan);text-transform:uppercase;
+    text-decoration:none;transition:all .3s;white-space:nowrap;}
+  .nav-cta:hover{background:rgba(0,245,255,.25);box-shadow:0 0 20px rgba(0,245,255,.3);}
+  .nav-burger{display:none;background:none;border:1px solid rgba(0,245,255,.35);border-radius:7px;
+    color:var(--cyan);font-size:22px;line-height:1;padding:5px 13px;cursor:pointer;}
+  @media(max-width:900px){
+    .nav-burger{display:block;}
+    .nav-cta{display:none;}
+    .nav-links{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:0;
+      background:rgba(0,10,30,0.98);backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(0,245,255,0.15);padding:6px 5% 14px;box-shadow:0 14px 34px rgba(0,0,0,.55);}
+    nav.open .nav-links{display:flex;}
+    .nav-links li{width:100%;}
+    .nav-links a{display:block;padding:14px 2px;font-size:19px;border-bottom:1px solid rgba(255,255,255,.07);}
+    .nav-dd-menu{display:none;position:static;transform:none;min-width:0;border:none;box-shadow:none;background:transparent;padding:0 0 6px 16px;}
+    .nav-dd.open .nav-dd-menu{display:block;}
+    .nav-dd-menu a{font-size:16px;padding:12px 2px;}
+  }
+
   .jump-nav {
     display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
     margin: 0 0 28px;
@@ -755,6 +807,50 @@
 </style>
 </head>
 <body>
+<!-- ══════════════════════════════════ SITE NAV ══════════════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <span class="nav-alpha">ALPHA</span>
+      <span class="nav-sub">Breakout Lab</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#series">Series</a></li>
+      <li class="nav-dd">
+        <a href="#" class="nav-dd-toggle">Tools ▾</a>
+        <ul class="nav-dd-menu">
+          <li><a href="/pdufa_calendar.html">PDUFA Calendar</a></li>
+          <li><a href="/traders_journal.html">Trader's Journal</a></li>
+          <li><a href="/scanner.html">Scanner</a></li>
+          <li><a href="/catalyst_simulator.html">Simulator</a></li>
+          <li><a href="/simulator.html">AlphaDesk</a></li>
+          <li><a href="/glossary.html">Glossary</a></li>
+        </ul>
+      </li>
+      <li class="nav-dd">
+        <a href="#" class="nav-dd-toggle">Calculators ▾</a>
+        <ul class="nav-dd-menu">
+          <li><a href="/#tools">Position Sizer</a></li>
+          <li><a href="/#tools">Risk / Reward</a></li>
+          <li><a href="/#tools">DCA Calculator</a></li>
+        </ul>
+      </li>
+      <li class="nav-dd">
+        <a href="#" class="nav-dd-toggle">Articles ▾</a>
+        <ul class="nav-dd-menu">
+          <li><a href="/myths.html">Myths vs. Reality</a></li>
+          <li><a href="/time-in-market.html">Time in the Market</a></li>
+        </ul>
+      </li>
+      <li><a href="/#merch">Merch</a></li>
+      <li><a href="/#social">Social</a></li>
+    </ul>
+    <a href="/start-here.html" class="nav-cta">Start Learning</a>
+    <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
 <!-- TOP DISCLAIMER RIBBON -->
 <div style="background:#0a1220;border-bottom:1px solid rgba(0,229,255,.18);color:rgba(255,255,255,.6);font-family:'DM Sans','Rajdhani',system-ui,sans-serif;font-size:13px;line-height:1.45;text-align:center;padding:8px 16px;">Educational only — not financial advice, and not a recommendation to buy or sell. Trading involves real risk of loss; always do your own research.</div>
 
@@ -768,14 +864,6 @@
       <div class="meta-badge"><span class="dot"></span> Updated <span id="meta-updated">December 31, 2026</span></div>
       <div class="meta-badge" id="meta-count">9 Tracked Events</div>
       <div class="meta-badge">Sources: SEC EDGAR · GlobeNewswire</div>
-    </div>
-    <div class="backlinks">
-      <a href="/traders_journal.html">→ Trader's Journal</a>
-      <a href="/scanner.html">→ Scanner</a>
-      <a href="/catalyst_simulator.html">→ Simulator</a>
-      <a href="/simulator.html">→ AlphaDesk</a>
-      <a href="/glossary.html">→ Glossary</a>
-      <a href="/">→ Home</a>
     </div>
   </div>
 </header>
@@ -2271,6 +2359,21 @@ const INITIAL = liveData();
 renderTable(INITIAL);
 updateStats(INITIAL);
 applyFreshness(INITIAL);
+</script>
+<script>
+// Site nav: mobile burger + dropdown toggles (ported from homepage)
+(function(){
+  var nav=document.querySelector('nav'), b=document.getElementById('navBurger');
+  if(!nav||!b) return;
+  function close(){ nav.classList.remove('open'); b.textContent='\u2630'; b.setAttribute('aria-expanded','false'); }
+  b.addEventListener('click',function(e){ e.stopPropagation(); var open=nav.classList.toggle('open'); b.textContent=open?'\u2715':'\u2630'; b.setAttribute('aria-expanded',open?'true':'false'); });
+  document.querySelectorAll('.nav-links a:not(.nav-dd-toggle)').forEach(function(a){ a.addEventListener('click',close); });
+  document.querySelectorAll('.nav-dd').forEach(function(dd){
+    var ddt=dd.querySelector('.nav-dd-toggle');
+    if(ddt){ ddt.addEventListener('click',function(e){ if(window.matchMedia('(max-width:900px)').matches){ e.preventDefault(); e.stopPropagation(); dd.classList.toggle('open'); } }); }
+  });
+  document.addEventListener('click',function(e){ if(nav.classList.contains('open') && !nav.contains(e.target)) close(); });
+})();
 </script>
 </body>
 </html>
