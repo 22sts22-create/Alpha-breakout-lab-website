@@ -478,6 +478,10 @@
   .poa-method-cols li { padding: 2px 0; }
   .poa-method-cols li span { display: inline-block; min-width: 36px; font-weight: 700; color: #cbd5e1; }
   .poa-method-foot { font-size: 11px; margin-top: 4px; }
+  .src-line { font-size: 13px; }
+  .src-line a { color: #00f5ff; text-decoration: none; }
+  .src-line a:hover { text-decoration: underline; }
+  .src-upd { color: #8792ab; font-size: 12px; }
 
   /* Notes */
   .notes { font-size: 12px; color: #94A3B8; max-width: 320px; line-height: 1.5; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
@@ -1816,6 +1820,26 @@ function poaBadgeCell(row){
   return `<div class="poa-cell"><span class="poa-badge poa-${e.tier}" title="${tip}"><span class="poa-num">${e.pct}%</span> est.</span><span class="poa-sub">approval odds</span></div>`;
 }
 
+// Trust signals: a real SEC EDGAR filings link built from the ticker (deterministic
+// query to the official source — not a fabricated URL) plus a last-updated stamp.
+function fmtStamp(iso){
+  if (!iso) return null;
+  const d = new Date(iso + "T00:00:00");
+  if (isNaN(d)) return iso;
+  return d.toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric" });
+}
+function sourceBlock(row){
+  const edgar = "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&ticker="
+    + encodeURIComponent(row.ticker) + "&type=&dateb=&owner=include&count=40";
+  const upd = fmtStamp(row.added);
+  return `<div class="expand-item" style="grid-column: 1 / -1;">
+      <label>Source &amp; verification</label>
+      <p class="src-line"><a href="${edgar}" target="_blank" rel="noopener">SEC EDGAR filings for ${row.ticker} &rarr;</a>`
+      + (upd ? ` <span class="src-upd">&middot; last updated ${upd}</span>` : "")
+      + `</p>
+    </div>`;
+}
+
 function poaExplainBlock(row){
   const e = poaEstimate(row);
   if (!e.enough){
@@ -2127,6 +2151,7 @@ function renderTable(data) {
             <div class="expand-item"><label>Market Cap Category</label><p>${row.cap}</p></div>
             <div class="expand-item"><label>Catalyst Type</label><p>${row.catType}</p></div>
             <div class="expand-item" style="grid-column: 1 / -1;"><label>Full Notes</label><p>${cleanNote(row.notes)}</p></div>
+            ${sourceBlock(row)}
             ${poaExplainBlock(row)}
             ${proTeaserBlock()}
             ${catActions(row, i)}
