@@ -131,7 +131,7 @@ WATCHLIST_GROUPS = {
     "Software / Cloud": ["MSFT","CRWD","NOW","PANW","NET","DDOG"],
     "Space / Defense":  ["ASTS","LUNR","RKLB","RDW","LHX","RTX","NOC","GD","SPCX"],
     "Fintech":          ["SOFI","UPST","AFRM","LC","PYPL","NU","HOOD"],
-    "Semiconductors":   ["MU","WOLF","ON","SLAB","MTSI","SWKS","QRVO","MCHP","QBTS","RGTI","QUBT","AEHR"],
+    "Semiconductors":   ["MU","WOLF","ON","SLAB","MTSI","SWKS","QRVO","MCHP","QBTS","RGTI","QUBT","AEHR","KLAC"],
     "Biotech":          ["RXRX","BEAM","EDIT","NTLA","SANA","ARKG"],
     "Energy / Nuclear": ["SMR","OKLO","UUUU","CCJ","NNE","BWXT","VST","CEG"],
     "EV / Auto":        ["TSLA","RIVN","LCID"],
